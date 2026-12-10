@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>FabMaterial — Manajemen Material & Toolroom Consist</title>
+  <title>FabMaterial — Manajemen Material &amp; Toolroom Consist</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -91,7 +91,7 @@
       color: var(--text-main);
     }
 
-    input:read-only, input.readonly-field {
+    input:read-only {
       background: var(--bg-muted);
       color: var(--text-muted);
       cursor: not-allowed;
@@ -603,7 +603,7 @@
           </div>
           <div class="fm-box" style="width:36px;height:36px;font-size:14px;">FM</div>
         </div>
-        <div class="text-xs mt-1" style="color:#94a3b8;">Akses cepat internal gudang, toolroom & monitoring</div>
+        <div class="text-xs mt-1" style="color:#94a3b8;">Akses cepat internal gudang, toolroom &amp; monitoring</div>
       </div>
 
       <div class="p-4">
@@ -628,7 +628,7 @@
         </div>
 
         <div class="nav-menu">
-          <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools & Stok</button>
+          <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools &amp; Stok</button>
           <button type="button" id="nav-masuk" class="nav-item" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
           <button type="button" id="nav-tools" class="nav-item" onclick="switchTab('tools')">
             <span>Tools Aktif</span>
@@ -642,7 +642,7 @@
 
       <div class="right-bar">
         <div class="meta-pill">
-          <span>📅</span>
+          <span>&#128197;</span>
           <span id="headerDateTime">-</span>
         </div>
         <div class="user-pill">
@@ -682,7 +682,7 @@
                 <span id="statPinjamNum" class="stat-val" style="color:var(--amber-dark);">0</span>
                 <button type="button" onclick="switchTab('tools')"
                   style="background:none;padding:0;font-size:11px;font-weight:700;color:var(--amber-dark);text-decoration:underline;">
-                  Lihat →
+                  Lihat &rarr;
                 </button>
               </div>
             </div>
@@ -690,11 +690,11 @@
 
           <div class="search-filter-card">
             <div class="search-box">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon">&#128269;</span>
               <input id="searchInput" type="text" oninput="renderStockBoard()"
                 placeholder="Pencarian Sisa Material dan Lokasi..." />
               <button type="button" class="clear-search-btn" title="Hapus pencarian"
-                onclick="document.getElementById('searchInput').value=''; renderStockBoard();">×</button>
+                onclick="document.getElementById('searchInput').value=''; renderStockBoard();">&times;</button>
             </div>
 
             <div class="filter-pills" id="categoryFilterPills">
@@ -708,7 +708,7 @@
         </div>
 
         <div class="helper-bar">
-          <div>💡 <strong>Klik nama barang</strong> pada baris tabel mana saja untuk mencatat <strong>Barang Keluar Proyek</strong> atau <strong>Peminjaman Tool</strong>.</div>
+          <div>&#128161; <strong>Klik nama barang</strong> pada baris tabel mana saja untuk mencatat <strong>Barang Keluar Proyek</strong> atau <strong>Peminjaman Tool</strong>.</div>
           <div id="activeSkuCounter">Menampilkan 0 SKU aktif</div>
         </div>
 
@@ -754,7 +754,7 @@
 
           <div class="col-card" id="col-card-material_reuse">
             <div class="col-top reuse">
-              <span>♻ MATERIAL REUSE</span>
+              <span>&#9851; MATERIAL REUSE</span>
               <span id="cnt-material_reuse" class="col-badge" style="background:rgba(0,0,0,0.22);">0</span>
             </div>
             <div class="table-scroll">
@@ -771,7 +771,7 @@
       <section id="view-masuk" class="hidden">
         <div class="card p-4">
           <div class="mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
+            <div class="font-bold text-sm">Barang Masuk &amp; Retur Sisa Proyek (Batch)</div>
             <div class="text-xs mb-2" style="color:var(--text-muted);">Masukkan beberapa barang ke daftar di bawah, lalu klik Simpan Barang Masuk sekaligus.</div>
             <div class="flex items-center gap-1.5" style="width:fit-content;background:var(--bg-muted);padding:3px;border-radius:8px;border:1px solid var(--border);">
               <button type="button" id="btnModePurchase" class="filter-pill active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
@@ -792,13 +792,11 @@
               <input id="inOriginProject" list="projectHistoryList" type="text" placeholder="Ketik nama proyek..." />
             </div>
 
-            <!-- Mode Pembelian Baru: Dropdown Penerima Barang -->
             <div id="boxReceiverPurchase">
               <label class="block text-xs font-semibold mb-1" style="color:#475569;">Penerima Barang</label>
               <select id="inReceiverSelect"></select>
             </div>
 
-            <!-- Mode Retur Sisa Proyek: Dropdown Nama Pekerja -->
             <div id="boxWorkerReturn" class="hidden">
               <label class="block text-xs font-semibold mb-1" style="color:#475569;">Diserahkan Oleh</label>
               <select id="inWorkerReturnSelect"></select>
@@ -943,7 +941,7 @@
 
         <div class="grid-3">
           <div class="card" style="overflow:hidden;">
-            <div class="col-top reuse"><span>BARANG MASUK & RETUR SISA</span></div>
+            <div class="col-top reuse"><span>BARANG MASUK &amp; RETUR SISA</span></div>
             <div class="table-scroll">
               <table>
                 <thead>
@@ -997,7 +995,7 @@
 
       <!-- ==================== TAB 5: DASHBOARD OWNER ==================== -->
       <section id="view-owner" class="hidden">
-        <div class="font-bold text-sm mb-2">Rekap Stok Material (Utama, Support & Reuse)</div>
+        <div class="font-bold text-sm mb-2">Rekap Stok Material (Utama, Support &amp; Reuse)</div>
         <div class="grid-3 mb-3">
           <div class="card" style="overflow:hidden;border-color:#fecaca;">
             <div class="col-top" style="background:var(--red);">
@@ -1026,7 +1024,7 @@
 
         <div class="card p-4">
           <div class="flex items-center justify-between gap-2 mb-3" style="flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">
-            <div class="font-bold text-sm">Kondisi & Status Aset Tools (Terpisah)</div>
+            <div class="font-bold text-sm">Kondisi &amp; Status Aset Tools (Terpisah)</div>
             <div class="flex items-center gap-2" style="flex-wrap:wrap;">
               <span class="badge-cond cond-baik">Baik: <span id="ownToolBaik">0</span></span>
               <span class="badge-cond cond-perlu_cek">Dipinjam: <span id="ownToolPinjam">0</span></span>
@@ -1056,7 +1054,7 @@
         <div class="grid-2 mb-3">
           <div class="card p-4">
             <div class="font-bold text-sm mb-1">Master Lokasi</div>
-            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul otomatis sebagai dropdown Lokasi di form barang masuk & edit.</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul otomatis sebagai dropdown Lokasi di form barang masuk &amp; edit.</div>
             <form onsubmit="handleAddMaster(event, 'location')" class="flex gap-2 mb-3">
               <input id="newLocationInput" type="text" required placeholder="Contoh: Rak C1 / Box Mur 02..." />
               <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Lokasi</button>
@@ -1116,11 +1114,26 @@
             </div>
           </div>
         </div>
+
+        <div class="card p-4 mt-3" style="border-color:#fecaca;background:#fffafa;">
+          <div class="flex items-center justify-between gap-3" style="flex-wrap:wrap;">
+            <div>
+              <div class="font-bold text-sm" style="color:var(--red);">Reset Data Operasional</div>
+              <div class="text-xs mt-1" style="color:var(--text-muted);">
+                Menghapus semua data material, riwayat transaksi/peminjaman terkait, dan data pekerja. Master Lokasi, Satuan, dan Penerima tetap terjaga.
+              </div>
+            </div>
+            <button id="btnResetData" type="button" onclick="handleResetOperationalData()"
+              style="background:var(--red);color:#fff;font-weight:700;padding:8px 14px;">
+              Reset Data
+            </button>
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- MODAL KELUAR BARANG / PINJAM TOOL (DROPDOWN PEKERJA) -->
+  <!-- MODAL KELUAR BARANG / PINJAM TOOL -->
   <div id="txModal" class="modal-bg">
     <div class="modal-box">
       <div class="modal-top">
@@ -1128,12 +1141,12 @@
           <div id="txModalTag" style="font-size:10px;text-transform:uppercase;color:#fbbf24;font-weight:800;">CATAT BARANG KELUAR</div>
           <div id="txModalTitle" class="font-bold text-sm mt-1">Nama Barang</div>
         </div>
-        <button type="button" onclick="closeTxModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
+        <button type="button" onclick="closeTxModal()" style="background:none;color:#cbd5e1;font-size:18px;">&times;</button>
       </div>
       <form onsubmit="submitTxModal(event)" class="p-4">
         <div class="p-2 mb-2 flex items-center justify-between" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:8px;">
           <div>
-            <div class="text-xs" style="color:#64748b;">Ukuran & Lokasi</div>
+            <div class="text-xs" style="color:#64748b;">Ukuran &amp; Lokasi</div>
             <div id="txModalMeta" class="font-semibold text-xs">-</div>
           </div>
           <div class="text-right">
@@ -1176,7 +1189,7 @@
     <div class="modal-box" style="max-width:390px;">
       <div class="modal-top">
         <div class="font-bold text-sm">Kembalikan Tool</div>
-        <button type="button" onclick="closeRetModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
+        <button type="button" onclick="closeRetModal()" style="background:none;color:#cbd5e1;font-size:18px;">&times;</button>
       </div>
       <form onsubmit="submitRetModal(event)" class="p-4">
         <div class="p-3 mb-3" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:10px;">
@@ -1208,12 +1221,12 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT ITEM ANTREAN BARANG MASUK (HANYA LOKASI & JUMLAH YANG BISA DIEDIT) -->
+  <!-- MODAL EDIT ITEM ANTREAN BARANG MASUK -->
   <div id="editQueueModal" class="modal-bg">
     <div class="modal-box" style="max-width:420px;">
       <div class="modal-top">
         <div class="font-bold text-sm">Edit Item Antrean</div>
-        <button type="button" onclick="closeEditQueueModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
+        <button type="button" onclick="closeEditQueueModal()" style="background:none;color:#cbd5e1;font-size:18px;">&times;</button>
       </div>
       <form onsubmit="submitEditQueue(event)" class="p-4">
         <div class="mb-2">
@@ -1306,10 +1319,10 @@
 
     function esc(v) {
       return String(v ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function toast(msg, isErr = false) {
@@ -1424,10 +1437,10 @@
           if (Array.isArray(data.units) && data.units.length > 0) {
             unitsList = data.units.map((x) => x.name);
           }
-          if (Array.isArray(data.workers) && data.workers.length > 0) {
+          if (Array.isArray(data.workers)) {
             workersList = data.workers.map((x) => x.name);
           }
-          if (Array.isArray(data.receivers) && data.receivers.length > 0) {
+          if (Array.isArray(data.receivers)) {
             receiversList = data.receivers.map((x) => x.name);
           }
 
@@ -1787,7 +1800,6 @@
       renderQueue();
     }
 
-    // Edit antrean: hanya Lokasi dan Jumlah yang bisa diubah; Nama, Ukuran, dan Satuan dikunci
     function openEditQueueModal(idx) {
       const row = queueList[idx];
       if (!row) return;
@@ -2193,6 +2205,53 @@
         toast('Data master ditambahkan');
       } catch (err) {
         toast(err.message, true);
+      }
+    }
+
+    async function handleResetOperationalData() {
+      if (!user || user.role !== 'super_admin') {
+        toast('Hanya SuperAdmin yang bisa melakukan reset data.', true);
+        return;
+      }
+
+      const ok1 = confirm('Yakin ingin menghapus SEMUA data material dan data pekerja?');
+      if (!ok1) return;
+
+      const ok2 = confirm('Konfirmasi kedua: tindakan ini permanen dan tidak bisa dibatalkan. Lanjutkan reset data?');
+      if (!ok2) return;
+
+      const btn = document.getElementById('btnResetData');
+      btn.disabled = true;
+      btn.textContent = 'Mereset...';
+
+      try {
+        if (!offlineMode) {
+          await callApi('reset_data', { method: 'POST', body: {} });
+        }
+
+        items = [];
+        loans = [];
+        workersList = [];
+        queueList = [];
+        rekapInRows = [];
+        rekapOutRows = [];
+        rekapLoanRows = [];
+
+        renderMasterDropdowns();
+        renderStockBoard();
+        renderActiveTools();
+        refreshInboundLists();
+        renderQueue();
+        renderOwnerView();
+        renderSuperAdminMasters();
+        loadDailySummary();
+
+        toast('Semua data material dan data pekerja telah direset');
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Reset Data';
       }
     }
   </script>
