@@ -3,702 +3,999 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>FabMaterial — Manajemen Material & Toolroom Consist</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    .row-hover:hover { background-color: #f1f5f9; }
-    .tab-active { border-bottom: 2px solid #0f172a; color: #0f172a; font-weight: 600; }
-    .tab-inactive { border-bottom: 2px solid transparent; color: #64748b; }
-    .tab-inactive:hover { color: #334155; }
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-dark: #090d16;
+      --bg-panel: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #94a3b8;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f172a;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #065f46;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --orange-bg: #fff7ed;
+      --orange-text: #9a3412;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .p-2 { padding: 8px; }
+    .p-3 { padding: 12px; }
+    .p-4 { padding: 16px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .w-full { width: 100%; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-lg { font-size: 18px; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-muted { color: var(--text-muted); }
+    .text-red { color: var(--red); }
+    .text-emerald { color: var(--emerald); }
+    .text-blue { color: var(--blue); }
+    .text-amber { color: var(--amber-text); }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    input, select, button {
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 14px;
+    }
+    .btn-primary:hover { background: #1e293b; }
+
+    .btn-success {
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 14px;
+    }
+    .btn-success:hover { background: #047857; }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 500;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    /* Login */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--bg-panel);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid #1e293b;
+    }
+    .login-head {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .acc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .acc-card {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .acc-card.active {
+      border: 2px solid var(--accent);
+      background: #f8fafc;
+    }
+
+    /* Topbar & Nav */
+    .topbar {
+      height: 44px;
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand-badge {
+      background: var(--amber);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .subnav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: auto;
+      position: sticky;
+      top: 44px;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border-radius: 0;
+      padding: 10px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--text-main);
+      font-weight: 600;
+      border-bottom-color: var(--text-main);
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* 4 Kolom Stok */
+    .cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1280px) {
+      .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .cols-4 { grid-template-columns: 1fr; }
+    }
+
+    .col-panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .col-header {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12px;
+      background: #f8fafc;
+    }
+    .col-header.tools-head { background: #fffbeb; color: #78350f; }
+    .col-header.reuse-head { background: #ecfdf5; color: #065f46; }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 68vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    tbody td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #f8fafc; }
+
+    .item-link {
+      background: none;
+      padding: 0;
+      color: var(--blue);
+      font-weight: 500;
+      text-align: left;
+    }
+    .item-link:hover { text-decoration: underline; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+
+    @media (max-width: 1024px) {
+      .grid-4, .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-4, .grid-6, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+    .chip-new {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .badge-cond {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .cond-baik { background: var(--emerald-bg); color: var(--emerald-text); border-color: #a7f3d0; }
+    .cond-perlu_cek { background: var(--amber-bg); color: var(--amber-text); border-color: #fde68a; }
+    .cond-rusak { background: var(--orange-bg); color: var(--orange-text); border-color: #fed7aa; }
+    .cond-hilang { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 7px;
+    }
+    .mode-btn {
+      padding: 5px 12px;
+      font-size: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--bg-panel);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--bg-panel);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+    }
+    .toast.error { background: var(--red); }
+
+    .err-box {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col text-[13px]">
+<body>
 
   <!-- ================= LOGIN SCREEN ================= -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
-    <div class="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-slate-950 px-6 py-5 text-white border-b border-slate-800">
+  <div id="loginScreen">
+    <div class="login-box">
+      <div class="login-head">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Consist Internal System</span>
-            <h1 class="text-xl font-bold tracking-tight mt-0.5">FabMaterial</h1>
+            <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#fbbf24;font-weight:700;">Consist Internal System</div>
+            <div class="text-lg font-bold mt-1">FabMaterial</div>
           </div>
-          <div class="h-9 w-9 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold">
-            FM
-          </div>
+          <div class="brand-badge" style="font-size:14px;padding:6px 10px;">FM</div>
         </div>
-        <p class="text-xs text-slate-400 mt-1.5">Pencatatan Logistik Material, Material Reuse & Toolroom</p>
+        <div class="text-xs mt-1" style="color:#94a3b8;">Logistik Material, Material Reuse & Toolroom</div>
       </div>
 
-      <div class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-2">Pilih Akun Internal</label>
-          <div class="grid grid-cols-2 gap-2" id="accountCards">
-            <button type="button" onclick="selectAccount('admin1', '1234')" data-acc="admin1"
-              class="acc-card text-left p-2.5 rounded-lg border-2 border-slate-900 bg-slate-50 transition">
-              <div class="font-semibold text-slate-900 text-xs">Admin Gudang 1</div>
-              <div class="text-[11px] text-slate-500">Operasional Gudang</div>
-            </button>
-            <button type="button" onclick="selectAccount('admin2', '1234')" data-acc="admin2"
-              class="acc-card text-left p-2.5 rounded-lg border border-slate-200 hover:border-slate-400 transition">
-              <div class="font-semibold text-slate-900 text-xs">Admin Gudang 2</div>
-              <div class="text-[11px] text-slate-500">Operasional Toolroom</div>
-            </button>
-            <button type="button" onclick="selectAccount('owner', '2026')" data-acc="owner"
-              class="acc-card text-left p-2.5 rounded-lg border border-slate-200 hover:border-slate-400 transition">
-              <div class="font-semibold text-slate-900 text-xs">Owner Consist</div>
-              <div class="text-[11px] text-slate-500">Monitoring & Analitik</div>
-            </button>
-            <button type="button" onclick="selectAccount('superadmin', '9999')" data-acc="superadmin"
-              class="acc-card text-left p-2.5 rounded-lg border border-slate-200 hover:border-slate-400 transition">
-              <div class="font-semibold text-slate-900 text-xs">Super Admin IDEA</div>
-              <div class="text-[11px] text-slate-500">Kontrol Sistem</div>
-            </button>
-          </div>
+      <div class="p-4">
+        <div class="text-xs font-semibold mb-2" style="color:#334155;">Pilih Akun Internal</div>
+        <div class="acc-grid mb-2" id="accountCards">
+          <button type="button" class="acc-card active" data-acc="admin1" onclick="selectAccount('admin1', '1234')">
+            <div class="font-semibold text-xs">Admin Gudang 1</div>
+            <div class="text-xs text-muted">Operasional Gudang</div>
+          </button>
+          <button type="button" class="acc-card" data-acc="admin2" onclick="selectAccount('admin2', '1234')">
+            <div class="font-semibold text-xs">Admin Gudang 2</div>
+            <div class="text-xs text-muted">Operasional Toolroom</div>
+          </button>
+          <button type="button" class="acc-card" data-acc="owner" onclick="selectAccount('owner', '2026')">
+            <div class="font-semibold text-xs">Owner Consist</div>
+            <div class="text-xs text-muted">Monitoring & Analitik</div>
+          </button>
+          <button type="button" class="acc-card" data-acc="superadmin" onclick="selectAccount('superadmin', '9999')">
+            <div class="font-semibold text-xs">Super Admin IDEA</div>
+            <div class="text-xs text-muted">Kontrol Sistem</div>
+          </button>
         </div>
 
-        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="grid-2 gap-2 mb-2">
             <div>
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">Username</label>
-              <input id="loginUsername" type="text" value="admin1" required
-                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium focus:outline-none focus:border-slate-900" />
+              <label class="block text-xs font-medium text-muted mb-1">Username</label>
+              <input id="loginUsername" type="text" value="admin1" required />
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">PIN Internal</label>
-              <input id="loginPin" type="password" value="1234" required
-                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium tracking-widest focus:outline-none focus:border-slate-900" />
+              <label class="block text-xs font-medium text-muted mb-1">PIN Internal</label>
+              <input id="loginPin" type="password" value="1234" required />
             </div>
           </div>
 
-          <div id="loginError" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+          <div id="loginError" class="err-box hidden mb-2"></div>
 
-          <button id="loginBtn" type="submit"
-            class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition shadow-sm">
-            Masuk ke FabMaterial
-          </button>
+          <button id="loginBtn" type="submit" class="btn-primary w-full py-2.5">Masuk ke FabMaterial</button>
         </form>
 
-        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-          <span>CV Inovasi Digital Edukasi Aceh (IDEA)</span>
-          <span id="apiModeBadge" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">Siap Koneksi API</span>
+        <div class="flex items-center justify-between text-xs text-muted mt-2" style="padding-top:10px;border-top:1px solid var(--border);">
+          <span>IDEA • Consist</span>
+          <span id="apiModeBadge">Siap Koneksi API</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ================= MAIN APP ================= -->
-  <div id="appShell" class="hidden flex-1 flex flex-col">
-
-    <!-- TOP BAR 1 BARIS PADAT -->
-    <header class="bg-slate-950 text-white px-4 h-11 flex items-center justify-between border-b border-slate-800 sticky top-0 z-30">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="flex items-center gap-2">
-          <span class="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-bold text-[11px]">FM</span>
-          <span class="font-bold tracking-tight text-sm">FabMaterial</span>
-        </div>
-        <span class="text-slate-600">|</span>
-        <span id="headerDate" class="text-xs text-slate-300 truncate"></span>
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="flex items-center gap-2 truncate">
+        <span class="brand-badge">FM</span>
+        <span class="font-bold text-sm">FabMaterial</span>
+        <span style="color:#475569;">|</span>
+        <span id="headerDate" class="text-xs truncate" style="color:#cbd5e1;"></span>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span id="connStatus" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <div class="flex items-center gap-2">
+        <span class="status-pill">
+          <span class="status-dot"></span>
           <span id="connStatusText">Live API</span>
         </span>
-        <div class="flex items-center gap-2 text-xs">
-          <span id="headerUserName" class="font-medium text-white"></span>
-          <span id="headerUserRole" class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px] uppercase font-semibold"></span>
-        </div>
-        <button onclick="logout()" class="text-[11px] text-slate-300 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition">
-          Keluar
-        </button>
+        <span id="headerUserName" class="text-xs font-semibold"></span>
+        <span id="headerUserRole" style="font-size:10px;text-transform:uppercase;background:#1e293b;color:#fcd34d;padding:2px 6px;border-radius:4px;font-weight:700;"></span>
+        <button type="button" onclick="logout()" class="btn-ghost py-1 px-2" style="background:#1e293b;color:#e2e8f0;border-color:#334155;">Keluar</button>
       </div>
     </header>
 
-    <!-- SUB-NAVIGASI FITUR UTAMA -->
-    <nav class="bg-white border-b border-slate-200 px-4 flex items-center justify-between overflow-x-auto sticky top-11 z-20">
-      <div class="flex items-center gap-5 whitespace-nowrap">
-        <button onclick="switchTab('stok')" id="tab-stok" class="py-2.5 text-xs tab-active">
-          Tools & Stok
+    <nav class="subnav">
+      <div class="nav-tabs">
+        <button type="button" id="tab-stok" class="tab-btn active" onclick="switchTab('stok')">Tools & Stok</button>
+        <button type="button" id="tab-masuk" class="tab-btn" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
+        <button type="button" id="tab-tools" class="tab-btn" onclick="switchTab('tools')">
+          Tools Aktif <span id="badgeActiveTools" style="background:var(--amber-bg);color:var(--amber-text);padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;">0</span>
         </button>
-        <button onclick="switchTab('masuk')" id="tab-masuk" class="py-2.5 text-xs tab-inactive">
-          Barang Masuk / Retur Sisa
-        </button>
-        <button onclick="switchTab('tools')" id="tab-tools" class="py-2.5 text-xs tab-inactive flex items-center gap-1.5">
-          <span>Tools Aktif</span>
-          <span id="badgeActiveTools" class="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">0</span>
-        </button>
-        <button onclick="switchTab('rekap')" id="tab-rekap" class="py-2.5 text-xs tab-inactive">
-          Rekap Harian
-        </button>
-        <button onclick="switchTab('owner')" id="tab-owner" class="py-2.5 text-xs tab-inactive">
-          Dashboard Owner
-        </button>
+        <button type="button" id="tab-rekap" class="tab-btn" onclick="switchTab('rekap')">Rekap Harian</button>
+        <button type="button" id="tab-owner" class="tab-btn" onclick="switchTab('owner')">Dashboard Owner</button>
       </div>
-
-      <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-500">
-        <span>Klik nama barang pada tabel untuk catat keluar / pinjam</span>
-      </div>
+      <div class="text-xs text-muted whitespace-nowrap">Klik nama barang untuk catat keluar / pinjam</div>
     </nav>
 
-    <!-- TOAST NOTIFIKASI -->
-    <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium text-white bg-slate-900 border border-slate-700"></div>
+    <div id="toastBox" class="toast hidden"></div>
 
-    <!-- KONTEN UTAMA -->
-    <main class="flex-1 p-3 sm:p-4 max-w-[1600px] w-full mx-auto">
-
-      <!-- ==================== TAB 1: TOOLS & STOK (4 KOLOM) ==================== -->
-      <section id="view-stok" class="space-y-3">
-        <!-- Ringkasan & Pencarian -->
-        <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-4 text-xs">
-            <div class="flex items-center gap-1.5">
-              <span class="text-slate-500">Masuk Hari Ini:</span>
-              <span id="statInToday" class="font-bold text-emerald-700">0 item</span>
-            </div>
-            <span class="text-slate-300">|</span>
-            <div class="flex items-center gap-1.5">
-              <span class="text-slate-500">Keluar Hari Ini:</span>
-              <span id="statOutToday" class="font-bold text-blue-700">0 tx</span>
-            </div>
-            <span class="text-slate-300">|</span>
-            <div class="flex items-center gap-1.5">
-              <span class="text-slate-500">Tools Dipinjam:</span>
-              <span id="statToolsOut" class="font-bold text-amber-700">0 unit</span>
-            </div>
+    <main class="container">
+      <!-- TAB 1: TOOLS & STOK (4 KOLOM) -->
+      <section id="view-stok">
+        <div class="card p-3 mb-2 flex items-center justify-between gap-3" style="flex-wrap:wrap;">
+          <div class="flex items-center gap-4 text-xs" style="flex-wrap:wrap;">
+            <div><span class="text-muted">Masuk Hari Ini:</span> <strong id="statInToday" class="text-emerald">0 item</strong></div>
+            <div><span class="text-muted">Keluar Hari Ini:</span> <strong id="statOutToday" class="text-blue">0 tx</strong></div>
+            <div><span class="text-muted">Tools Dipinjam:</span> <strong id="statToolsOut" class="text-amber">0 pinjaman</strong></div>
           </div>
 
-          <div class="flex items-center gap-2 w-full lg:w-96">
+          <div class="flex items-center gap-2" style="min-width:260px;max-width:420px;flex:1;">
             <input id="stockSearchInput" type="text" oninput="renderStockColumns()"
-              placeholder="Pencarian Sisa Material dan Lokasi Rak..."
-              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-slate-900" />
-            <button onclick="document.getElementById('stockSearchInput').value=''; renderStockColumns();"
-              class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs">
-              Reset
-            </button>
+              placeholder="Pencarian Sisa Material dan Lokasi Rak..." />
+            <button type="button" class="btn-ghost" onclick="document.getElementById('stockSearchInput').value=''; renderStockColumns();">Reset</button>
           </div>
         </div>
 
-        <!-- 4 KOLOM TABEL PADAT -->
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-          <!-- Kolom 1: Material Utama -->
-          <div class="bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden">
-            <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span class="font-bold text-xs text-slate-800">1. Material Utama</span>
-              <span id="count-material_utama" class="text-[11px] font-semibold text-slate-500">0</span>
+        <div class="cols-4">
+          <div class="card col-panel">
+            <div class="col-header">
+              <span>Material Utama</span>
+              <span id="count-material_utama" class="text-xs text-muted">0</span>
             </div>
-            <div class="overflow-x-auto thin-scroll max-h-[68vh]">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50/80 sticky top-0 text-[11px] text-slate-500 border-b border-slate-200">
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-1.5 px-2.5 font-semibold">Nama Barang</th>
-                    <th class="py-1.5 px-2 font-semibold">Ukuran</th>
-                    <th class="py-1.5 px-2 font-semibold text-right">Stok</th>
-                    <th class="py-1.5 px-2.5 font-semibold">Lokasi</th>
+                    <th>Nama Barang</th>
+                    <th>Ukuran</th>
+                    <th class="text-right">Stok</th>
+                    <th>Lokasi</th>
                   </tr>
                 </thead>
-                <tbody id="tbody-material_utama" class="divide-y divide-slate-100 text-xs"></tbody>
+                <tbody id="tbody-material_utama"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Kolom 2: Material Support -->
-          <div class="bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden">
-            <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span class="font-bold text-xs text-slate-800">2. Material Support</span>
-              <span id="count-material_support" class="text-[11px] font-semibold text-slate-500">0</span>
+          <div class="card col-panel">
+            <div class="col-header">
+              <span>Material Support</span>
+              <span id="count-material_support" class="text-xs text-muted">0</span>
             </div>
-            <div class="overflow-x-auto thin-scroll max-h-[68vh]">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50/80 sticky top-0 text-[11px] text-slate-500 border-b border-slate-200">
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-1.5 px-2.5 font-semibold">Nama Barang</th>
-                    <th class="py-1.5 px-2 font-semibold">Ukuran</th>
-                    <th class="py-1.5 px-2 font-semibold text-right">Stok</th>
-                    <th class="py-1.5 px-2.5 font-semibold">Lokasi</th>
+                    <th>Nama Barang</th>
+                    <th>Ukuran</th>
+                    <th class="text-right">Stok</th>
+                    <th>Lokasi</th>
                   </tr>
                 </thead>
-                <tbody id="tbody-material_support" class="divide-y divide-slate-100 text-xs"></tbody>
+                <tbody id="tbody-material_support"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Kolom 3: Tools -->
-          <div class="bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden">
-            <div class="px-3 py-2 bg-amber-50/70 border-b border-slate-200 flex items-center justify-between">
-              <span class="font-bold text-xs text-amber-950">3. Tools</span>
-              <span id="count-tools" class="text-[11px] font-semibold text-amber-800">0</span>
+          <div class="card col-panel">
+            <div class="col-header tools-head">
+              <span>Tools</span>
+              <span id="count-tools" class="text-xs">0</span>
             </div>
-            <div class="overflow-x-auto thin-scroll max-h-[68vh]">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50/80 sticky top-0 text-[11px] text-slate-500 border-b border-slate-200">
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-1.5 px-2.5 font-semibold">Nama Barang</th>
-                    <th class="py-1.5 px-2 font-semibold">Ukuran</th>
-                    <th class="py-1.5 px-2 font-semibold text-right">Stok</th>
-                    <th class="py-1.5 px-2.5 font-semibold">Lokasi</th>
+                    <th>Nama Barang</th>
+                    <th>Ukuran</th>
+                    <th class="text-right">Stok</th>
+                    <th>Lokasi</th>
                   </tr>
                 </thead>
-                <tbody id="tbody-tools" class="divide-y divide-slate-100 text-xs"></tbody>
+                <tbody id="tbody-tools"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Kolom 4: Material Reuse -->
-          <div class="bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden">
-            <div class="px-3 py-2 bg-emerald-50/70 border-b border-slate-200 flex items-center justify-between">
-              <span class="font-bold text-xs text-emerald-950">4. Material Reuse</span>
-              <span id="count-material_reuse" class="text-[11px] font-semibold text-emerald-800">0</span>
+          <div class="card col-panel">
+            <div class="col-header reuse-head">
+              <span>Material Reuse</span>
+              <span id="count-material_reuse" class="text-xs">0</span>
             </div>
-            <div class="overflow-x-auto thin-scroll max-h-[68vh]">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50/80 sticky top-0 text-[11px] text-slate-500 border-b border-slate-200">
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-1.5 px-2.5 font-semibold">Nama Barang</th>
-                    <th class="py-1.5 px-2 font-semibold">Ukuran</th>
-                    <th class="py-1.5 px-2 font-semibold text-right">Stok</th>
-                    <th class="py-1.5 px-2.5 font-semibold">Lokasi</th>
+                    <th>Nama Barang</th>
+                    <th>Ukuran</th>
+                    <th class="text-right">Stok</th>
+                    <th>Lokasi</th>
                   </tr>
                 </thead>
-                <tbody id="tbody-material_reuse" class="divide-y divide-slate-100 text-xs"></tbody>
+                <tbody id="tbody-material_reuse"></tbody>
               </table>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: BARANG MASUK / RETUR SISA (BATCH) ==================== -->
-      <section id="view-masuk" class="hidden space-y-3">
-        <div class="bg-white border border-slate-200 rounded-lg p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <!-- TAB 2: BARANG MASUK / RETUR SISA (BATCH) -->
+      <section id="view-masuk" class="hidden">
+        <div class="card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2" style="flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
             <div>
-              <h2 class="font-bold text-sm text-slate-900">Input Barang Masuk & Retur Sisa Proyek (Batch)</h2>
-              <p class="text-[11px] text-slate-500">Tambahkan beberapa item ke antrean di bawah, lalu klik Simpan Barang Masuk sekaligus.</p>
+              <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
+              <div class="text-xs text-muted">Tambah banyak barang ke daftar di bawah, lalu simpan sekaligus.</div>
             </div>
-            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
-              <button type="button" id="modePurchaseBtn" onclick="setInboundMode('purchase')"
-                class="px-3 py-1.5 rounded-md font-semibold bg-white text-slate-900 shadow-sm">
-                Pembelian Baru
-              </button>
-              <button type="button" id="modeReturnBtn" onclick="setInboundMode('project_return')"
-                class="px-3 py-1.5 rounded-md font-medium text-slate-600">
-                Retur Sisa Proyek
-              </button>
+            <div class="mode-switch">
+              <button type="button" id="modePurchaseBtn" class="mode-btn active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
+              <button type="button" id="modeReturnBtn" class="mode-btn" onclick="setInboundMode('project_return')">Retur Sisa Proyek</button>
             </div>
           </div>
 
           <!-- Header Batch -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div class="grid-4 p-3 mb-2" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;">
             <div id="wrapSourceChannel">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sumber Pembelian</label>
-              <select id="inSourceChannel" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs">
+              <label class="block text-xs font-semibold text-muted mb-1">Sumber Pembelian</label>
+              <select id="inSourceChannel">
                 <option value="offline">Toko Offline</option>
                 <option value="online">Pembelian Online</option>
               </select>
             </div>
             <div id="wrapOriginProject" class="hidden">
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Asal Proyek (Manual)</label>
-              <input id="inOriginProject" list="projectHistoryList" type="text" placeholder="Ketik nama proyek..."
-                class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs" />
+              <label class="block text-xs font-semibold text-muted mb-1">Asal Proyek (Manual)</label>
+              <input id="inOriginProject" list="projectHistoryList" type="text" placeholder="Ketik nama proyek..." />
             </div>
             <div>
-              <label id="lblHandedOver" class="block text-[11px] font-semibold text-slate-600 mb-1">Diserahkan Oleh (Toko / Kurir)</label>
-              <input id="inHandedOver" type="text" placeholder="Nama toko atau kurir..."
-                class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs" />
+              <label id="lblHandedOver" class="block text-xs font-semibold text-muted mb-1">Diserahkan Oleh (Toko / Kurir)</label>
+              <input id="inHandedOver" type="text" placeholder="Nama toko atau kurir..." />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal Masuk</label>
-              <input id="inDate" type="date"
-                class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs" />
+              <label class="block text-xs font-semibold text-muted mb-1">Tanggal Masuk</label>
+              <input id="inDate" type="date" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Keterangan Nota / Catatan</label>
-              <input id="inNotes" type="text" placeholder="Opsional..."
-                class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs" />
+              <label class="block text-xs font-semibold text-muted mb-1">Keterangan</label>
+              <input id="inNotes" type="text" placeholder="Opsional..." />
             </div>
           </div>
 
-          <!-- Form Tambah Item ke Antrean -->
-          <div class="border border-slate-200 rounded-lg p-3 space-y-3">
-            <div class="text-xs font-bold text-slate-800">Tambah Item ke Daftar Antrean</div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
-              <!-- Nama Barang (Purchase: Input + Autosuggestion | Return: Dropdown barang keluar) -->
-              <div class="lg:col-span-2" id="wrapItemNamePurchase">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Barang (Autosuggestion Stok)</label>
-                <input id="itemNameInput" list="existingNamesList" type="text" oninput="onPurchaseNameChange()"
-                  placeholder="Ketik nama barang..."
-                  class="w-full px-2.5 py-1.5 rounded border border-slate-300 text-xs focus:outline-none focus:border-slate-900" />
+          <!-- Field Tambah Barang -->
+          <div class="p-3 mb-2" style="border:1px solid var(--border);border-radius:7px;">
+            <div class="font-semibold text-xs mb-2">Input Item ke Antrean</div>
+            <div class="grid-6">
+              <div id="wrapItemNamePurchase" style="grid-column: span 2;">
+                <label class="block text-xs text-muted mb-1">Nama Barang (Autosuggestion Stok)</label>
+                <input id="itemNameInput" list="existingNamesList" type="text" oninput="onPurchaseNameChange()" placeholder="Ketik nama barang..." />
                 <datalist id="existingNamesList"></datalist>
               </div>
 
-              <div class="lg:col-span-2 hidden" id="wrapItemNameReturn">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Pilih Barang Keluar (Utama / Support)</label>
-                <select id="returnItemSelect" onchange="onReturnItemSelect()"
-                  class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs">
+              <div id="wrapItemNameReturn" class="hidden" style="grid-column: span 2;">
+                <label class="block text-xs text-muted mb-1">Pilih Barang Keluar (Utama / Support)</label>
+                <select id="returnItemSelect" onchange="onReturnItemSelect()">
                   <option value="">-- Pilih material yang pernah keluar --</option>
                 </select>
               </div>
 
-              <!-- Kategori (Khusus Purchase; untuk Return otomatis material_reuse) -->
               <div id="wrapItemCategory">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Kategori</label>
-                <select id="itemCategorySelect" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs">
+                <label class="block text-xs text-muted mb-1">Kategori</label>
+                <select id="itemCategorySelect">
                   <option value="material_utama">Material Utama</option>
                   <option value="material_support">Material Support</option>
                   <option value="tools">Tools</option>
                 </select>
               </div>
 
-              <!-- Ukuran -->
               <div>
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Ukuran / Spesifikasi</label>
-                <input id="itemSizeInput" type="text" placeholder="Contoh: 40x40mm x 6m"
-                  class="w-full px-2.5 py-1.5 rounded border border-slate-300 text-xs focus:outline-none focus:border-slate-900" />
+                <label class="block text-xs text-muted mb-1">Ukuran</label>
+                <input id="itemSizeInput" type="text" placeholder="Pilih atau ketik ukuran" />
               </div>
 
-              <!-- Jumlah & Satuan -->
-              <div class="grid grid-cols-2 gap-1.5">
+              <div class="grid-2 gap-1">
                 <div>
-                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Jumlah</label>
-                  <input id="itemQtyInput" type="number" step="0.01" min="0.01" placeholder="0"
-                    class="w-full px-2 py-1.5 rounded border border-slate-300 text-xs" />
+                  <label class="block text-xs text-muted mb-1">Jumlah</label>
+                  <input id="itemQtyInput" type="number" step="0.01" min="0.01" placeholder="0" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Satuan</label>
-                  <input id="itemUnitInput" type="text" placeholder="pcs/m/ltr"
-                    class="w-full px-2 py-1.5 rounded border border-slate-300 text-xs" />
+                  <label class="block text-xs text-muted mb-1">Satuan</label>
+                  <input id="itemUnitInput" type="text" placeholder="pcs/m/ltr" />
                 </div>
               </div>
 
-              <!-- Lokasi Rak -->
               <div>
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Lokasi Rak</label>
-                <input id="itemLocationInput" type="text" placeholder="Rak A1..."
-                  class="w-full px-2.5 py-1.5 rounded border border-slate-300 text-xs" />
+                <label class="block text-xs text-muted mb-1">Lokasi Rak</label>
+                <input id="itemLocationInput" type="text" placeholder="Rak / Box..." />
               </div>
             </div>
 
-            <!-- Pilihan Ukuran Tersedia dari Stok (Muncul otomatis saat nama barang cocok) -->
-            <div id="sizeChipsContainer" class="hidden flex flex-wrap items-center gap-1.5 pt-1">
-              <span class="text-[11px] text-slate-500 font-medium">Ukuran tersedia di stok:</span>
-              <div id="sizeChipsList" class="flex flex-wrap gap-1.5"></div>
+            <div id="sizeChipsContainer" class="hidden mt-2 flex items-center gap-1" style="flex-wrap:wrap;">
+              <span class="text-xs text-muted">Pilihan ukuran di stok:</span>
+              <div id="sizeChipsList" class="flex items-center gap-1" style="flex-wrap:wrap;"></div>
             </div>
 
-            <div class="flex justify-end">
-              <button type="button" onclick="addQueueItem()"
-                class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition">
-                + Tambah ke Daftar
-              </button>
+            <div class="flex justify-end mt-2">
+              <button type="button" class="btn-primary" onclick="addQueueItem()">+ Tambah ke Daftar</button>
             </div>
           </div>
 
-          <!-- Tabel Antrean Batch -->
-          <div class="border border-slate-200 rounded-lg overflow-hidden">
-            <div class="bg-slate-50 px-3 py-2 border-b border-slate-200 flex items-center justify-between">
-              <span class="font-bold text-xs text-slate-800">Daftar Barang Siap Disimpan (<span id="queueCount">0</span> item)</span>
-              <button type="button" onclick="clearQueue()" class="text-[11px] text-red-600 hover:underline">Kosongkan Daftar</button>
+          <!-- Tabel Antrean -->
+          <div class="card" style="overflow:hidden;">
+            <div class="col-header">
+              <span>Daftar Antrean (<span id="queueCount">0</span> item)</span>
+              <button type="button" class="item-link text-red text-xs" onclick="clearQueue()">Kosongkan</button>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-slate-50/60 text-[11px] text-slate-500 border-b border-slate-200">
+            <div class="table-wrap" style="max-height:36vh;">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-2 px-3">No</th>
-                    <th class="py-2 px-3">Nama Barang</th>
-                    <th class="py-2 px-3">Kategori Tujuan</th>
-                    <th class="py-2 px-3">Ukuran</th>
-                    <th class="py-2 px-3 text-right">Jumlah</th>
-                    <th class="py-2 px-3">Satuan</th>
-                    <th class="py-2 px-3">Lokasi Rak</th>
-                    <th class="py-2 px-3 text-center">Aksi</th>
+                    <th>No</th>
+                    <th>Nama Barang</th>
+                    <th>Kategori</th>
+                    <th>Ukuran</th>
+                    <th class="text-right">Jumlah</th>
+                    <th>Satuan</th>
+                    <th>Lokasi</th>
+                    <th class="text-center">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="queueTableBody" class="divide-y divide-slate-100">
-                  <tr>
-                    <td colspan="8" class="py-6 text-center text-slate-400">Belum ada barang di antrean.</td>
-                  </tr>
+                <tbody id="queueTableBody">
+                  <tr><td colspan="8" class="text-center text-muted py-4">Belum ada barang di antrean.</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="bg-slate-50 px-3 py-2.5 border-t border-slate-200 flex items-center justify-end gap-2">
-              <button id="btnSaveBatch" type="button" onclick="submitInboundBatch()"
-                class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm transition">
-                Simpan Barang Masuk
-              </button>
+            <div class="p-3 flex justify-end" style="background:#f8fafc;border-top:1px solid var(--border);">
+              <button id="btnSaveBatch" type="button" class="btn-success" onclick="submitInboundBatch()">Simpan Barang Masuk</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: TOOLS AKTIF ==================== -->
-      <section id="view-tools" class="hidden space-y-3">
-        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <div>
-              <h2 class="font-bold text-sm text-slate-900">Tools Aktif (Sedang Dipinjam)</h2>
-              <p class="text-[11px] text-slate-500">Daftar alat kerja yang keluar dari toolroom dan wajib dikembalikan pekerja.</p>
-            </div>
-            <span id="activeToolsSummary" class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">0 dipinjam</span>
+      <!-- TAB 3: TOOLS AKTIF -->
+      <section id="view-tools" class="hidden">
+        <div class="card" style="overflow:hidden;">
+          <div class="col-header tools-head">
+            <span>Tools Aktif (Sedang Dipinjam)</span>
+            <span id="activeToolsSummary">0 dipinjam</span>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-50/70 text-[11px] text-slate-500 border-b border-slate-200">
+          <div class="table-wrap">
+            <table>
+              <thead>
                 <tr>
-                  <th class="py-2 px-3">Nama Tool</th>
-                  <th class="py-2 px-3">Ukuran/Tipe</th>
-                  <th class="py-2 px-3 text-right">Qty</th>
-                  <th class="py-2 px-3">Proyek</th>
-                  <th class="py-2 px-3">Peminjam</th>
-                  <th class="py-2 px-3">Waktu Pinjam</th>
-                  <th class="py-2 px-3">Admin</th>
-                  <th class="py-2 px-3 text-right">Pengembalian</th>
+                  <th>Nama Tool</th>
+                  <th>Ukuran</th>
+                  <th class="text-right">Qty</th>
+                  <th>Proyek</th>
+                  <th>Peminjam</th>
+                  <th>Jam Pinjam</th>
+                  <th>Admin</th>
+                  <th class="text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="activeToolsTableBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="activeToolsTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 4: REKAP HARIAN ==================== -->
-      <section id="view-rekap" class="hidden space-y-3">
-        <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- TAB 4: REKAP HARIAN -->
+      <section id="view-rekap" class="hidden">
+        <div class="card p-3 mb-2 flex items-center justify-between gap-2" style="flex-wrap:wrap;">
           <div class="flex items-center gap-2">
-            <label class="text-xs font-semibold text-slate-700">Tanggal Rekap:</label>
-            <input id="rekapDateInput" type="date" onchange="loadDailySummary()"
-              class="px-2.5 py-1.5 rounded border border-slate-300 text-xs" />
+            <label class="text-xs font-semibold">Tanggal:</label>
+            <input id="rekapDateInput" type="date" style="width:auto;" onchange="loadDailySummary()" />
           </div>
-          <button onclick="copyWhatsAppRecap()"
-            class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition">
-            Salin Rekap WhatsApp
-          </button>
+          <button type="button" class="btn-success" onclick="copyWhatsAppRecap()">Salin Rekap WhatsApp</button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <!-- Rekap Barang Masuk -->
-          <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div class="px-3 py-2 bg-emerald-50/70 border-b border-slate-200 font-bold text-xs text-emerald-950">
-              Log Barang Masuk & Retur Sisa
-            </div>
-            <div class="overflow-x-auto max-h-[60vh] thin-scroll">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-slate-50 text-[11px] text-slate-500 border-b border-slate-200">
+        <div class="grid-2">
+          <div class="card" style="overflow:hidden;">
+            <div class="col-header reuse-head"><span>Barang Masuk & Retur Sisa</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-1.5 px-2.5">Barang</th>
-                    <th class="py-1.5 px-2">Jenis</th>
-                    <th class="py-1.5 px-2 text-right">Qty</th>
-                    <th class="py-1.5 px-2">Penyerah</th>
-                    <th class="py-1.5 px-2.5">Rak</th>
+                    <th>Barang</th>
+                    <th>Jenis</th>
+                    <th class="text-right">Qty</th>
+                    <th>Penyerah</th>
+                    <th>Lokasi</th>
                   </tr>
                 </thead>
-                <tbody id="rekapInboundBody" class="divide-y divide-slate-100"></tbody>
+                <tbody id="rekapInboundBody"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Rekap Barang Keluar -->
-          <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div class="px-3 py-2 bg-blue-50/70 border-b border-slate-200 font-bold text-xs text-blue-950">
-              Log Barang Keluar Proyek
-            </div>
-            <div class="overflow-x-auto max-h-[60vh] thin-scroll">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-slate-50 text-[11px] text-slate-500 border-b border-slate-200">
+          <div class="card" style="overflow:hidden;">
+            <div class="col-header"><span>Barang Keluar Proyek</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
                   <tr>
-                    <th class="py-1.5 px-2.5">Barang</th>
-                    <th class="py-1.5 px-2 text-right">Qty</th>
-                    <th class="py-1.5 px-2">Proyek</th>
-                    <th class="py-1.5 px-2">Pengambil</th>
-                    <th class="py-1.5 px-2.5">Admin</th>
+                    <th>Barang</th>
+                    <th class="text-right">Qty</th>
+                    <th>Proyek</th>
+                    <th>Pengambil</th>
+                    <th>Admin</th>
                   </tr>
                 </thead>
-                <tbody id="rekapOutboundBody" class="divide-y divide-slate-100"></tbody>
+                <tbody id="rekapOutboundBody"></tbody>
               </table>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 5: DASHBOARD OWNER ==================== -->
-      <section id="view-owner" class="hidden space-y-4">
-        <!-- Blok 1: Analitik Stok Material (Dipisah dari Tools) -->
-        <div class="space-y-2">
-          <h2 class="font-bold text-sm text-slate-900">Monitoring Stok Material (Utama, Support & Reuse)</h2>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <!-- Stok Tinggal 1 -->
-            <div class="bg-white border border-red-200 rounded-lg overflow-hidden">
-              <div class="px-3 py-2 bg-red-50 border-b border-red-200 flex items-center justify-between">
-                <span class="font-bold text-xs text-red-900">Material Stok Tinggal 1</span>
-                <span id="ownerCountOne" class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">0</span>
-              </div>
-              <table class="w-full text-left text-xs">
-                <tbody id="ownerListOne" class="divide-y divide-slate-100"></tbody>
-              </table>
+      <!-- TAB 5: DASHBOARD OWNER -->
+      <section id="view-owner" class="hidden">
+        <div class="font-bold text-sm mb-2">Rekap Stok Material (Utama, Support & Reuse)</div>
+        <div class="grid-3 mb-2">
+          <div class="card" style="overflow:hidden;border-color:#fecaca;">
+            <div class="col-header" style="background:var(--red-bg);color:var(--red);">
+              <span>Stok Tinggal 1</span>
+              <span id="ownerCountOne">0</span>
             </div>
-
-            <!-- 5 Stok Paling Sedikit -->
-            <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-              <div class="px-3 py-2 bg-amber-50/70 border-b border-slate-200 font-bold text-xs text-amber-950">
-                5 Material Stok Paling Sedikit
-              </div>
-              <table class="w-full text-left text-xs">
-                <tbody id="ownerListLow" class="divide-y divide-slate-100"></tbody>
-              </table>
+            <div class="table-wrap" style="max-height:240px;">
+              <table><tbody id="ownerListOne"></tbody></table>
             </div>
+          </div>
 
-            <!-- 5 Stok Terbanyak -->
-            <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-              <div class="px-3 py-2 bg-emerald-50/70 border-b border-slate-200 font-bold text-xs text-emerald-950">
-                5 Material Stok Terbanyak
-              </div>
-              <table class="w-full text-left text-xs">
-                <tbody id="ownerListHigh" class="divide-y divide-slate-100"></tbody>
-              </table>
+          <div class="card" style="overflow:hidden;">
+            <div class="col-header tools-head"><span>5 Stok Paling Sedikit</span></div>
+            <div class="table-wrap" style="max-height:240px;">
+              <table><tbody id="ownerListLow"></tbody></table>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden;">
+            <div class="col-header reuse-head"><span>5 Stok Terbanyak</span></div>
+            <div class="table-wrap" style="max-height:240px;">
+              <table><tbody id="ownerListHigh"></tbody></table>
             </div>
           </div>
         </div>
 
-        <!-- Blok 2: Kondisi & Aset Tools (Terpisah dari Material) -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-            <div>
-              <h2 class="font-bold text-sm text-slate-900">Kondisi & Status Aset Tools (Terpisah)</h2>
-              <p class="text-[11px] text-slate-500">Pantauan kondisi fisik peralatan operasional toolroom dan unit yang sedang dipinjam.</p>
-            </div>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 font-semibold">Baik: <span id="toolStatBaik">0</span></span>
-              <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-800 font-semibold">Dipinjam: <span id="toolStatDipinjam">0</span></span>
-              <span class="px-2.5 py-1 rounded bg-orange-50 text-orange-800 font-semibold">Rusak: <span id="toolStatRusak">0</span></span>
-              <span class="px-2.5 py-1 rounded bg-red-50 text-red-800 font-semibold">Hilang: <span id="toolStatHilang">0</span></span>
+        <div class="card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2" style="flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">
+            <div class="font-bold text-sm">Kondisi & Status Aset Tools (Terpisah)</div>
+            <div class="flex items-center gap-2 text-xs" style="flex-wrap:wrap;">
+              <span class="badge-cond cond-baik">Baik: <span id="toolStatBaik">0</span></span>
+              <span class="badge-cond cond-perlu_cek">Dipinjam: <span id="toolStatDipinjam">0</span></span>
+              <span class="badge-cond cond-rusak">Rusak: <span id="toolStatRusak">0</span></span>
+              <span class="badge-cond cond-hilang">Hilang: <span id="toolStatHilang">0</span></span>
             </div>
           </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-50 text-[11px] text-slate-500 border-b border-slate-200">
+          <div class="table-wrap" style="max-height:300px;">
+            <table>
+              <thead>
                 <tr>
-                  <th class="py-1.5 px-2.5">Nama Tool</th>
-                  <th class="py-1.5 px-2">Ukuran/Tipe</th>
-                  <th class="py-1.5 px-2 text-right">Stok Tersedia</th>
-                  <th class="py-1.5 px-2">Lokasi</th>
-                  <th class="py-1.5 px-2.5">Kondisi</th>
+                  <th>Nama Tool</th>
+                  <th>Ukuran</th>
+                  <th class="text-right">Stok Tersedia</th>
+                  <th>Lokasi</th>
+                  <th>Kondisi</th>
                 </tr>
               </thead>
-              <tbody id="ownerToolsTableBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="ownerToolsTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
-
     </main>
   </div>
 
-  <!-- ================= POPUP MODAL: KELUAR BARANG / PINJAM TOOL ================= -->
-  <div id="actionModal" class="fixed inset-0 bg-slate-950/60 z-40 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full border border-slate-200 shadow-xl overflow-hidden">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+  <!-- MODAL KELUAR BARANG / PINJAM TOOL -->
+  <div id="actionModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
         <div>
-          <span id="modalBadge" class="text-[10px] uppercase tracking-wider font-bold text-amber-400">CATAT BARANG KELUAR</span>
-          <h3 id="modalItemName" class="font-bold text-sm mt-0.5">Nama Barang</h3>
+          <div id="modalBadge" style="font-size:10px;text-transform:uppercase;color:#fbbf24;font-weight:700;">CATAT BARANG KELUAR</div>
+          <div id="modalItemName" class="font-bold text-sm mt-1">Nama Barang</div>
         </div>
-        <button onclick="closeActionModal()" class="text-slate-400 hover:text-white text-lg leading-none">×</button>
+        <button type="button" onclick="closeActionModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
 
-      <form id="actionModalForm" onsubmit="submitActionModal(event)" class="p-4 space-y-3 text-xs">
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center justify-between">
+      <form id="actionModalForm" onsubmit="submitActionModal(event)" class="p-4">
+        <div class="p-2 mb-2 flex items-center justify-between" style="background:#f8fafc;border:1px solid var(--border);border-radius:6px;">
           <div>
-            <div class="text-[11px] text-slate-500">Ukuran & Lokasi</div>
-            <div id="modalItemMeta" class="font-semibold text-slate-800">-</div>
+            <div class="text-xs text-muted">Ukuran & Lokasi</div>
+            <div id="modalItemMeta" class="font-semibold text-xs">-</div>
           </div>
           <div class="text-right">
-            <div class="text-[11px] text-slate-500">Stok Tersedia</div>
-            <div id="modalItemStock" class="font-bold text-emerald-700 text-sm">0</div>
+            <div class="text-xs text-muted">Stok Tersedia</div>
+            <div id="modalItemStock" class="font-bold text-emerald text-sm">0</div>
           </div>
         </div>
 
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Proyek (Input Manual)</label>
-          <input id="modalProjectInput" list="projectHistoryList" type="text" required
-            placeholder="Ketik atau pilih nama proyek..."
-            class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900" />
+        <div class="mb-2">
+          <label class="block text-xs font-semibold mb-1">Nama Proyek (Manual)</label>
+          <input id="modalProjectInput" list="projectHistoryList" type="text" required placeholder="Ketik nama proyek..." />
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid-2 gap-2 mb-2">
           <div>
-            <label id="modalWorkerLabel" class="block text-[11px] font-semibold text-slate-700 mb-1">Pekerja Pengambil</label>
-            <input id="modalWorkerInput" type="text" required placeholder="Nama pekerja..."
-              class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900" />
+            <label id="modalWorkerLabel" class="block text-xs font-semibold mb-1">Pekerja Pengambil</label>
+            <input id="modalWorkerInput" type="text" required placeholder="Nama pekerja..." />
           </div>
           <div>
-            <label id="modalQtyLabel" class="block text-[11px] font-semibold text-slate-700 mb-1">Jumlah Keluar</label>
-            <input id="modalQtyInput" type="number" step="0.01" min="0.01" required
-              class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900" />
+            <label id="modalQtyLabel" class="block text-xs font-semibold mb-1">Jumlah Keluar</label>
+            <input id="modalQtyInput" type="number" step="0.01" min="0.01" required />
           </div>
         </div>
 
-        <div id="modalNotesWrap">
-          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Keterangan (Opsional)</label>
-          <input id="modalNotesInput" type="text" placeholder="Catatan pemakaian..."
-            class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900" />
+        <div id="modalNotesWrap" class="mb-2">
+          <label class="block text-xs font-semibold mb-1">Keterangan</label>
+          <input id="modalNotesInput" type="text" placeholder="Opsional..." />
         </div>
 
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-          <button type="button" onclick="closeActionModal()"
-            class="px-3.5 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium">
-            Batal
-          </button>
-          <button id="modalSubmitBtn" type="submit"
-            class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">
-            Simpan Transaksi
-          </button>
+        <div class="flex justify-end gap-2 mt-2" style="padding-top:10px;border-top:1px solid var(--border);">
+          <button type="button" class="btn-ghost" onclick="closeActionModal()">Batal</button>
+          <button id="modalSubmitBtn" type="submit" class="btn-primary">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ================= POPUP MODAL: KEMBALIKAN TOOL ================= -->
-  <div id="returnToolModal" class="fixed inset-0 bg-slate-950/60 z-40 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-sm w-full border border-slate-200 shadow-xl overflow-hidden">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
-        <h3 class="font-bold text-sm">Pengembalian Tool</h3>
-        <button onclick="closeReturnToolModal()" class="text-slate-400 hover:text-white text-lg leading-none">×</button>
+  <!-- MODAL KEMBALIKAN TOOL -->
+  <div id="returnToolModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:380px;">
+      <div class="modal-head">
+        <div class="font-bold text-sm">Pengembalian Tool</div>
+        <button type="button" onclick="closeReturnToolModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
-      <form onsubmit="submitReturnTool(event)" class="p-4 space-y-3 text-xs">
-        <div id="returnToolInfo" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-medium text-slate-800"></div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Kondisi Saat Dikembalikan</label>
-          <select id="returnToolStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+      <form onsubmit="submitReturnTool(event)" class="p-4">
+        <div id="returnToolInfo" class="p-2 mb-2 text-xs font-medium" style="background:#f8fafc;border:1px solid var(--border);border-radius:6px;"></div>
+        <div class="mb-2">
+          <label class="block text-xs font-semibold mb-1">Kondisi Saat Kembali</label>
+          <select id="returnToolStatus">
             <option value="returned">Baik / Normal (Kembali ke Stok)</option>
             <option value="damaged">Rusak (Kembali ke Gudang, Tandai Rusak)</option>
             <option value="lost">Hilang (Tidak Kembali ke Stok)</option>
           </select>
         </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Catatan Pengembalian</label>
-          <input id="returnToolNotes" type="text" placeholder="Opsional..."
-            class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+        <div class="mb-2">
+          <label class="block text-xs font-semibold mb-1">Catatan</label>
+          <input id="returnToolNotes" type="text" placeholder="Opsional..." />
         </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeReturnToolModal()" class="px-3 py-1.5 rounded-lg border border-slate-200">Batal</button>
-          <button type="submit" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
-            Konfirmasi Kembali
-          </button>
+        <div class="flex justify-end gap-2 mt-2">
+          <button type="button" class="btn-ghost" onclick="closeReturnToolModal()">Batal</button>
+          <button type="submit" class="btn-success">Konfirmasi</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Datalist Riwayat Proyek Lokal -->
   <datalist id="projectHistoryList"></datalist>
 
   <script>
-    // ================= STATE GLOBAL =================
     const API_URL = '/api/fabmat';
     let sessionToken = '';
     let currentUser = null;
@@ -713,7 +1010,6 @@
     let dailyInboundLogs = [];
     let dailyOutboundLogs = [];
 
-    // Data simulasi bila dijalankan tanpa server API
     const SEED_ITEMS = [
       { id: '1', item_code: 'ITM-01', name: 'Besi Galvanis', size_spec: '40x40mm x 6m', category: 'material_utama', unit: 'batang', stock_qty: 24, location: 'Rak A1', tool_condition: 'baik' },
       { id: '2', item_code: 'ITM-02', name: 'Besi Galvanis', size_spec: '50x50mm x 6m', category: 'material_utama', unit: 'batang', stock_qty: 12, location: 'Rak A1', tool_condition: 'baik' },
@@ -733,7 +1029,6 @@
       { id: 'L1', item_id: '8', tool_name: 'Mesin Las Inverter', size_spec: '160A', qty: 1, project_name: 'Kanopi Ruko Lampineung', borrower_worker: 'Rahmat', issued_by_admin: 'Admin Gudang 1', borrowed_at: new Date().toISOString() }
     ];
 
-    // ================= HELPER & AUTH =================
     function todayISO() {
       return new Date().toISOString().slice(0, 10);
     }
@@ -744,23 +1039,27 @@
       }).format(new Date());
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
     function showToast(msg, isError = false) {
       const box = document.getElementById('toastBox');
       box.textContent = msg;
-      box.className = `fixed bottom-4 right-4 z-50 max-w-sm px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium text-white ${isError ? 'bg-red-600' : 'bg-slate-900 border border-slate-700'}`;
-      box.classList.remove('hidden');
+      box.className = isError ? 'toast error' : 'toast';
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
     }
 
-    function selectAccount(username, defaultPin) {
+    function selectAccount(username, pin) {
       document.getElementById('loginUsername').value = username;
-      document.getElementById('loginPin').value = defaultPin;
+      document.getElementById('loginPin').value = pin;
       document.querySelectorAll('.acc-card').forEach((el) => {
-        const active = el.dataset.acc === username;
-        el.className = active
-          ? 'acc-card text-left p-2.5 rounded-lg border-2 border-slate-900 bg-slate-50 transition'
-          : 'acc-card text-left p-2.5 rounded-lg border border-slate-200 hover:border-slate-400 transition';
+        el.classList.toggle('active', el.dataset.acc === username);
       });
     }
 
@@ -803,7 +1102,6 @@
         isOfflineFallback = false;
         enterWorkspace();
       } catch (err) {
-        // Fallback otomatis bila dibuka langsung sebagai file HTML tanpa backend Vercel
         const fallbackMap = {
           admin1: { username: 'admin1', full_name: 'Admin Gudang 1', role: 'admin_gudang', pin: '1234' },
           admin2: { username: 'admin2', full_name: 'Admin Gudang 2', role: 'admin_gudang', pin: '1234' },
@@ -817,7 +1115,7 @@
           items = JSON.parse(JSON.stringify(SEED_ITEMS));
           activeLoans = JSON.parse(JSON.stringify(SEED_LOANS));
           enterWorkspace();
-          showToast('Berjalan dalam mode simulasi lokal (tanpa server API)');
+          showToast('Mode simulasi lokal aktif');
         } else {
           errBox.textContent = err.message || 'Login gagal.';
           errBox.classList.remove('hidden');
@@ -831,18 +1129,14 @@
     function enterWorkspace() {
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-
       document.getElementById('headerDate').textContent = formatIndoDate();
       document.getElementById('headerUserName').textContent = currentUser.full_name;
       document.getElementById('headerUserRole').textContent = currentUser.role.replace('_', ' ');
-
-      const badge = document.getElementById('connStatusText');
-      badge.textContent = isOfflineFallback ? 'Mode Simulasi' : 'Live API';
+      document.getElementById('connStatusText').textContent = isOfflineFallback ? 'Simulasi' : 'Live API';
 
       document.getElementById('inDate').value = todayISO();
       document.getElementById('rekapDateInput').value = todayISO();
 
-      // Atur visibilitas tab berdasarkan role
       const isOwner = currentUser.role === 'owner';
       document.getElementById('tab-masuk').style.display = isOwner ? 'none' : '';
       switchTab(isOwner ? 'owner' : 'stok');
@@ -860,13 +1154,12 @@
       ['stok', 'masuk', 'tools', 'rekap', 'owner'].forEach((t) => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
         const btn = document.getElementById(`tab-${t}`);
-        if (btn) btn.className = t === tabName ? 'py-2.5 text-xs tab-active' : 'py-2.5 text-xs tab-inactive';
+        if (btn) btn.classList.toggle('active', t === tabName);
       });
       if (tabName === 'rekap') loadDailySummary();
       if (tabName === 'owner') renderOwnerDashboard();
     }
 
-    // ================= LOAD DATA & RENDER 4 KOLOM =================
     async function refreshAllData() {
       if (!isOfflineFallback) {
         try {
@@ -898,16 +1191,9 @@
 
     function updateProjectHistory(names) {
       const unique = Array.from(new Set((names || []).filter(Boolean)));
-      const dl = document.getElementById('projectHistoryList');
-      dl.innerHTML = unique.map((p) => `<option value="${escapeHtml(p)}"></option>`).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+      document.getElementById('projectHistoryList').innerHTML = unique
+        .map((p) => `<option value="${escapeHtml(p)}"></option>`)
+        .join('');
     }
 
     function renderStockColumns() {
@@ -925,27 +1211,22 @@
           );
         });
 
-        document.getElementById(`count-${cat}`).textContent = `${filtered.length} item`;
+        document.getElementById(`count-${cat}`).textContent = `${filtered.length}`;
         const tbody = document.getElementById(`tbody-${cat}`);
 
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400 text-[11px]">Tidak ada data</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Kosong</td></tr>`;
           return;
         }
 
         tbody.innerHTML = filtered.map((it) => {
-          const lowClass = Number(it.stock_qty) <= 1 ? 'text-red-600 font-bold' : 'text-slate-800 font-semibold';
+          const lowClass = Number(it.stock_qty) <= 1 ? 'text-red font-bold' : 'font-semibold';
           return `
-            <tr class="row-hover transition">
-              <td class="py-1.5 px-2.5">
-                <button type="button" onclick="openActionModal('${it.id}')"
-                  class="text-left font-medium text-blue-700 hover:text-blue-900 hover:underline leading-tight">
-                  ${escapeHtml(it.name)}
-                </button>
-              </td>
-              <td class="py-1.5 px-2 text-slate-600 whitespace-nowrap">${escapeHtml(it.size_spec || '-')}</td>
-              <td class="py-1.5 px-2 text-right whitespace-nowrap ${lowClass}">${Number(it.stock_qty)} <span class="text-[10px] font-normal text-slate-400">${escapeHtml(it.unit)}</span></td>
-              <td class="py-1.5 px-2.5 text-slate-500 whitespace-nowrap">${escapeHtml(it.location)}</td>
+            <tr>
+              <td><button type="button" class="item-link" onclick="openActionModal('${it.id}')">${escapeHtml(it.name)}</button></td>
+              <td class="text-muted whitespace-nowrap">${escapeHtml(it.size_spec || '-')}</td>
+              <td class="text-right whitespace-nowrap ${lowClass}">${Number(it.stock_qty)} <span class="text-xs text-muted">${escapeHtml(it.unit)}</span></td>
+              <td class="text-muted whitespace-nowrap">${escapeHtml(it.location)}</td>
             </tr>
           `;
         }).join('');
@@ -954,23 +1235,22 @@
       document.getElementById('statToolsOut').textContent = `${activeLoans.length} pinjaman`;
     }
 
-    // ================= POPUP KELUAR / PINJAM TOOL =================
     function openActionModal(itemId) {
       if (currentUser.role === 'owner') {
-        showToast('Mode Owner bersifat read-only (hanya pemantauan).', true);
+        showToast('Akun Owner hanya untuk pemantauan.', true);
         return;
       }
       const item = items.find((i) => i.id === itemId);
       if (!item) return;
       if (Number(item.stock_qty) <= 0) {
-        showToast(`Stok ${item.name} kosong (0).`, true);
+        showToast(`Stok ${item.name} kosong.`, true);
         return;
       }
 
       selectedModalItem = item;
       const isTool = item.category === 'tools';
 
-      document.getElementById('modalBadge').textContent = isTool ? 'PINJAM TOOL (TOOLROOM)' : 'CATAT BARANG KELUAR PROYEK';
+      document.getElementById('modalBadge').textContent = isTool ? 'PINJAM TOOL' : 'CATAT BARANG KELUAR';
       document.getElementById('modalItemName').textContent = item.name;
       document.getElementById('modalItemMeta').textContent = `${item.size_spec || '-'} • ${item.location}`;
       document.getElementById('modalItemStock').textContent = `${item.stock_qty} ${item.unit}`;
@@ -983,15 +1263,11 @@
       document.getElementById('modalNotesInput').value = '';
       document.getElementById('modalNotesWrap').classList.toggle('hidden', isTool);
 
-      const modal = document.getElementById('actionModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('actionModal').classList.add('open');
     }
 
     function closeActionModal() {
-      const modal = document.getElementById('actionModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('actionModal').classList.remove('open');
       selectedModalItem = null;
     }
 
@@ -1015,32 +1291,14 @@
 
       try {
         if (!isOfflineFallback) {
-          if (isTool) {
-            await apiRequest('borrow_tool', {
-              method: 'POST',
-              body: {
-                payload: {
-                  item_id: selectedModalItem.id,
-                  project_name: projectName,
-                  borrower_worker: worker,
-                  qty
-                }
-              }
-            });
-          } else {
-            await apiRequest('outbound', {
-              method: 'POST',
-              body: {
-                payload: {
-                  item_id: selectedModalItem.id,
-                  project_name: projectName,
-                  taken_by_worker: worker,
-                  qty,
-                  notes
-                }
-              }
-            });
-          }
+          await apiRequest(isTool ? 'borrow_tool' : 'outbound', {
+            method: 'POST',
+            body: {
+              payload: isTool
+                ? { item_id: selectedModalItem.id, project_name: projectName, borrower_worker: worker, qty }
+                : { item_id: selectedModalItem.id, project_name: projectName, taken_by_worker: worker, qty, notes }
+            }
+          });
           await refreshAllData();
         } else {
           selectedModalItem.stock_qty = Number(selectedModalItem.stock_qty) - qty;
@@ -1072,7 +1330,7 @@
           renderOwnerDashboard();
         }
 
-        showToast(isTool ? `Tool ${selectedModalItem.name} dicatat dipinjam oleh ${worker}` : `Keluar ${qty} ${selectedModalItem.unit} ${selectedModalItem.name}`);
+        showToast(isTool ? `Tool dipinjam oleh ${worker}` : 'Barang keluar tercatat');
         closeActionModal();
       } catch (err) {
         showToast(err.message, true);
@@ -1081,27 +1339,17 @@
       }
     }
 
-    // ================= BATCH BARANG MASUK & RETUR SISA =================
     function setInboundMode(mode) {
       inboundMode = mode;
       const isPurchase = mode === 'purchase';
-
-      document.getElementById('modePurchaseBtn').className = isPurchase
-        ? 'px-3 py-1.5 rounded-md font-semibold bg-white text-slate-900 shadow-sm'
-        : 'px-3 py-1.5 rounded-md font-medium text-slate-600';
-      document.getElementById('modeReturnBtn').className = !isPurchase
-        ? 'px-3 py-1.5 rounded-md font-semibold bg-white text-slate-900 shadow-sm'
-        : 'px-3 py-1.5 rounded-md font-medium text-slate-600';
+      document.getElementById('modePurchaseBtn').classList.toggle('active', isPurchase);
+      document.getElementById('modeReturnBtn').classList.toggle('active', !isPurchase);
 
       document.getElementById('wrapSourceChannel').classList.toggle('hidden', !isPurchase);
       document.getElementById('wrapOriginProject').classList.toggle('hidden', isPurchase);
       document.getElementById('lblHandedOver').textContent = isPurchase
         ? 'Diserahkan Oleh (Toko / Kurir)'
         : 'Diserahkan Oleh (Nama Pekerja)';
-      document.getElementById('inHandedOver').placeholder = isPurchase
-        ? 'Nama toko atau kurir...'
-        : 'Nama pekerja yang mengembalikan sisa...';
-
       document.getElementById('wrapItemNamePurchase').classList.toggle('hidden', !isPurchase);
       document.getElementById('wrapItemNameReturn').classList.toggle('hidden', isPurchase);
       document.getElementById('wrapItemCategory').classList.toggle('hidden', !isPurchase);
@@ -1109,61 +1357,49 @@
     }
 
     function populateInboundSuggestions() {
-      // Autosuggestion nama barang unik
       const uniqueNames = Array.from(new Set(items.map((i) => i.name)));
       document.getElementById('existingNamesList').innerHTML = uniqueNames
         .map((n) => `<option value="${escapeHtml(n)}"></option>`)
         .join('');
 
-      // Dropdown khusus Retur Sisa (ambil dari material_utama & material_support)
       const returnCandidates = items.filter((i) => ['material_utama', 'material_support'].includes(i.category));
-      const uniqueReturnNames = [];
+      const uniqueReturn = [];
       const seen = new Set();
       returnCandidates.forEach((it) => {
         if (!seen.has(it.name)) {
           seen.add(it.name);
-          uniqueReturnNames.push(it);
+          uniqueReturn.push(it);
         }
       });
 
-      const sel = document.getElementById('returnItemSelect');
-      sel.innerHTML = `<option value="">-- Pilih material yang pernah keluar --</option>` +
-        uniqueReturnNames.map((it) => `<option value="${escapeHtml(it.name)}" data-unit="${escapeHtml(it.unit)}">${escapeHtml(it.name)} (${it.category === 'material_utama' ? 'Utama' : 'Support'})</option>`).join('');
+      document.getElementById('returnItemSelect').innerHTML =
+        `<option value="">-- Pilih material yang pernah keluar --</option>` +
+        uniqueReturn.map((it) => `<option value="${escapeHtml(it.name)}" data-unit="${escapeHtml(it.unit)}">${escapeHtml(it.name)}</option>`).join('');
     }
 
     function onPurchaseNameChange() {
       const typed = document.getElementById('itemNameInput').value.trim().toLowerCase();
-      const chipsWrap = document.getElementById('sizeChipsContainer');
-      const chipsList = document.getElementById('sizeChipsList');
-
+      const wrap = document.getElementById('sizeChipsContainer');
+      const list = document.getElementById('sizeChipsList');
       if (!typed) {
-        chipsWrap.classList.add('hidden');
+        wrap.classList.add('hidden');
         return;
       }
 
       const matches = items.filter((i) => i.name.toLowerCase() === typed);
       if (matches.length === 0) {
-        chipsWrap.classList.add('hidden');
+        wrap.classList.add('hidden');
         return;
       }
 
-      // Set kategori otomatis mengikuti item yang sudah ada
       document.getElementById('itemCategorySelect').value = matches[0].category;
-
-      chipsList.innerHTML = matches.map((m) => `
-        <button type="button"
-          onclick="applyExistingSize('${escapeHtml(m.size_spec)}', '${escapeHtml(m.unit)}', '${escapeHtml(m.location)}', '${escapeHtml(m.category)}')"
-          class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-medium transition">
-          ${escapeHtml(m.size_spec || 'Standar')} (Stok: ${m.stock_qty} ${escapeHtml(m.unit)})
+      list.innerHTML = matches.map((m) => `
+        <button type="button" class="chip"
+          onclick="applyExistingSize('${escapeHtml(m.size_spec)}', '${escapeHtml(m.unit)}', '${escapeHtml(m.location)}', '${escapeHtml(m.category)}')">
+          ${escapeHtml(m.size_spec || 'Standar')} (${m.stock_qty} ${escapeHtml(m.unit)})
         </button>
-      `).join('') + `
-        <button type="button" onclick="focusNewSize()"
-          class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">
-          + Ukuran Baru
-        </button>
-      `;
-
-      chipsWrap.classList.remove('hidden');
+      `).join('') + `<button type="button" class="chip chip-new" onclick="focusNewSize()">+ Ukuran Baru</button>`;
+      wrap.classList.remove('hidden');
     }
 
     function applyExistingSize(sizeSpec, unit, location, category) {
@@ -1175,17 +1411,15 @@
     }
 
     function focusNewSize() {
-      const input = document.getElementById('itemSizeInput');
-      input.value = '';
-      input.focus();
+      const el = document.getElementById('itemSizeInput');
+      el.value = '';
+      el.focus();
     }
 
     function onReturnItemSelect() {
       const sel = document.getElementById('returnItemSelect');
       const opt = sel.options[sel.selectedIndex];
-      if (opt && opt.dataset.unit) {
-        document.getElementById('itemUnitInput').value = opt.dataset.unit;
-      }
+      if (opt && opt.dataset.unit) document.getElementById('itemUnitInput').value = opt.dataset.unit;
       document.getElementById('itemLocationInput').value = 'Area Reuse R1';
     }
 
@@ -1194,27 +1428,20 @@
       const name = isPurchase
         ? document.getElementById('itemNameInput').value.trim()
         : document.getElementById('returnItemSelect').value.trim();
-      const category = isPurchase
-        ? document.getElementById('itemCategorySelect').value
-        : 'material_reuse';
+      const category = isPurchase ? document.getElementById('itemCategorySelect').value : 'material_reuse';
       const size_spec = document.getElementById('itemSizeInput').value.trim();
       const qty = Number(document.getElementById('itemQtyInput').value);
       const unit = document.getElementById('itemUnitInput').value.trim() || 'pcs';
       const location = document.getElementById('itemLocationInput').value.trim() || 'Rak Umum';
 
-      if (!name) {
-        showToast('Nama barang wajib diisi/dipilih.', true);
-        return;
-      }
-      if (!qty || qty <= 0) {
-        showToast('Jumlah masuk harus lebih dari 0.', true);
+      if (!name || !qty || qty <= 0) {
+        showToast('Nama barang dan jumlah wajib diisi.', true);
         return;
       }
 
       inboundQueue.push({ name, category, size_spec, qty, unit, location });
       renderQueueTable();
 
-      // Reset field item agar siap input barang berikutnya
       document.getElementById('itemNameInput').value = '';
       document.getElementById('returnItemSelect').value = '';
       document.getElementById('itemSizeInput').value = '';
@@ -1236,42 +1463,39 @@
       document.getElementById('queueCount').textContent = inboundQueue.length;
       const tbody = document.getElementById('queueTableBody');
       if (inboundQueue.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">Belum ada barang di antrean.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Belum ada barang di antrean.</td></tr>`;
         return;
       }
 
-      const catLabel = {
+      const labels = {
         material_utama: 'Material Utama',
         material_support: 'Material Support',
         tools: 'Tools',
         material_reuse: 'Material Reuse'
       };
 
-      tbody.innerHTML = inboundQueue.map((row, i) => `
-        <tr class="row-hover">
-          <td class="py-1.5 px-3 text-slate-500">${i + 1}</td>
-          <td class="py-1.5 px-3 font-semibold text-slate-800">${escapeHtml(row.name)}</td>
-          <td class="py-1.5 px-3"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px]">${catLabel[row.category] || row.category}</span></td>
-          <td class="py-1.5 px-3 text-slate-600">${escapeHtml(row.size_spec || '-')}</td>
-          <td class="py-1.5 px-3 text-right font-bold text-emerald-700">${row.qty}</td>
-          <td class="py-1.5 px-3 text-slate-600">${escapeHtml(row.unit)}</td>
-          <td class="py-1.5 px-3 text-slate-600">${escapeHtml(row.location)}</td>
-          <td class="py-1.5 px-3 text-center">
-            <button type="button" onclick="removeQueueItem(${i})" class="text-red-600 hover:underline text-[11px]">Hapus</button>
-          </td>
+      tbody.innerHTML = inboundQueue.map((r, i) => `
+        <tr>
+          <td class="text-muted">${i + 1}</td>
+          <td class="font-semibold">${escapeHtml(r.name)}</td>
+          <td>${labels[r.category] || r.category}</td>
+          <td class="text-muted">${escapeHtml(r.size_spec || '-')}</td>
+          <td class="text-right font-bold text-emerald">${r.qty}</td>
+          <td class="text-muted">${escapeHtml(r.unit)}</td>
+          <td class="text-muted">${escapeHtml(r.location)}</td>
+          <td class="text-center"><button type="button" class="item-link text-red" onclick="removeQueueItem(${i})">Hapus</button></td>
         </tr>
       `).join('');
     }
 
     async function submitInboundBatch() {
       if (inboundQueue.length === 0) {
-        showToast('Tambahkan minimal 1 barang ke daftar terlebih dahulu.', true);
+        showToast('Daftar barang masih kosong.', true);
         return;
       }
-
       const handedOver = document.getElementById('inHandedOver').value.trim();
       if (!handedOver) {
-        showToast('Isi nama penyerah (toko/kurir atau pekerja) terlebih dahulu.', true);
+        showToast('Nama penyerah wajib diisi.', true);
         return;
       }
 
@@ -1329,7 +1553,7 @@
           renderOwnerDashboard();
         }
 
-        showToast(`Berhasil menyimpan ${inboundQueue.length} item barang masuk!`);
+        showToast(`${inboundQueue.length} item berhasil disimpan.`);
         inboundQueue = [];
         renderQueueTable();
         document.getElementById('inHandedOver').value = '';
@@ -1342,14 +1566,13 @@
       }
     }
 
-    // ================= TOOLS AKTIF & PENGEMBALIAN =================
     function renderActiveTools() {
       document.getElementById('badgeActiveTools').textContent = activeLoans.length;
       document.getElementById('activeToolsSummary').textContent = `${activeLoans.length} dipinjam`;
       const tbody = document.getElementById('activeToolsTableBody');
 
       if (activeLoans.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">Semua tools berada di toolroom.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Semua tools ada di toolroom.</td></tr>`;
         return;
       }
 
@@ -1358,20 +1581,15 @@
           ? new Date(l.borrowed_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
           : '-';
         return `
-          <tr class="row-hover">
-            <td class="py-2 px-3 font-semibold text-slate-900">${escapeHtml(l.tool_name)}</td>
-            <td class="py-2 px-3 text-slate-600">${escapeHtml(l.size_spec || '-')}</td>
-            <td class="py-2 px-3 text-right font-bold text-amber-700">${l.qty}</td>
-            <td class="py-2 px-3 text-slate-700">${escapeHtml(l.project_name)}</td>
-            <td class="py-2 px-3 font-medium text-slate-800">${escapeHtml(l.borrower_worker)}</td>
-            <td class="py-2 px-3 text-slate-500">${jam}</td>
-            <td class="py-2 px-3 text-slate-500">${escapeHtml(l.issued_by_admin || '-')}</td>
-            <td class="py-2 px-3 text-right">
-              <button type="button" onclick="openReturnToolModal('${l.id}')"
-                class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">
-                Kembalikan
-              </button>
-            </td>
+          <tr>
+            <td class="font-semibold">${escapeHtml(l.tool_name)}</td>
+            <td class="text-muted">${escapeHtml(l.size_spec || '-')}</td>
+            <td class="text-right font-bold text-amber">${l.qty}</td>
+            <td>${escapeHtml(l.project_name)}</td>
+            <td class="font-medium">${escapeHtml(l.borrower_worker)}</td>
+            <td class="text-muted">${jam}</td>
+            <td class="text-muted">${escapeHtml(l.issued_by_admin || '-')}</td>
+            <td class="text-right"><button type="button" class="btn-success py-1 px-2" onclick="openReturnToolModal('${l.id}')">Kembalikan</button></td>
           </tr>
         `;
       }).join('');
@@ -1379,24 +1597,20 @@
 
     function openReturnToolModal(loanId) {
       if (currentUser.role === 'owner') {
-        showToast('Mode Owner bersifat read-only.', true);
+        showToast('Akun Owner hanya untuk pemantauan.', true);
         return;
       }
       const loan = activeLoans.find((l) => l.id === loanId);
       if (!loan) return;
       selectedReturnLoan = loan;
-      document.getElementById('returnToolInfo').textContent = `${loan.tool_name} (${loan.qty} unit) — Peminjam: ${loan.borrower_worker} (${loan.project_name})`;
+      document.getElementById('returnToolInfo').textContent = `${loan.tool_name} (${loan.qty}) • ${loan.borrower_worker} (${loan.project_name})`;
       document.getElementById('returnToolStatus').value = 'returned';
       document.getElementById('returnToolNotes').value = '';
-      const m = document.getElementById('returnToolModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      document.getElementById('returnToolModal').classList.add('open');
     }
 
     function closeReturnToolModal() {
-      const m = document.getElementById('returnToolModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      document.getElementById('returnToolModal').classList.remove('open');
       selectedReturnLoan = null;
     }
 
@@ -1410,13 +1624,7 @@
         if (!isOfflineFallback) {
           await apiRequest('return_tool', {
             method: 'POST',
-            body: {
-              payload: {
-                loan_id: selectedReturnLoan.id,
-                return_status: returnStatus,
-                return_notes: returnNotes
-              }
-            }
+            body: { payload: { loan_id: selectedReturnLoan.id, return_status: returnStatus, return_notes: returnNotes } }
           });
           await refreshAllData();
         } else {
@@ -1430,18 +1638,15 @@
           renderActiveTools();
           renderOwnerDashboard();
         }
-
-        showToast('Pengembalian tool berhasil dicatat.');
+        showToast('Pengembalian tool tercatat.');
         closeReturnToolModal();
       } catch (err) {
         showToast(err.message, true);
       }
     }
 
-    // ================= REKAP HARIAN & WHATSAPP =================
     async function loadDailySummary() {
       const date = document.getElementById('rekapDateInput').value || todayISO();
-
       if (!isOfflineFallback) {
         try {
           const res = await apiRequest('daily_summary', { query: `date=${encodeURIComponent(date)}` });
@@ -1475,29 +1680,27 @@
       document.getElementById('statInToday').textContent = `${dailyInboundLogs.length} item`;
       document.getElementById('statOutToday').textContent = `${dailyOutboundLogs.length} tx`;
 
-      const inBody = document.getElementById('rekapInboundBody');
-      inBody.innerHTML = dailyInboundLogs.length === 0
-        ? `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada barang masuk pada tanggal ini.</td></tr>`
+      document.getElementById('rekapInboundBody').innerHTML = dailyInboundLogs.length === 0
+        ? `<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada data</td></tr>`
         : dailyInboundLogs.map((r) => `
           <tr>
-            <td class="py-1.5 px-2.5 font-medium">${escapeHtml(r.name)}</td>
-            <td class="py-1.5 px-2 text-slate-500">${escapeHtml(r.type)}</td>
-            <td class="py-1.5 px-2 text-right font-bold text-emerald-700">${r.qty} ${escapeHtml(r.unit)}</td>
-            <td class="py-1.5 px-2 text-slate-600">${escapeHtml(r.handed_over_by)}</td>
-            <td class="py-1.5 px-2.5 text-slate-500">${escapeHtml(r.location)}</td>
+            <td class="font-medium">${escapeHtml(r.name)}</td>
+            <td class="text-muted">${escapeHtml(r.type)}</td>
+            <td class="text-right font-bold text-emerald">${r.qty} ${escapeHtml(r.unit)}</td>
+            <td class="text-muted">${escapeHtml(r.handed_over_by)}</td>
+            <td class="text-muted">${escapeHtml(r.location)}</td>
           </tr>
         `).join('');
 
-      const outBody = document.getElementById('rekapOutboundBody');
-      outBody.innerHTML = dailyOutboundLogs.length === 0
-        ? `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada barang keluar pada tanggal ini.</td></tr>`
+      document.getElementById('rekapOutboundBody').innerHTML = dailyOutboundLogs.length === 0
+        ? `<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada data</td></tr>`
         : dailyOutboundLogs.map((r) => `
           <tr>
-            <td class="py-1.5 px-2.5 font-medium">${escapeHtml(r.item_name)} <span class="text-slate-400">${escapeHtml(r.size_spec)}</span></td>
-            <td class="py-1.5 px-2 text-right font-bold text-blue-700">${r.qty} ${escapeHtml(r.unit)}</td>
-            <td class="py-1.5 px-2 text-slate-700">${escapeHtml(r.project_name)}</td>
-            <td class="py-1.5 px-2 text-slate-600">${escapeHtml(r.taken_by_worker)}</td>
-            <td class="py-1.5 px-2.5 text-slate-500">${escapeHtml(r.issued_by_admin)}</td>
+            <td class="font-medium">${escapeHtml(r.item_name)} <span class="text-muted">${escapeHtml(r.size_spec)}</span></td>
+            <td class="text-right font-bold text-blue">${r.qty} ${escapeHtml(r.unit)}</td>
+            <td>${escapeHtml(r.project_name)}</td>
+            <td class="text-muted">${escapeHtml(r.taken_by_worker)}</td>
+            <td class="text-muted">${escapeHtml(r.issued_by_admin)}</td>
           </tr>
         `).join('');
     }
@@ -1505,39 +1708,25 @@
     function copyWhatsAppRecap() {
       const date = document.getElementById('rekapDateInput').value || todayISO();
       const stockOne = items.filter((i) => i.category !== 'tools' && Number(i.stock_qty) === 1);
-      const lines = [
-        `*REKAP HARIAN FABMATERIAL CONSIST*`,
-        `Tanggal: ${date}`,
+      const text = [
+        `*REKAP HARIAN FABMATERIAL CONSIST* (${date})`,
         ``,
-        `*1. Barang Masuk (${dailyInboundLogs.length} item):*`,
-        ...(dailyInboundLogs.length
-          ? dailyInboundLogs.map((i) => `- ${i.name}: +${i.qty} ${i.unit} (${i.type} | Rak ${i.location})`)
-          : ['- Tidak ada']),
+        `*Barang Masuk (${dailyInboundLogs.length}):*`,
+        ...(dailyInboundLogs.length ? dailyInboundLogs.map((i) => `- ${i.name}: +${i.qty} ${i.unit} (${i.location})`) : ['- Kosong']),
         ``,
-        `*2. Barang Keluar Proyek (${dailyOutboundLogs.length} transaksi):*`,
-        ...(dailyOutboundLogs.length
-          ? dailyOutboundLogs.map((o) => `- ${o.item_name}: -${o.qty} ${o.unit} -> Proyek *${o.project_name}* (${o.taken_by_worker})`)
-          : ['- Tidak ada']),
+        `*Barang Keluar (${dailyOutboundLogs.length}):*`,
+        ...(dailyOutboundLogs.length ? dailyOutboundLogs.map((o) => `- ${o.item_name}: -${o.qty} ${o.unit} [${o.project_name}] (${o.taken_by_worker})`) : ['- Kosong']),
         ``,
-        `*3. Tools Aktif Dipinjam (${activeLoans.length}):*`,
-        ...(activeLoans.length
-          ? activeLoans.map((l) => `- ${l.tool_name} (${l.qty} unit) -> ${l.borrower_worker} (${l.project_name})`)
-          : ['- Semua tool sudah kembali']),
+        `*Tools Dipinjam (${activeLoans.length}):*`,
+        ...(activeLoans.length ? activeLoans.map((l) => `- ${l.tool_name} (${l.qty}) -> ${l.borrower_worker} [${l.project_name}]`) : ['- Kosong']),
         ``,
-        `*4. Peringatan Material Stok Tinggal 1 (${stockOne.length}):*`,
-        ...(stockOne.length
-          ? stockOne.map((s) => `- ${s.name} (${s.size_spec || '-'}) @ ${s.location}`)
-          : ['- Aman'])
-      ];
+        `*Stok Tinggal 1 (${stockOne.length}):*`,
+        ...(stockOne.length ? stockOne.map((s) => `- ${s.name} (${s.size_spec || '-'}) @ ${s.location}`) : ['- Aman'])
+      ].join('\n');
 
-      navigator.clipboard.writeText(lines.join('\n')).then(() => {
-        showToast('Rekap WhatsApp berhasil disalin ke clipboard!');
-      }).catch(() => {
-        showToast('Gagal menyalin otomatis.', true);
-      });
+      navigator.clipboard.writeText(text).then(() => showToast('Rekap WA disalin'));
     }
 
-    // ================= DASHBOARD OWNER (MATERIAL VS TOOLS TERPISAH) =================
     function renderOwnerDashboard() {
       const materials = items.filter((i) => i.category !== 'tools');
       const tools = items.filter((i) => i.category === 'tools');
@@ -1548,47 +1737,38 @@
 
       document.getElementById('ownerCountOne').textContent = stockOne.length;
 
-      const renderMiniRows = (list, emptyMsg) => list.length === 0
-        ? `<tr><td class="py-3 px-3 text-slate-400 text-center">${emptyMsg}</td></tr>`
-        : list.map((m) => `
-          <tr class="row-hover">
-            <td class="py-1.5 px-3 font-medium text-slate-800">${escapeHtml(m.name)} <span class="text-slate-400">${escapeHtml(m.size_spec || '')}</span></td>
-            <td class="py-1.5 px-3 text-right font-bold">${m.stock_qty} ${escapeHtml(m.unit)}</td>
+      const miniRows = (arr) => arr.length === 0
+        ? `<tr><td class="text-center text-muted py-3">Tidak ada data</td></tr>`
+        : arr.map((m) => `
+          <tr>
+            <td class="font-medium">${escapeHtml(m.name)} <span class="text-muted">${escapeHtml(m.size_spec || '')}</span></td>
+            <td class="text-right font-bold">${m.stock_qty} ${escapeHtml(m.unit)}</td>
           </tr>
         `).join('');
 
-      document.getElementById('ownerListOne').innerHTML = renderMiniRows(stockOne, 'Tidak ada material dengan stok 1');
-      document.getElementById('ownerListLow').innerHTML = renderMiniRows(lowest, 'Belum ada data material');
-      document.getElementById('ownerListHigh').innerHTML = renderMiniRows(highest, 'Belum ada data material');
+      document.getElementById('ownerListOne').innerHTML = miniRows(stockOne);
+      document.getElementById('ownerListLow').innerHTML = miniRows(lowest);
+      document.getElementById('ownerListHigh').innerHTML = miniRows(highest);
 
-      // Statistik Kondisi Tools (Terpisah)
       document.getElementById('toolStatBaik').textContent = tools.filter((t) => t.tool_condition === 'baik').length;
       document.getElementById('toolStatDipinjam').textContent = activeLoans.length;
       document.getElementById('toolStatRusak').textContent = tools.filter((t) => t.tool_condition === 'rusak').length;
       document.getElementById('toolStatHilang').textContent = tools.filter((t) => t.tool_condition === 'hilang').length;
 
-      const condBadge = {
-        baik: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        perlu_cek: 'bg-amber-50 text-amber-700 border-amber-200',
-        rusak: 'bg-orange-50 text-orange-700 border-orange-200',
-        hilang: 'bg-red-50 text-red-700 border-red-200'
-      };
-
       document.getElementById('ownerToolsTableBody').innerHTML = tools.length === 0
-        ? `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada data tools.</td></tr>`
-        : tools.map((t) => `
-          <tr class="row-hover">
-            <td class="py-1.5 px-2.5 font-semibold text-slate-800">${escapeHtml(t.name)}</td>
-            <td class="py-1.5 px-2 text-slate-600">${escapeHtml(t.size_spec || '-')}</td>
-            <td class="py-1.5 px-2 text-right font-bold">${t.stock_qty} ${escapeHtml(t.unit)}</td>
-            <td class="py-1.5 px-2 text-slate-500">${escapeHtml(t.location)}</td>
-            <td class="py-1.5 px-2.5">
-              <span class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase ${condBadge[t.tool_condition] || condBadge.baik}">
-                ${escapeHtml(t.tool_condition || 'baik')}
-              </span>
-            </td>
-          </tr>
-        `).join('');
+        ? `<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada tools</td></tr>`
+        : tools.map((t) => {
+          const cond = t.tool_condition || 'baik';
+          return `
+            <tr>
+              <td class="font-semibold">${escapeHtml(t.name)}</td>
+              <td class="text-muted">${escapeHtml(t.size_spec || '-')}</td>
+              <td class="text-right font-bold">${t.stock_qty} ${escapeHtml(t.unit)}</td>
+              <td class="text-muted">${escapeHtml(t.location)}</td>
+              <td><span class="badge-cond cond-${escapeHtml(cond)}">${escapeHtml(cond)}</span></td>
+            </tr>
+          `;
+        }).join('');
     }
   </script>
 </body>
