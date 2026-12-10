@@ -91,6 +91,12 @@
       color: var(--text-main);
     }
 
+    input:read-only, input.readonly-field {
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
     input:focus, select:focus {
       outline: none;
       border-color: var(--nav-surface);
@@ -104,7 +110,6 @@
     }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Login 4 Tombol Role */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -158,7 +163,6 @@
       color: #070b14;
     }
 
-    /* Topbar: Menu di samping title, Hari/Jam & User di kanan */
     .topbar {
       background: var(--nav-bg);
       color: #fff;
@@ -632,7 +636,7 @@
           </button>
           <button type="button" id="nav-rekap" class="nav-item" onclick="switchTab('rekap')">Rekap Harian</button>
           <button type="button" id="nav-owner" class="nav-item" onclick="switchTab('owner')">Dashboard Owner</button>
-          <button type="button" id="nav-superadmin" class="nav-item hidden" onclick="switchTab('superadmin')">Super Admin</button>
+          <button type="button" id="nav-superadmin" class="nav-item hidden" onclick="switchTab('superadmin')">Data Master</button>
         </div>
       </div>
 
@@ -688,7 +692,7 @@
             <div class="search-box">
               <span class="search-icon">🔍</span>
               <input id="searchInput" type="text" oninput="renderStockBoard()"
-                placeholder="Pencarian Sisa Material dan Lokasi Rak..." />
+                placeholder="Pencarian Sisa Material dan Lokasi..." />
               <button type="button" class="clear-search-btn" title="Hapus pencarian"
                 onclick="document.getElementById('searchInput').value=''; renderStockBoard();">×</button>
             </div>
@@ -769,7 +773,6 @@
           <div class="mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
             <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
             <div class="text-xs mb-2" style="color:var(--text-muted);">Masukkan beberapa barang ke daftar di bawah, lalu klik Simpan Barang Masuk sekaligus.</div>
-            <!-- Pilihan Pembelian Baru & Retur Sisa di kiri atas bawah judul -->
             <div class="flex items-center gap-1.5" style="width:fit-content;background:var(--bg-muted);padding:3px;border-radius:8px;border:1px solid var(--border);">
               <button type="button" id="btnModePurchase" class="filter-pill active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
               <button type="button" id="btnModeReturn" class="filter-pill" onclick="setInboundMode('project_return')">Retur Sisa Proyek</button>
@@ -785,13 +788,22 @@
               </select>
             </div>
             <div id="boxOriginProject" class="hidden">
-              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Asal Proyek (Manual)</label>
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Asal Proyek</label>
               <input id="inOriginProject" list="projectHistoryList" type="text" placeholder="Ketik nama proyek..." />
             </div>
-            <div>
-              <label id="lblHandedOver" class="block text-xs font-semibold mb-1" style="color:#475569;">Diserahkan Oleh (Toko / Kurir)</label>
-              <input id="inHandedOver" type="text" placeholder="Nama toko / kurir..." />
+
+            <!-- Mode Pembelian Baru: Dropdown Penerima Barang -->
+            <div id="boxReceiverPurchase">
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Penerima Barang</label>
+              <select id="inReceiverSelect"></select>
             </div>
+
+            <!-- Mode Retur Sisa Proyek: Dropdown Nama Pekerja -->
+            <div id="boxWorkerReturn" class="hidden">
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Diserahkan Oleh</label>
+              <select id="inWorkerReturnSelect"></select>
+            </div>
+
             <div>
               <label class="block text-xs font-semibold mb-1" style="color:#475569;">Tanggal Masuk</label>
               <input id="inDate" type="date" />
@@ -845,7 +857,7 @@
               </div>
 
               <div>
-                <label class="block text-xs mb-1" style="color:#475569;">Lokasi Rak</label>
+                <label class="block text-xs mb-1" style="color:#475569;">Lokasi</label>
                 <select id="itemLoc"></select>
               </div>
             </div>
@@ -938,7 +950,7 @@
                   <tr>
                     <th>Barang</th>
                     <th class="text-right">Qty</th>
-                    <th>Penyerah</th>
+                    <th>Penyerah / Penerima</th>
                     <th>Lokasi</th>
                   </tr>
                 </thead>
@@ -1039,35 +1051,67 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 6: SUPER ADMIN (MASTER RAK & SATUAN) ==================== -->
+      <!-- ==================== TAB 6: DATA MASTER (SUPERADMIN) ==================== -->
       <section id="view-superadmin" class="hidden">
-        <div class="grid-2">
+        <div class="grid-2 mb-3">
           <div class="card p-4">
-            <div class="font-bold text-sm mb-1">Master Lokasi Rak</div>
-            <div class="text-xs mb-3" style="color:var(--text-muted);">Lokasi yang ditambah di sini langsung tampil sebagai dropdown di form barang masuk.</div>
+            <div class="font-bold text-sm mb-1">Master Lokasi</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul otomatis sebagai dropdown Lokasi di form barang masuk & edit.</div>
             <form onsubmit="handleAddMaster(event, 'location')" class="flex gap-2 mb-3">
               <input id="newLocationInput" type="text" required placeholder="Contoh: Rak C1 / Box Mur 02..." />
-              <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Rak</button>
+              <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Lokasi</button>
             </form>
-            <div class="table-scroll" style="max-height:260px;">
+            <div class="table-scroll" style="max-height:200px;">
               <table>
-                <thead><tr><th>#</th><th>Nama Lokasi Rak</th></tr></thead>
+                <thead><tr><th>#</th><th>Lokasi</th></tr></thead>
                 <tbody id="masterLocTbody"></tbody>
               </table>
             </div>
           </div>
 
           <div class="card p-4">
-            <div class="font-bold text-sm mb-1">Master Satuan Barang</div>
-            <div class="text-xs mb-3" style="color:var(--text-muted);">Satuan yang ditambah di sini langsung tampil sebagai dropdown satuan.</div>
+            <div class="font-bold text-sm mb-1">Master Satuan</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul otomatis sebagai dropdown Satuan barang.</div>
             <form onsubmit="handleAddMaster(event, 'unit')" class="flex gap-2 mb-3">
               <input id="newUnitInput" type="text" required placeholder="Contoh: Batang, Pcs, Kotak, Lembar..." />
               <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Satuan</button>
             </form>
-            <div class="table-scroll" style="max-height:260px;">
+            <div class="table-scroll" style="max-height:200px;">
               <table>
-                <thead><tr><th>#</th><th>Nama Satuan</th></tr></thead>
+                <thead><tr><th>#</th><th>Satuan</th></tr></thead>
                 <tbody id="masterUnitTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card p-4">
+            <div class="font-bold text-sm mb-1">Master Nama Pekerja</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul sebagai dropdown Peminjam / Pengambil / Retur Sisa Proyek.</div>
+            <form onsubmit="handleAddMaster(event, 'worker')" class="flex gap-2 mb-3">
+              <input id="newWorkerInput" type="text" required placeholder="Nama pekerja..." />
+              <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Pekerja</button>
+            </form>
+            <div class="table-scroll" style="max-height:200px;">
+              <table>
+                <thead><tr><th>#</th><th>Nama Pekerja</th></tr></thead>
+                <tbody id="masterWorkerTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card p-4">
+            <div class="font-bold text-sm mb-1">Master Penerima Barang</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul sebagai dropdown pada Pembelian Baru barang masuk.</div>
+            <form onsubmit="handleAddMaster(event, 'receiver')" class="flex gap-2 mb-3">
+              <input id="newReceiverInput" type="text" required placeholder="Nama penerima barang..." />
+              <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Penerima</button>
+            </form>
+            <div class="table-scroll" style="max-height:200px;">
+              <table>
+                <thead><tr><th>#</th><th>Penerima Barang</th></tr></thead>
+                <tbody id="masterReceiverTbody"></tbody>
               </table>
             </div>
           </div>
@@ -1076,7 +1120,7 @@
     </main>
   </div>
 
-  <!-- MODAL KELUAR BARANG / PINJAM TOOL -->
+  <!-- MODAL KELUAR BARANG / PINJAM TOOL (DROPDOWN PEKERJA) -->
   <div id="txModal" class="modal-bg">
     <div class="modal-box">
       <div class="modal-top">
@@ -1099,14 +1143,14 @@
         </div>
 
         <div class="mb-2">
-          <label class="block text-xs font-semibold mb-1">Nama Proyek (Input Manual)</label>
+          <label class="block text-xs font-semibold mb-1">Nama Proyek</label>
           <input id="txProject" list="projectHistoryList" type="text" required placeholder="Ketik nama proyek..." />
         </div>
 
         <div class="grid-2 gap-2 mb-2">
           <div>
-            <label id="txWorkerLbl" class="block text-xs font-semibold mb-1">Pekerja Pengambil</label>
-            <input id="txWorker" type="text" required placeholder="Nama pekerja..." />
+            <label id="txWorkerLbl" class="block text-xs font-semibold mb-1">Pengambil</label>
+            <select id="txWorkerSelect" required></select>
           </div>
           <div>
             <label id="txQtyLbl" class="block text-xs font-semibold mb-1">Jumlah Keluar</label>
@@ -1127,7 +1171,7 @@
     </div>
   </div>
 
-  <!-- MODAL PENGEMBALIAN TOOL (RINGKAS: NAMA BARANG, PEMINJAM, KONDISI, CATATAN) -->
+  <!-- MODAL PENGEMBALIAN TOOL -->
   <div id="retModal" class="modal-bg">
     <div class="modal-box" style="max-width:390px;">
       <div class="modal-top">
@@ -1164,7 +1208,7 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT ITEM ANTREAN BARANG MASUK -->
+  <!-- MODAL EDIT ITEM ANTREAN BARANG MASUK (HANYA LOKASI & JUMLAH YANG BISA DIEDIT) -->
   <div id="editQueueModal" class="modal-bg">
     <div class="modal-box" style="max-width:420px;">
       <div class="modal-top">
@@ -1174,25 +1218,25 @@
       <form onsubmit="submitEditQueue(event)" class="p-4">
         <div class="mb-2">
           <label class="block text-xs font-semibold mb-1">Nama Barang</label>
-          <input id="editQName" type="text" required />
+          <input id="editQName" type="text" readonly />
         </div>
         <div class="grid-2 gap-2 mb-2">
           <div>
             <label class="block text-xs font-semibold mb-1">Ukuran</label>
-            <input id="editQSize" type="text" />
+            <input id="editQSize" type="text" readonly />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">Jumlah</label>
-            <input id="editQQty" type="number" step="0.01" min="0.01" required />
+            <label class="block text-xs font-semibold mb-1">Satuan</label>
+            <input id="editQUnit" type="text" readonly />
           </div>
         </div>
         <div class="grid-2 gap-2 mb-3">
           <div>
-            <label class="block text-xs font-semibold mb-1">Satuan</label>
-            <select id="editQUnit"></select>
+            <label class="block text-xs font-semibold mb-1">Jumlah</label>
+            <input id="editQQty" type="number" step="0.01" min="0.01" required />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">Lokasi Rak</label>
+            <label class="block text-xs font-semibold mb-1">Lokasi</label>
             <select id="editQLoc"></select>
           </div>
         </div>
@@ -1216,6 +1260,9 @@
     let loans = [];
     let locationsList = ['Rak A1', 'Rak A2', 'Rak A3', 'Rak Sisa 1', 'Toolroom T1'];
     let unitsList = ['Batang', 'Pcs', 'Kotak', 'Lembar', 'Unit'];
+    let workersList = ['Budi', 'Rudi', 'Hendra'];
+    let receiversList = ['Admin Gudang', 'Logistik'];
+
     let queueList = [];
     let editingQueueIdx = null;
     let inboundMode = 'purchase';
@@ -1325,9 +1372,12 @@
       document.getElementById('inDate').value = todayStr();
       document.getElementById('rekapDate').value = todayStr();
 
+      const isAdmin = user.role === 'admin_gudang';
       const isOwner = user.role === 'owner';
       const isSuper = user.role === 'super_admin';
+
       document.getElementById('nav-masuk').style.display = isOwner ? 'none' : '';
+      document.getElementById('nav-owner').style.display = isAdmin ? 'none' : '';
       document.getElementById('nav-superadmin').classList.toggle('hidden', !isSuper);
 
       switchTab(isOwner ? 'owner' : 'stok');
@@ -1374,6 +1424,12 @@
           if (Array.isArray(data.units) && data.units.length > 0) {
             unitsList = data.units.map((x) => x.name);
           }
+          if (Array.isArray(data.workers) && data.workers.length > 0) {
+            workersList = data.workers.map((x) => x.name);
+          }
+          if (Array.isArray(data.receivers) && data.receivers.length > 0) {
+            receiversList = data.receivers.map((x) => x.name);
+          }
 
           const projNames = (data.recent_outbound || []).map((r) => r.project_name).filter(Boolean);
           setProjectSuggestions(projNames);
@@ -1392,15 +1448,21 @@
     }
 
     function renderMasterDropdowns() {
-      const locOpts = `<option value="">-- Pilih Lokasi Rak --</option>` +
+      const locOpts = `<option value="">-- Pilih Lokasi --</option>` +
         locationsList.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
       const unitOpts = `<option value="">-- Pilih Satuan --</option>` +
         unitsList.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+      const workerOpts = `<option value="">-- Pilih Pekerja --</option>` +
+        workersList.map((w) => `<option value="${esc(w)}">${esc(w)}</option>`).join('');
+      const receiverOpts = `<option value="">-- Pilih Penerima --</option>` +
+        receiversList.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
 
       document.getElementById('itemLoc').innerHTML = locOpts;
       document.getElementById('itemUnit').innerHTML = unitOpts;
       document.getElementById('editQLoc').innerHTML = locOpts;
-      document.getElementById('editQUnit').innerHTML = unitOpts;
+      document.getElementById('txWorkerSelect').innerHTML = workerOpts;
+      document.getElementById('inWorkerReturnSelect').innerHTML = workerOpts;
+      document.getElementById('inReceiverSelect').innerHTML = receiverOpts;
     }
 
     function setProjectSuggestions(list) {
@@ -1488,12 +1550,11 @@
       document.getElementById('txModalMeta').textContent = `${target.size_spec || '-'} • ${target.location}`;
       document.getElementById('txModalStock').textContent = `${target.stock_qty} ${target.unit}`;
 
-      document.getElementById('txWorkerLbl').textContent = isTool ? 'Pekerja Peminjam' : 'Pekerja Pengambil';
+      document.getElementById('txWorkerLbl').textContent = isTool ? 'Peminjam' : 'Pengambil';
       document.getElementById('txQtyLbl').textContent = isTool ? 'Jumlah Pinjam' : 'Jumlah Keluar';
 
-      // Reset semua field isian terakhir agar tidak bersisa
       document.getElementById('txProject').value = '';
-      document.getElementById('txWorker').value = '';
+      document.getElementById('txWorkerSelect').value = '';
       document.getElementById('txQty').value = '';
       document.getElementById('txQty').max = target.stock_qty;
       document.getElementById('txNotes').value = '';
@@ -1512,11 +1573,15 @@
       if (!selectedTxItem) return;
 
       const projectName = document.getElementById('txProject').value.trim();
-      const worker = document.getElementById('txWorker').value.trim();
+      const worker = document.getElementById('txWorkerSelect').value;
       const qty = Number(document.getElementById('txQty').value);
       const notes = document.getElementById('txNotes').value.trim();
       const isTool = selectedTxItem.category === 'tools';
 
+      if (!worker) {
+        toast('Pilih nama pekerja terlebih dahulu.', true);
+        return;
+      }
       if (qty <= 0 || qty > Number(selectedTxItem.stock_qty)) {
         toast('Jumlah melebihi stok tersedia.', true);
         return;
@@ -1584,9 +1649,9 @@
 
       document.getElementById('boxSourceChannel').classList.toggle('hidden', !isPurchase);
       document.getElementById('boxOriginProject').classList.toggle('hidden', isPurchase);
-      document.getElementById('lblHandedOver').textContent = isPurchase
-        ? 'Diserahkan Oleh (Toko / Kurir)'
-        : 'Diserahkan Oleh (Nama Pekerja)';
+      document.getElementById('boxReceiverPurchase').classList.toggle('hidden', !isPurchase);
+      document.getElementById('boxWorkerReturn').classList.toggle('hidden', isPurchase);
+
       document.getElementById('boxNamePurchase').classList.toggle('hidden', !isPurchase);
       document.getElementById('boxNameReturn').classList.toggle('hidden', isPurchase);
       document.getElementById('boxCategory').classList.toggle('hidden', !isPurchase);
@@ -1645,7 +1710,6 @@
       bar.classList.remove('hidden');
     }
 
-    // Saat pilih nama barang di Retur Sisa Proyek -> tampilkan pilihan ukurannya
     function onReturnSelectChange() {
       const chosenName = document.getElementById('returnItemSelect').value.trim().toLowerCase();
       const bar = document.getElementById('sizeOptionBar');
@@ -1704,7 +1768,7 @@
       const location = document.getElementById('itemLoc').value.trim();
 
       if (!name || !category || !qty || qty <= 0 || !unit || !location) {
-        toast('Lengkapi nama, kategori, jumlah, satuan, dan lokasi rak.', true);
+        toast('Lengkapi nama, kategori, jumlah, satuan, dan lokasi.', true);
         return;
       }
 
@@ -1723,14 +1787,15 @@
       renderQueue();
     }
 
+    // Edit antrean: hanya Lokasi dan Jumlah yang bisa diubah; Nama, Ukuran, dan Satuan dikunci
     function openEditQueueModal(idx) {
       const row = queueList[idx];
       if (!row) return;
       editingQueueIdx = idx;
       document.getElementById('editQName').value = row.name;
-      document.getElementById('editQSize').value = row.size_spec || '';
-      document.getElementById('editQQty').value = row.qty;
+      document.getElementById('editQSize').value = row.size_spec || '-';
       document.getElementById('editQUnit').value = row.unit;
+      document.getElementById('editQQty').value = row.qty;
       document.getElementById('editQLoc').value = row.location;
       document.getElementById('editQueueModal').classList.add('open');
     }
@@ -1745,15 +1810,12 @@
       if (editingQueueIdx === null || !queueList[editingQueueIdx]) return;
       queueList[editingQueueIdx] = {
         ...queueList[editingQueueIdx],
-        name: document.getElementById('editQName').value.trim(),
-        size_spec: document.getElementById('editQSize').value.trim(),
         qty: Number(document.getElementById('editQQty').value),
-        unit: document.getElementById('editQUnit').value,
         location: document.getElementById('editQLoc').value
       };
       renderQueue();
       closeEditQueueModal();
-      toast('Item antrean diperbarui');
+      toast('Lokasi & jumlah item antrean diperbarui');
     }
 
     function renderQueue() {
@@ -1793,16 +1855,21 @@
         toast('Tambahkan barang ke daftar terlebih dahulu.', true);
         return;
       }
-      const handedOver = document.getElementById('inHandedOver').value.trim();
+
+      const isPurchase = inboundMode === 'purchase';
+      const handedOver = isPurchase
+        ? document.getElementById('inReceiverSelect').value
+        : document.getElementById('inWorkerReturnSelect').value;
+
       if (!handedOver) {
-        toast('Isi nama penyerah terlebih dahulu.', true);
+        toast(isPurchase ? 'Pilih Penerima Barang terlebih dahulu.' : 'Pilih nama Pekerja terlebih dahulu.', true);
         return;
       }
 
       const payload = {
         inbound_type: inboundMode,
-        source_channel: inboundMode === 'purchase' ? document.getElementById('inSource').value : null,
-        origin_project_name: inboundMode === 'project_return' ? document.getElementById('inOriginProject').value.trim() : null,
+        source_channel: isPurchase ? document.getElementById('inSource').value : null,
+        origin_project_name: !isPurchase ? document.getElementById('inOriginProject').value.trim() : null,
         handed_over_by: handedOver,
         inbound_date: document.getElementById('inDate').value || todayStr(),
         notes: document.getElementById('inNotes').value.trim(),
@@ -1845,7 +1912,9 @@
 
         toast(`${queueList.length} barang masuk tersimpan`);
         clearQueue();
-        document.getElementById('inHandedOver').value = '';
+        document.getElementById('inReceiverSelect').value = '';
+        document.getElementById('inWorkerReturnSelect').value = '';
+        document.getElementById('inOriginProject').value = '';
         document.getElementById('inNotes').value = '';
       } catch (err) {
         toast(err.message, true);
@@ -2080,19 +2149,30 @@
         }).join('');
     }
 
-    function renderSuperAdminMasters() {
-      document.getElementById('masterLocTbody').innerHTML = locationsList.map((loc, idx) => `
-        <tr><td style="color:#64748b;">${idx + 1}</td><td class="font-semibold">${esc(loc)}</td></tr>
-      `).join('');
+    function renderSimpleMasterTable(tbodyId, arr) {
+      document.getElementById(tbodyId).innerHTML = arr.length === 0
+        ? `<tr><td colspan="2" class="text-center py-3" style="color:#94a3b8;">Belum ada data</td></tr>`
+        : arr.map((v, idx) => `
+          <tr><td style="color:#64748b;">${idx + 1}</td><td class="font-semibold">${esc(v)}</td></tr>
+        `).join('');
+    }
 
-      document.getElementById('masterUnitTbody').innerHTML = unitsList.map((u, idx) => `
-        <tr><td style="color:#64748b;">${idx + 1}</td><td class="font-semibold">${esc(u)}</td></tr>
-      `).join('');
+    function renderSuperAdminMasters() {
+      renderSimpleMasterTable('masterLocTbody', locationsList);
+      renderSimpleMasterTable('masterUnitTbody', unitsList);
+      renderSimpleMasterTable('masterWorkerTbody', workersList);
+      renderSimpleMasterTable('masterReceiverTbody', receiversList);
     }
 
     async function handleAddMaster(e, kind) {
       e.preventDefault();
-      const inputEl = kind === 'location' ? document.getElementById('newLocationInput') : document.getElementById('newUnitInput');
+      const mapEl = {
+        location: 'newLocationInput',
+        unit: 'newUnitInput',
+        worker: 'newWorkerInput',
+        receiver: 'newReceiverInput'
+      };
+      const inputEl = document.getElementById(mapEl[kind]);
       const val = inputEl.value.trim();
       if (!val) return;
 
@@ -2101,13 +2181,16 @@
           await callApi('add_master', { method: 'POST', body: { kind, name: val } });
           await syncData();
         } else {
-          if (kind === 'location' && !locationsList.includes(val)) locationsList.push(val);
-          if (kind === 'unit' && !unitsList.includes(val)) unitsList.push(val);
+          const targetArr =
+            kind === 'location' ? locationsList :
+            kind === 'unit' ? unitsList :
+            kind === 'worker' ? workersList : receiversList;
+          if (!targetArr.includes(val)) targetArr.push(val);
           renderMasterDropdowns();
           renderSuperAdminMasters();
         }
         inputEl.value = '';
-        toast(kind === 'location' ? 'Lokasi rak ditambahkan' : 'Satuan ditambahkan');
+        toast('Data master ditambahkan');
       } catch (err) {
         toast(err.message, true);
       }
