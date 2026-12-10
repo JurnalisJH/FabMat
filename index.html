@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:," />
-  <title>FabMaterial — Manajemen Material &amp; Toolroom Consist</title>
+  <title>FabMaterial — Manajemen Material & Toolroom Consist</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -512,6 +512,28 @@
     .btn-light { background: var(--bg-muted); color: var(--text-main); border: 1px solid var(--border); font-weight: 600; padding: 6px 10px; }
     .btn-light:hover { background: #e2e8f0; }
 
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .mode-switch button {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .mode-switch button.active {
+      background: var(--nav-surface);
+      color: #fff;
+    }
+
     .chip {
       display: inline-flex;
       align-items: center;
@@ -603,7 +625,7 @@
           </div>
           <div class="fm-box" style="width:36px;height:36px;font-size:14px;">FM</div>
         </div>
-        <div class="text-xs mt-1" style="color:#94a3b8;">Akses cepat internal gudang, toolroom &amp; monitoring</div>
+        <div class="text-xs mt-1" style="color:#94a3b8;">Akses cepat internal gudang, toolroom & monitoring</div>
       </div>
 
       <div class="p-4">
@@ -628,7 +650,7 @@
         </div>
 
         <div class="nav-menu">
-          <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools &amp; Stok</button>
+          <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools & Stok</button>
           <button type="button" id="nav-masuk" class="nav-item" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
           <button type="button" id="nav-tools" class="nav-item" onclick="switchTab('tools')">
             <span>Tools Aktif</span>
@@ -642,7 +664,7 @@
 
       <div class="right-bar">
         <div class="meta-pill">
-          <span>&#128197;</span>
+          <span>📅</span>
           <span id="headerDateTime">-</span>
         </div>
         <div class="user-pill">
@@ -682,7 +704,7 @@
                 <span id="statPinjamNum" class="stat-val" style="color:var(--amber-dark);">0</span>
                 <button type="button" onclick="switchTab('tools')"
                   style="background:none;padding:0;font-size:11px;font-weight:700;color:var(--amber-dark);text-decoration:underline;">
-                  Lihat &rarr;
+                  Lihat →
                 </button>
               </div>
             </div>
@@ -690,11 +712,11 @@
 
           <div class="search-filter-card">
             <div class="search-box">
-              <span class="search-icon">&#128269;</span>
+              <span class="search-icon">🔍</span>
               <input id="searchInput" type="text" oninput="renderStockBoard()"
                 placeholder="Pencarian Sisa Material dan Lokasi..." />
               <button type="button" class="clear-search-btn" title="Hapus pencarian"
-                onclick="document.getElementById('searchInput').value=''; renderStockBoard();">&times;</button>
+                onclick="document.getElementById('searchInput').value=''; renderStockBoard();">×</button>
             </div>
 
             <div class="filter-pills" id="categoryFilterPills">
@@ -708,7 +730,7 @@
         </div>
 
         <div class="helper-bar">
-          <div>&#128161; <strong>Klik nama barang</strong> pada baris tabel mana saja untuk mencatat <strong>Barang Keluar Proyek</strong> atau <strong>Peminjaman Tool</strong>.</div>
+          <div>💡 <strong>Klik nama barang</strong> pada baris tabel mana saja untuk mencatat <strong>Keluar Proyek / Pinjam Tool</strong> atau <strong>Pindah Lokasi</strong>.</div>
           <div id="activeSkuCounter">Menampilkan 0 SKU aktif</div>
         </div>
 
@@ -754,7 +776,7 @@
 
           <div class="col-card" id="col-card-material_reuse">
             <div class="col-top reuse">
-              <span>&#9851; MATERIAL REUSE</span>
+              <span>♻ MATERIAL REUSE</span>
               <span id="cnt-material_reuse" class="col-badge" style="background:rgba(0,0,0,0.22);">0</span>
             </div>
             <div class="table-scroll">
@@ -771,7 +793,7 @@
       <section id="view-masuk" class="hidden">
         <div class="card p-4">
           <div class="mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <div class="font-bold text-sm">Barang Masuk &amp; Retur Sisa Proyek (Batch)</div>
+            <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
             <div class="text-xs mb-2" style="color:var(--text-muted);">Masukkan beberapa barang ke daftar di bawah, lalu klik Simpan Barang Masuk sekaligus.</div>
             <div class="flex items-center gap-1.5" style="width:fit-content;background:var(--bg-muted);padding:3px;border-radius:8px;border:1px solid var(--border);">
               <button type="button" id="btnModePurchase" class="filter-pill active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
@@ -941,7 +963,7 @@
 
         <div class="grid-3">
           <div class="card" style="overflow:hidden;">
-            <div class="col-top reuse"><span>BARANG MASUK &amp; RETUR SISA</span></div>
+            <div class="col-top reuse"><span>BARANG MASUK & RETUR SISA</span></div>
             <div class="table-scroll">
               <table>
                 <thead>
@@ -995,7 +1017,7 @@
 
       <!-- ==================== TAB 5: DASHBOARD OWNER ==================== -->
       <section id="view-owner" class="hidden">
-        <div class="font-bold text-sm mb-2">Rekap Stok Material (Utama, Support &amp; Reuse)</div>
+        <div class="font-bold text-sm mb-2">Rekap Stok Material (Utama, Support & Reuse)</div>
         <div class="grid-3 mb-3">
           <div class="card" style="overflow:hidden;border-color:#fecaca;">
             <div class="col-top" style="background:var(--red);">
@@ -1024,7 +1046,7 @@
 
         <div class="card p-4">
           <div class="flex items-center justify-between gap-2 mb-3" style="flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">
-            <div class="font-bold text-sm">Kondisi &amp; Status Aset Tools (Terpisah)</div>
+            <div class="font-bold text-sm">Kondisi & Status Aset Tools (Terpisah)</div>
             <div class="flex items-center gap-2" style="flex-wrap:wrap;">
               <span class="badge-cond cond-baik">Baik: <span id="ownToolBaik">0</span></span>
               <span class="badge-cond cond-perlu_cek">Dipinjam: <span id="ownToolPinjam">0</span></span>
@@ -1054,7 +1076,7 @@
         <div class="grid-2 mb-3">
           <div class="card p-4">
             <div class="font-bold text-sm mb-1">Master Lokasi</div>
-            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul otomatis sebagai dropdown Lokasi di form barang masuk &amp; edit.</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Muncul otomatis sebagai dropdown Lokasi di form barang masuk, edit, & pindah lokasi.</div>
             <form onsubmit="handleAddMaster(event, 'location')" class="flex gap-2 mb-3">
               <input id="newLocationInput" type="text" required placeholder="Contoh: Rak C1 / Box Mur 02..." />
               <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Lokasi</button>
@@ -1133,20 +1155,25 @@
     </main>
   </div>
 
-  <!-- MODAL KELUAR BARANG / PINJAM TOOL -->
+  <!-- MODAL AKSI ITEM (OPSI A: KELUAR/PINJAM vs PINDAH LOKASI) -->
   <div id="txModal" class="modal-bg">
     <div class="modal-box">
       <div class="modal-top">
         <div>
-          <div id="txModalTag" style="font-size:10px;text-transform:uppercase;color:#fbbf24;font-weight:800;">CATAT BARANG KELUAR</div>
+          <div id="txModalTag" style="font-size:10px;text-transform:uppercase;color:#fbbf24;font-weight:800;">AKSI ITEM</div>
           <div id="txModalTitle" class="font-bold text-sm mt-1">Nama Barang</div>
         </div>
-        <button type="button" onclick="closeTxModal()" style="background:none;color:#cbd5e1;font-size:18px;">&times;</button>
+        <button type="button" onclick="closeTxModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
       <form onsubmit="submitTxModal(event)" class="p-4">
+        <div class="mode-switch">
+          <button type="button" id="btnActionOut" class="active" onclick="setModalActionMode('out')">Keluar Proyek</button>
+          <button type="button" id="btnActionMove" onclick="setModalActionMode('move')">Pindah Lokasi</button>
+        </div>
+
         <div class="p-2 mb-2 flex items-center justify-between" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:8px;">
           <div>
-            <div class="text-xs" style="color:#64748b;">Ukuran &amp; Lokasi</div>
+            <div class="text-xs" style="color:#64748b;">Ukuran & Lokasi Saat Ini</div>
             <div id="txModalMeta" class="font-semibold text-xs">-</div>
           </div>
           <div class="text-right">
@@ -1155,25 +1182,42 @@
           </div>
         </div>
 
-        <div class="mb-2">
-          <label class="block text-xs font-semibold mb-1">Nama Proyek</label>
-          <input id="txProject" list="projectHistoryList" type="text" required placeholder="Ketik nama proyek..." />
+        <!-- Panel Keluar Proyek / Pinjam Tool -->
+        <div id="panelActionOut">
+          <div class="mb-2">
+            <label class="block text-xs font-semibold mb-1">Nama Proyek</label>
+            <input id="txProject" list="projectHistoryList" type="text" placeholder="Ketik nama proyek..." />
+          </div>
+
+          <div class="grid-2 gap-2 mb-2">
+            <div>
+              <label id="txWorkerLbl" class="block text-xs font-semibold mb-1">Pengambil</label>
+              <select id="txWorkerSelect"></select>
+            </div>
+            <div>
+              <label id="txQtyLbl" class="block text-xs font-semibold mb-1">Jumlah Keluar</label>
+              <input id="txQty" type="number" step="0.01" min="0.01" />
+            </div>
+          </div>
+
+          <div id="txNotesWrap" class="mb-2">
+            <label class="block text-xs font-semibold mb-1">Keterangan</label>
+            <input id="txNotes" type="text" placeholder="Opsional..." />
+          </div>
         </div>
 
-        <div class="grid-2 gap-2 mb-2">
-          <div>
-            <label id="txWorkerLbl" class="block text-xs font-semibold mb-1">Pengambil</label>
-            <select id="txWorkerSelect" required></select>
+        <!-- Panel Pindah Lokasi -->
+        <div id="panelActionMove" class="hidden">
+          <div class="grid-2 gap-2 mb-2">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Lokasi Tujuan</label>
+              <select id="moveTargetLocSelect"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Jumlah Dipindah</label>
+              <input id="moveQty" type="number" step="0.01" min="0.01" />
+            </div>
           </div>
-          <div>
-            <label id="txQtyLbl" class="block text-xs font-semibold mb-1">Jumlah Keluar</label>
-            <input id="txQty" type="number" step="0.01" min="0.01" required />
-          </div>
-        </div>
-
-        <div id="txNotesWrap" class="mb-2">
-          <label class="block text-xs font-semibold mb-1">Keterangan</label>
-          <input id="txNotes" type="text" placeholder="Opsional..." />
         </div>
 
         <div class="flex justify-end gap-2 mt-3" style="padding-top:10px;border-top:1px solid var(--border);">
@@ -1189,7 +1233,7 @@
     <div class="modal-box" style="max-width:390px;">
       <div class="modal-top">
         <div class="font-bold text-sm">Kembalikan Tool</div>
-        <button type="button" onclick="closeRetModal()" style="background:none;color:#cbd5e1;font-size:18px;">&times;</button>
+        <button type="button" onclick="closeRetModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
       <form onsubmit="submitRetModal(event)" class="p-4">
         <div class="p-3 mb-3" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:10px;">
@@ -1226,7 +1270,7 @@
     <div class="modal-box" style="max-width:420px;">
       <div class="modal-top">
         <div class="font-bold text-sm">Edit Item Antrean</div>
-        <button type="button" onclick="closeEditQueueModal()" style="background:none;color:#cbd5e1;font-size:18px;">&times;</button>
+        <button type="button" onclick="closeEditQueueModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
       <form onsubmit="submitEditQueue(event)" class="p-4">
         <div class="mb-2">
@@ -1281,6 +1325,7 @@
     let inboundMode = 'purchase';
     let activeCategoryFilter = 'all';
     let selectedTxItem = null;
+    let modalActionMode = 'out';
     let selectedLoan = null;
     let rekapInRows = [];
     let rekapOutRows = [];
@@ -1319,10 +1364,10 @@
 
     function esc(v) {
       return String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function toast(msg, isErr = false) {
@@ -1473,6 +1518,7 @@
       document.getElementById('itemLoc').innerHTML = locOpts;
       document.getElementById('itemUnit').innerHTML = unitOpts;
       document.getElementById('editQLoc').innerHTML = locOpts;
+      document.getElementById('moveTargetLocSelect').innerHTML = locOpts;
       document.getElementById('txWorkerSelect').innerHTML = workerOpts;
       document.getElementById('inWorkerReturnSelect').innerHTML = workerOpts;
       document.getElementById('inReceiverSelect').innerHTML = receiverOpts;
@@ -1506,6 +1552,7 @@
 
         const list = items.filter((it) => {
           if (it.category !== cat) return false;
+          if (it.category === 'material_reuse' && Number(it.stock_qty) <= 0) return false;
           if (!q) return true;
           return (
             String(it.name || '').toLowerCase().includes(q) ||
@@ -1551,14 +1598,10 @@
       }
       const target = items.find((i) => i.id === itemId);
       if (!target) return;
-      if (Number(target.stock_qty) <= 0) {
-        toast(`Stok ${target.name} kosong.`, true);
-        return;
-      }
 
       selectedTxItem = target;
       const isTool = target.category === 'tools';
-      document.getElementById('txModalTag').textContent = isTool ? 'PINJAM TOOL (TOOLROOM)' : 'CATAT BARANG KELUAR PROYEK';
+      document.getElementById('btnActionOut').textContent = isTool ? 'Pinjam Tool' : 'Keluar Proyek';
       document.getElementById('txModalTitle').textContent = target.name;
       document.getElementById('txModalMeta').textContent = `${target.size_spec || '-'} • ${target.location}`;
       document.getElementById('txModalStock').textContent = `${target.stock_qty} ${target.unit}`;
@@ -1573,7 +1616,26 @@
       document.getElementById('txNotes').value = '';
       document.getElementById('txNotesWrap').classList.toggle('hidden', isTool);
 
+      document.getElementById('moveTargetLocSelect').value = '';
+      document.getElementById('moveQty').value = target.stock_qty > 0 ? target.stock_qty : '';
+      document.getElementById('moveQty').max = target.stock_qty;
+
+      setModalActionMode('out');
       document.getElementById('txModal').classList.add('open');
+    }
+
+    function setModalActionMode(mode) {
+      modalActionMode = mode;
+      const isOut = mode === 'out';
+      document.getElementById('btnActionOut').classList.toggle('active', isOut);
+      document.getElementById('btnActionMove').classList.toggle('active', !isOut);
+      document.getElementById('panelActionOut').classList.toggle('hidden', !isOut);
+      document.getElementById('panelActionMove').classList.toggle('hidden', isOut);
+
+      const isTool = selectedTxItem && selectedTxItem.category === 'tools';
+      document.getElementById('txModalTag').textContent = isOut
+        ? (isTool ? 'PINJAM TOOL (TOOLROOM)' : 'CATAT BARANG KELUAR PROYEK')
+        : 'PINDAH LOKASI ITEM';
     }
 
     function closeTxModal() {
@@ -1585,25 +1647,67 @@
       e.preventDefault();
       if (!selectedTxItem) return;
 
-      const projectName = document.getElementById('txProject').value.trim();
-      const worker = document.getElementById('txWorkerSelect').value;
-      const qty = Number(document.getElementById('txQty').value);
-      const notes = document.getElementById('txNotes').value.trim();
-      const isTool = selectedTxItem.category === 'tools';
-
-      if (!worker) {
-        toast('Pilih nama pekerja terlebih dahulu.', true);
-        return;
-      }
-      if (qty <= 0 || qty > Number(selectedTxItem.stock_qty)) {
-        toast('Jumlah melebihi stok tersedia.', true);
-        return;
-      }
-
       const btn = document.getElementById('txSubmitBtn');
       btn.disabled = true;
 
       try {
+        if (modalActionMode === 'move') {
+          const toLoc = document.getElementById('moveTargetLocSelect').value;
+          const moveQty = Number(document.getElementById('moveQty').value);
+          if (!toLoc || toLoc.toLowerCase() === String(selectedTxItem.location || '').toLowerCase()) {
+            throw new Error('Pilih lokasi tujuan yang berbeda.');
+          }
+          if (!moveQty || moveQty <= 0 || moveQty > Number(selectedTxItem.stock_qty)) {
+            throw new Error('Jumlah pindah tidak valid atau melebihi stok.');
+          }
+
+          if (!offlineMode) {
+            await callApi('move_location', {
+              method: 'POST',
+              body: { payload: { item_id: selectedTxItem.id, to_location: toLoc, qty: moveQty } }
+            });
+            await syncData();
+          } else {
+            if (moveQty === Number(selectedTxItem.stock_qty)) {
+              selectedTxItem.location = toLoc;
+            } else {
+              selectedTxItem.stock_qty = Number(selectedTxItem.stock_qty) - moveQty;
+              items.push({
+                id: 'mv-' + Date.now(),
+                name: selectedTxItem.name,
+                size_spec: selectedTxItem.size_spec,
+                category: selectedTxItem.category,
+                unit: selectedTxItem.unit,
+                stock_qty: moveQty,
+                location: toLoc,
+                tool_condition: selectedTxItem.tool_condition || 'baik'
+              });
+            }
+            renderStockBoard();
+            renderOwnerView();
+          }
+
+          toast(`Lokasi dipindah ke ${toLoc}`);
+          closeTxModal();
+          return;
+        }
+
+        if (Number(selectedTxItem.stock_qty) <= 0) {
+          throw new Error(`Stok ${selectedTxItem.name} kosong.`);
+        }
+
+        const projectName = document.getElementById('txProject').value.trim();
+        const worker = document.getElementById('txWorkerSelect').value;
+        const qty = Number(document.getElementById('txQty').value);
+        const notes = document.getElementById('txNotes').value.trim();
+        const isTool = selectedTxItem.category === 'tools';
+
+        if (!projectName) throw new Error('Nama proyek wajib diisi.');
+        if (!worker) throw new Error('Pilih nama pekerja terlebih dahulu.');
+        if (!qty || qty <= 0 || qty > Number(selectedTxItem.stock_qty)) {
+          throw new Error('Jumlah melebihi stok tersedia.');
+        }
+
         if (!offlineMode) {
           await callApi(isTool ? 'borrow_tool' : 'outbound', {
             method: 'POST',
@@ -1615,7 +1719,12 @@
           });
           await syncData();
         } else {
-          selectedTxItem.stock_qty = Number(selectedTxItem.stock_qty) - qty;
+          const nextStock = Number(selectedTxItem.stock_qty) - qty;
+          selectedTxItem.stock_qty = nextStock;
+          if (selectedTxItem.category === 'material_reuse' && nextStock <= 0) {
+            items = items.filter((i) => i.id !== selectedTxItem.id);
+          }
+
           if (isTool) {
             loans.unshift({
               id: 'l-' + Date.now(),
