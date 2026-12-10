@@ -7,40 +7,39 @@
   <title>FabMaterial — Manajemen Material & Toolroom Consist</title>
   <style>
     :root {
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --bg-dark: #090d16;
-      --bg-panel: #0f172a;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+      --nav-bg: #070b14;
+      --nav-surface: #131c2e;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --text-soft: #94a3b8;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
-      --accent: #0f172a;
       --amber: #f59e0b;
-      --amber-bg: #fef3c7;
-      --amber-text: #78350f;
+      --amber-dark: #d97706;
+      --amber-soft: #fef3c7;
       --emerald: #059669;
-      --emerald-bg: #ecfdf5;
-      --emerald-text: #065f46;
-      --blue: #1d4ed8;
-      --blue-bg: #eff6ff;
+      --emerald-soft: #ecfdf5;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --purple: #7c3aed;
       --red: #dc2626;
-      --red-bg: #fef2f2;
-      --orange-bg: #fff7ed;
-      --orange-text: #9a3412;
-      --radius: 8px;
+      --red-soft: #fef2f2;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       font-size: 13px;
       line-height: 1.4;
-      background: var(--bg-page);
       color: var(--text-main);
+      background: var(--bg-page);
     }
 
     .hidden { display: none !important; }
@@ -49,24 +48,19 @@
     .items-center { align-items: center; }
     .justify-between { justify-content: space-between; }
     .justify-end { justify-content: flex-end; }
-    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
     .gap-2 { gap: 8px; }
     .gap-3 { gap: 12px; }
     .gap-4 { gap: 16px; }
-    .p-2 { padding: 8px; }
     .p-3 { padding: 12px; }
     .p-4 { padding: 16px; }
-    .px-2 { padding-left: 8px; padding-right: 8px; }
     .px-3 { padding-left: 12px; padding-right: 12px; }
-    .px-4 { padding-left: 16px; padding-right: 16px; }
-    .py-1 { padding-top: 4px; padding-bottom: 4px; }
-    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
     .py-2 { padding-top: 8px; padding-bottom: 8px; }
-    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
     .mt-1 { margin-top: 4px; }
     .mt-2 { margin-top: 8px; }
-    .mb-1 { margin-bottom: 4px; }
+    .mt-3 { margin-top: 12px; }
     .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
     .w-full { width: 100%; }
     .text-left { text-align: left; }
     .text-right { text-align: right; }
@@ -74,21 +68,19 @@
     .font-medium { font-weight: 500; }
     .font-semibold { font-weight: 600; }
     .font-bold { font-weight: 700; }
-    .text-xs { font-size: 12px; }
-    .text-sm { font-size: 14px; }
+    .font-extrabold { font-weight: 800; }
+    .text-xs { font-size: 11.5px; }
+    .text-sm { font-size: 13.5px; }
     .text-lg { font-size: 18px; }
+    .text-xl { font-size: 22px; }
     .whitespace-nowrap { white-space: nowrap; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .text-muted { color: var(--text-muted); }
-    .text-red { color: var(--red); }
-    .text-emerald { color: var(--emerald); }
-    .text-blue { color: var(--blue); }
-    .text-amber { color: var(--amber-text); }
 
     .card {
-      background: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     input, select, button {
@@ -100,49 +92,25 @@
       width: 100%;
       padding: 7px 10px;
       border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      background: var(--bg-surface);
+      border-radius: 8px;
+      background: var(--bg-card);
       color: var(--text-main);
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--nav-surface);
     }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: 6px;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      border-radius: 8px;
+      transition: background 0.15s ease, transform 0.08s ease;
     }
 
+    button:active { transform: scale(0.99); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      padding: 8px 14px;
-    }
-    .btn-primary:hover { background: #1e293b; }
-
-    .btn-success {
-      background: var(--emerald);
-      color: #fff;
-      font-weight: 600;
-      padding: 8px 14px;
-    }
-    .btn-success:hover { background: #047857; }
-
-    .btn-ghost {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-weight: 500;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { background: #e2e8f0; }
 
     /* Login */
     #loginScreen {
@@ -151,19 +119,19 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: var(--bg-panel);
+      background: linear-gradient(135deg, #070b14 0%, #162036 100%);
     }
-    .login-box {
+    .login-card {
       width: 100%;
       max-width: 430px;
-      background: var(--bg-surface);
-      border-radius: 12px;
+      background: var(--bg-card);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
       border: 1px solid #1e293b;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
     }
-    .login-head {
-      background: var(--bg-dark);
+    .login-banner {
+      background: var(--nav-bg);
       color: #fff;
       padding: 18px 20px;
       border-bottom: 1px solid #1e293b;
@@ -173,101 +141,264 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
-    .acc-card {
+    .acc-btn {
       text-align: left;
       padding: 9px 10px;
-      border-radius: 7px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--bg-surface);
+      background: var(--bg-card);
     }
-    .acc-card.active {
-      border: 2px solid var(--accent);
-      background: #f8fafc;
+    .acc-btn.active {
+      border: 2px solid var(--amber);
+      background: #fffbeb;
     }
+    .btn-login {
+      width: 100%;
+      padding: 9px 14px;
+      background: var(--amber);
+      color: #090d16;
+      font-weight: 700;
+    }
+    .btn-login:hover { background: var(--amber-dark); color: #fff; }
 
-    /* Topbar & Nav */
+    /* Navbar Atas Menyatu Seperti Screenshot */
     .topbar {
-      height: 44px;
-      background: var(--bg-dark);
+      background: var(--nav-bg);
       color: #fff;
-      padding: 0 14px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 30;
+      border-bottom: 1px solid #1e293b;
+      flex-wrap: wrap;
     }
-    .brand-badge {
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fm-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       background: var(--amber);
-      color: #090d16;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 4px;
+      color: #070b14;
+      font-weight: 900;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .status-pill {
+    .consist-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #1e293b;
+      color: #fbbf24;
+      border: 1px solid #334155;
+    }
+    .meta-pill {
+      background: var(--nav-surface);
+      border: 1px solid #24324d;
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .status-dot {
-      width: 6px;
-      height: 6px;
+    .user-pill {
+      background: var(--nav-surface);
+      border: 1px solid #24324d;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-online {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #34d399;
+      background: #22c55e;
+      display: inline-block;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-item {
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item:hover {
+      background: #172238;
+      color: #fff;
+    }
+    .nav-item.active {
+      background: var(--amber);
+      color: #070b14;
+      font-weight: 700;
+    }
+    .badge-count {
+      background: #e11d48;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .btn-logout {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .btn-logout:hover { background: #334155; color: #fff; }
+
+    .page-wrap {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
     }
 
-    .subnav {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 14px;
+    /* Baris Stat + Search + Filter Pill */
+    .top-controls {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 1180px) {
+      .top-controls { grid-template-columns: 1fr; }
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .stats-strip { grid-template-columns: 1fr; }
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+    .stat-val { font-size: 21px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+    .stat-sub { font-size: 10.5px; color: var(--text-soft); }
+
+    .search-filter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      padding-left: 30px;
+      padding-right: 28px;
+      border-radius: 9px;
+      height: 34px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .clear-search-btn:hover { color: var(--text-main); }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-muted);
+      color: #475569;
+      border: 1px solid var(--border);
+    }
+    .filter-pill:hover { background: #e2e8f0; }
+    .filter-pill.active {
+      background: var(--nav-bg);
+      color: #fff;
+      border-color: var(--nav-bg);
+    }
+    .filter-pill.reuse-pill.active {
+      background: var(--amber);
+      color: #070b14;
+      border-color: var(--amber);
+    }
+
+    .helper-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      overflow-x: auto;
-      position: sticky;
-      top: 44px;
-      z-index: 20;
-    }
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      white-space: nowrap;
-    }
-    .tab-btn {
-      background: transparent;
-      border-radius: 0;
-      padding: 10px 0;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      border-bottom: 2px solid transparent;
-    }
-    .tab-btn.active {
-      color: var(--text-main);
-      font-weight: 600;
-      border-bottom-color: var(--text-main);
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .container {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    /* 4 Kolom Stok */
+    /* 4 Kolom Seperti Screenshot */
     .cols-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
+      align-items: start;
     }
     @media (max-width: 1280px) {
       .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -276,72 +407,122 @@
       .cols-4 { grid-template-columns: 1fr; }
     }
 
-    .col-panel {
-      display: flex;
-      flex-direction: column;
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    .col-header {
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
+    .col-top {
+      padding: 9px 12px;
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 700;
-      font-size: 12px;
-      background: #f8fafc;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
     }
-    .col-header.tools-head { background: #fffbeb; color: #78350f; }
-    .col-header.reuse-head { background: #ecfdf5; color: #065f46; }
+    .col-top.utama { background: var(--nav-surface); }
+    .col-top.support { background: var(--nav-surface); }
+    .col-top.tools { background: var(--nav-surface); }
+    .col-top.reuse { background: var(--amber-dark); color: #fff; }
 
-    .table-wrap {
-      overflow: auto;
-      max-height: 68vh;
+    .col-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .col-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 66vh;
     }
     table {
       width: 100%;
       border-collapse: collapse;
     }
     thead th {
-      position: sticky;
-      top: 0;
-      background: #f8fafc;
-      color: var(--text-muted);
       font-size: 11px;
       font-weight: 600;
-      padding: 6px 8px;
+      color: var(--text-muted);
+      padding: 7px 10px;
       border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
       text-align: left;
+      white-space: nowrap;
     }
     tbody td {
-      padding: 6px 8px;
+      padding: 8px 10px;
       border-bottom: 1px solid #f1f5f9;
       font-size: 12px;
       vertical-align: middle;
     }
+    tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #f8fafc; }
 
-    .item-link {
+    .item-btn {
       background: none;
       padding: 0;
-      color: var(--blue);
-      font-weight: 500;
+      color: var(--text-main);
+      font-weight: 700;
       text-align: left;
+      font-size: 12px;
+      line-height: 1.25;
     }
-    .item-link:hover { text-decoration: underline; }
+    .item-btn:hover { color: var(--blue); text-decoration: underline; }
+
+    .stock-num { font-weight: 800; color: var(--text-main); }
+    .stock-one { font-weight: 800; color: var(--red); }
+    .unit-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 500; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 1024px) {
       .grid-4, .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 580px) {
       .grid-4, .grid-6, .grid-2 { grid-template-columns: 1fr; }
     }
+
+    .btn-dark {
+      background: var(--nav-surface);
+      color: #fff;
+      font-weight: 600;
+      padding: 7px 13px;
+    }
+    .btn-dark:hover { background: var(--nav-bg); }
+
+    .btn-green {
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 14px;
+    }
+    .btn-green:hover { background: #047857; }
+
+    .btn-light {
+      background: var(--bg-muted);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 6px 10px;
+    }
+    .btn-light:hover { background: #e2e8f0; }
 
     .chip {
       display: inline-flex;
@@ -349,13 +530,13 @@
       padding: 3px 8px;
       border-radius: 6px;
       font-size: 11px;
-      font-weight: 500;
-      background: var(--blue-bg);
+      font-weight: 600;
+      background: var(--blue-soft);
       color: var(--blue);
       border: 1px solid #bfdbfe;
     }
     .chip-new {
-      background: var(--bg-subtle);
+      background: var(--bg-muted);
       color: var(--text-main);
       border: 1px solid var(--border-strong);
     }
@@ -363,60 +544,38 @@
     .badge-cond {
       display: inline-block;
       padding: 2px 7px;
-      border-radius: 5px;
+      border-radius: 6px;
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      border: 1px solid transparent;
     }
-    .cond-baik { background: var(--emerald-bg); color: var(--emerald-text); border-color: #a7f3d0; }
-    .cond-perlu_cek { background: var(--amber-bg); color: var(--amber-text); border-color: #fde68a; }
-    .cond-rusak { background: var(--orange-bg); color: var(--orange-text); border-color: #fed7aa; }
-    .cond-hilang { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+    .cond-baik { background: var(--emerald-soft); color: var(--emerald); }
+    .cond-perlu_cek { background: var(--amber-soft); color: var(--amber-dark); }
+    .cond-rusak { background: var(--orange-soft); color: var(--orange); }
+    .cond-hilang { background: var(--red-soft); color: var(--red); }
 
-    .mode-switch {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      padding: 3px;
-      border-radius: 7px;
-    }
-    .mode-btn {
-      padding: 5px 12px;
-      font-size: 12px;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .mode-btn.active {
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Modal */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(9, 13, 22, 0.65);
+      background: rgba(7, 11, 20, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 40;
+      z-index: 45;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
+    .modal-bg.open { display: flex; }
+    .modal-box {
       width: 100%;
       max-width: 440px;
-      background: var(--bg-surface);
-      border-radius: 10px;
+      background: var(--bg-card);
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
     }
-    .modal-head {
-      background: var(--bg-panel);
+    .modal-top {
+      background: var(--nav-bg);
       color: #fff;
       padding: 12px 16px;
       display: flex;
@@ -424,27 +583,27 @@
       justify-content: space-between;
     }
 
-    .toast {
+    .toast-msg {
       position: fixed;
       bottom: 16px;
       right: 16px;
-      background: var(--bg-panel);
+      background: var(--nav-bg);
       color: #fff;
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 12px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      z-index: 50;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      z-index: 60;
     }
-    .toast.error { background: var(--red); }
+    .toast-msg.err { background: var(--red); }
 
-    .err-box {
-      background: var(--red-bg);
+    .err-alert {
+      background: var(--red-soft);
       color: var(--red);
       border: 1px solid #fecaca;
       padding: 8px 10px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 12px;
     }
   </style>
@@ -453,60 +612,58 @@
 
   <!-- ================= LOGIN SCREEN ================= -->
   <div id="loginScreen">
-    <div class="login-box">
-      <div class="login-head">
+    <div class="login-card">
+      <div class="login-banner">
         <div class="flex items-center justify-between">
           <div>
-            <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#fbbf24;font-weight:700;">Consist Internal System</div>
-            <div class="text-lg font-bold mt-1">FabMaterial</div>
+            <div class="flex items-center gap-2">
+              <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:800;">FabMaterial</span>
+              <span class="consist-pill">CONSIST</span>
+            </div>
+            <div class="text-lg font-bold mt-1">Masuk Sistem Gudang & Toolroom</div>
           </div>
-          <div class="brand-badge" style="font-size:14px;padding:6px 10px;">FM</div>
+          <div class="fm-box" style="width:36px;height:36px;font-size:14px;">FM</div>
         </div>
-        <div class="text-xs mt-1" style="color:#94a3b8;">Logistik Material, Material Reuse & Toolroom</div>
+        <div class="text-xs mt-1" style="color:#94a3b8;">Pencatatan Material, Material Reuse & Peminjaman Tools</div>
       </div>
 
       <div class="p-4">
         <div class="text-xs font-semibold mb-2" style="color:#334155;">Pilih Akun Internal</div>
-        <div class="acc-grid mb-2" id="accountCards">
-          <button type="button" class="acc-card active" data-acc="admin1" onclick="selectAccount('admin1', '1234')">
-            <div class="font-semibold text-xs">Admin Gudang 1</div>
-            <div class="text-xs text-muted">Operasional Gudang</div>
+        <div class="acc-grid mb-3">
+          <button type="button" class="acc-btn active" data-acc="admin1" onclick="selectAccount('admin1', '1234')">
+            <div class="font-bold text-xs">Admin Gudang 1</div>
+            <div class="text-xs" style="color:#64748b;">Gudang & Material</div>
           </button>
-          <button type="button" class="acc-card" data-acc="admin2" onclick="selectAccount('admin2', '1234')">
-            <div class="font-semibold text-xs">Admin Gudang 2</div>
-            <div class="text-xs text-muted">Operasional Toolroom</div>
+          <button type="button" class="acc-btn" data-acc="admin2" onclick="selectAccount('admin2', '1234')">
+            <div class="font-bold text-xs">Admin Gudang 2</div>
+            <div class="text-xs" style="color:#64748b;">Toolroom & Sisa</div>
           </button>
-          <button type="button" class="acc-card" data-acc="owner" onclick="selectAccount('owner', '2026')">
-            <div class="font-semibold text-xs">Owner Consist</div>
-            <div class="text-xs text-muted">Monitoring & Analitik</div>
+          <button type="button" class="acc-btn" data-acc="owner" onclick="selectAccount('owner', '2026')">
+            <div class="font-bold text-xs">Owner Consist</div>
+            <div class="text-xs" style="color:#64748b;">Rekap & Analitik</div>
           </button>
-          <button type="button" class="acc-card" data-acc="superadmin" onclick="selectAccount('superadmin', '9999')">
-            <div class="font-semibold text-xs">Super Admin IDEA</div>
-            <div class="text-xs text-muted">Kontrol Sistem</div>
+          <button type="button" class="acc-btn" data-acc="superadmin" onclick="selectAccount('superadmin', '9999')">
+            <div class="font-bold text-xs">Super Admin IDEA</div>
+            <div class="text-xs" style="color:#64748b;">Akses Penuh</div>
           </button>
         </div>
 
         <form id="loginForm" onsubmit="handleLogin(event)">
           <div class="grid-2 gap-2 mb-2">
             <div>
-              <label class="block text-xs font-medium text-muted mb-1">Username</label>
+              <label class="block text-xs font-medium mb-1" style="color:#475569;">Username</label>
               <input id="loginUsername" type="text" value="admin1" required />
             </div>
             <div>
-              <label class="block text-xs font-medium text-muted mb-1">PIN Internal</label>
+              <label class="block text-xs font-medium mb-1" style="color:#475569;">PIN Internal</label>
               <input id="loginPin" type="password" value="1234" required />
             </div>
           </div>
 
-          <div id="loginError" class="err-box hidden mb-2"></div>
+          <div id="loginError" class="err-alert hidden mb-2"></div>
 
-          <button id="loginBtn" type="submit" class="btn-primary w-full py-2.5">Masuk ke FabMaterial</button>
+          <button id="loginBtn" type="submit" class="btn-login mt-1">Masuk ke FabMaterial</button>
         </form>
-
-        <div class="flex items-center justify-between text-xs text-muted mt-2" style="padding-top:10px;border-top:1px solid var(--border);">
-          <span>IDEA • Consist</span>
-          <span id="apiModeBadge">Siap Koneksi API</span>
-        </div>
       </div>
     </div>
   </div>
@@ -514,63 +671,102 @@
   <!-- ================= MAIN APP ================= -->
   <div id="appShell" class="hidden">
     <header class="topbar">
-      <div class="flex items-center gap-2 truncate">
-        <span class="brand-badge">FM</span>
-        <span class="font-bold text-sm">FabMaterial</span>
-        <span style="color:#475569;">|</span>
-        <span id="headerDate" class="text-xs truncate" style="color:#cbd5e1;"></span>
+      <div class="brand-group">
+        <div class="fm-box">FM</div>
+        <span class="font-extrabold text-sm" style="letter-spacing:-0.01em;">FabMaterial</span>
+        <span class="consist-pill">CONSIST</span>
+
+        <div class="meta-pill" style="margin-left:4px;">
+          <span>📅</span>
+          <span id="headerDateTime">Kamis, 10 Des 2026 • 13:09</span>
+        </div>
+
+        <div class="user-pill">
+          <span class="dot-online"></span>
+          <span id="headerUserLabel">Admin Gudang 1</span>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span class="status-pill">
-          <span class="status-dot"></span>
-          <span id="connStatusText">Live API</span>
-        </span>
-        <span id="headerUserName" class="text-xs font-semibold"></span>
-        <span id="headerUserRole" style="font-size:10px;text-transform:uppercase;background:#1e293b;color:#fcd34d;padding:2px 6px;border-radius:4px;font-weight:700;"></span>
-        <button type="button" onclick="logout()" class="btn-ghost py-1 px-2" style="background:#1e293b;color:#e2e8f0;border-color:#334155;">Keluar</button>
+      <div class="nav-menu">
+        <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools & Stok</button>
+        <button type="button" id="nav-masuk" class="nav-item" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
+        <button type="button" id="nav-tools" class="nav-item" onclick="switchTab('tools')">
+          <span>Tools Aktif</span>
+          <span id="badgeActiveTools" class="badge-count">0</span>
+        </button>
+        <button type="button" id="nav-rekap" class="nav-item" onclick="switchTab('rekap')">Rekap Harian</button>
+        <button type="button" id="nav-owner" class="nav-item" onclick="switchTab('owner')">Dashboard Owner</button>
+        <button type="button" class="btn-logout" onclick="logout()">Keluar</button>
       </div>
     </header>
 
-    <nav class="subnav">
-      <div class="nav-tabs">
-        <button type="button" id="tab-stok" class="tab-btn active" onclick="switchTab('stok')">Tools & Stok</button>
-        <button type="button" id="tab-masuk" class="tab-btn" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
-        <button type="button" id="tab-tools" class="tab-btn" onclick="switchTab('tools')">
-          Tools Aktif <span id="badgeActiveTools" style="background:var(--amber-bg);color:var(--amber-text);padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;">0</span>
-        </button>
-        <button type="button" id="tab-rekap" class="tab-btn" onclick="switchTab('rekap')">Rekap Harian</button>
-        <button type="button" id="tab-owner" class="tab-btn" onclick="switchTab('owner')">Dashboard Owner</button>
-      </div>
-      <div class="text-xs text-muted whitespace-nowrap">Klik nama barang untuk catat keluar / pinjam</div>
-    </nav>
+    <div id="toastBox" class="toast-msg hidden"></div>
 
-    <div id="toastBox" class="toast hidden"></div>
-
-    <main class="container">
-      <!-- TAB 1: TOOLS & STOK (4 KOLOM) -->
+    <main class="page-wrap">
+      <!-- ==================== TAB 1: TOOLS & STOK ==================== -->
       <section id="view-stok">
-        <div class="card p-3 mb-2 flex items-center justify-between gap-3" style="flex-wrap:wrap;">
-          <div class="flex items-center gap-4 text-xs" style="flex-wrap:wrap;">
-            <div><span class="text-muted">Masuk Hari Ini:</span> <strong id="statInToday" class="text-emerald">0 item</strong></div>
-            <div><span class="text-muted">Keluar Hari Ini:</span> <strong id="statOutToday" class="text-blue">0 tx</strong></div>
-            <div><span class="text-muted">Tools Dipinjam:</span> <strong id="statToolsOut" class="text-amber">0 pinjaman</strong></div>
+        <div class="top-controls">
+          <div class="stats-strip">
+            <div class="stat-card">
+              <div class="stat-label">Masuk Hari Ini</div>
+              <div class="flex items-center justify-between">
+                <span id="statMasukNum" class="stat-val" style="color:var(--emerald);">0</span>
+                <span class="stat-sub">item/batch</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Keluar Hari Ini</div>
+              <div class="flex items-center justify-between">
+                <span id="statKeluarNum" class="stat-val" style="color:var(--blue);">0</span>
+                <span class="stat-sub">transaksi</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Tools Dipinjam</div>
+              <div class="flex items-center justify-between">
+                <span id="statPinjamNum" class="stat-val" style="color:var(--amber-dark);">0</span>
+                <button type="button" onclick="switchTab('tools')"
+                  style="background:none;padding:0;font-size:11px;font-weight:700;color:var(--amber-dark);text-decoration:underline;">
+                  Lihat →
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="flex items-center gap-2" style="min-width:260px;max-width:420px;flex:1;">
-            <input id="stockSearchInput" type="text" oninput="renderStockColumns()"
-              placeholder="Pencarian Sisa Material dan Lokasi Rak..." />
-            <button type="button" class="btn-ghost" onclick="document.getElementById('stockSearchInput').value=''; renderStockColumns();">Reset</button>
+          <div class="search-filter-card">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input id="searchInput" type="text" oninput="renderStockBoard()"
+                placeholder="Pencarian Sisa Material dan Lokasi Rak..." />
+              <button type="button" class="clear-search-btn" title="Hapus pencarian"
+                onclick="document.getElementById('searchInput').value=''; renderStockBoard();">×</button>
+            </div>
+
+            <div class="filter-pills" id="categoryFilterPills">
+              <button type="button" class="filter-pill active" data-cat="all" onclick="setCategoryFilter('all')">Semua</button>
+              <button type="button" class="filter-pill" data-cat="material_utama" onclick="setCategoryFilter('material_utama')">Material Utama</button>
+              <button type="button" class="filter-pill" data-cat="material_support" onclick="setCategoryFilter('material_support')">Material Support</button>
+              <button type="button" class="filter-pill" data-cat="tools" onclick="setCategoryFilter('tools')">Tools</button>
+              <button type="button" class="filter-pill reuse-pill" data-cat="material_reuse" onclick="setCategoryFilter('material_reuse')">Material Reuse</button>
+            </div>
           </div>
         </div>
 
-        <div class="cols-4">
-          <div class="card col-panel">
-            <div class="col-header">
-              <span>Material Utama</span>
-              <span id="count-material_utama" class="text-xs text-muted">0</span>
+        <div class="helper-bar">
+          <div>💡 <strong>Klik nama barang</strong> pada baris tabel mana saja untuk mencatat <strong>Barang Keluar Proyek</strong> atau <strong>Peminjaman Tool</strong>.</div>
+          <div id="activeSkuCounter">Menampilkan 0 SKU aktif</div>
+        </div>
+
+        <div class="cols-4" id="stockColumnsGrid">
+          <!-- Kolom 1: Material Utama -->
+          <div class="col-card" id="col-card-material_utama">
+            <div class="col-top utama">
+              <span><span class="col-dot" style="background:#38bdf8;"></span>MATERIAL UTAMA</span>
+              <span id="cnt-material_utama" class="col-badge">0</span>
             </div>
-            <div class="table-wrap">
+            <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -585,12 +781,13 @@
             </div>
           </div>
 
-          <div class="card col-panel">
-            <div class="col-header">
-              <span>Material Support</span>
-              <span id="count-material_support" class="text-xs text-muted">0</span>
+          <!-- Kolom 2: Material Support -->
+          <div class="col-card" id="col-card-material_support">
+            <div class="col-top support">
+              <span><span class="col-dot" style="background:#34d399;"></span>MATERIAL SUPPORT</span>
+              <span id="cnt-material_support" class="col-badge">0</span>
             </div>
-            <div class="table-wrap">
+            <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -605,12 +802,13 @@
             </div>
           </div>
 
-          <div class="card col-panel">
-            <div class="col-header tools-head">
-              <span>Tools</span>
-              <span id="count-tools" class="text-xs">0</span>
+          <!-- Kolom 3: Tools -->
+          <div class="col-card" id="col-card-tools">
+            <div class="col-top tools">
+              <span><span class="col-dot" style="background:#c084fc;"></span>TOOLS</span>
+              <span id="cnt-tools" class="col-badge">0</span>
             </div>
-            <div class="table-wrap">
+            <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -625,12 +823,13 @@
             </div>
           </div>
 
-          <div class="card col-panel">
-            <div class="col-header reuse-head">
-              <span>Material Reuse</span>
-              <span id="count-material_reuse" class="text-xs">0</span>
+          <!-- Kolom 4: Material Reuse -->
+          <div class="col-card" id="col-card-material_reuse">
+            <div class="col-top reuse">
+              <span>♻ MATERIAL REUSE</span>
+              <span id="cnt-material_reuse" class="col-badge" style="background:rgba(0,0,0,0.22);">0</span>
             </div>
-            <div class="table-wrap">
+            <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -647,67 +846,65 @@
         </div>
       </section>
 
-      <!-- TAB 2: BARANG MASUK / RETUR SISA (BATCH) -->
+      <!-- ==================== TAB 2: BARANG MASUK / RETUR SISA ==================== -->
       <section id="view-masuk" class="hidden">
         <div class="card p-4">
-          <div class="flex items-center justify-between gap-2 mb-2" style="flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div class="flex items-center justify-between gap-2 mb-3" style="flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
             <div>
               <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
-              <div class="text-xs text-muted">Tambah banyak barang ke daftar di bawah, lalu simpan sekaligus.</div>
+              <div class="text-xs" style="color:var(--text-muted);">Masukkan beberapa barang ke daftar di bawah, lalu klik Simpan Barang Masuk sekaligus.</div>
             </div>
-            <div class="mode-switch">
-              <button type="button" id="modePurchaseBtn" class="mode-btn active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
-              <button type="button" id="modeReturnBtn" class="mode-btn" onclick="setInboundMode('project_return')">Retur Sisa Proyek</button>
+            <div class="flex items-center gap-1.5" style="background:var(--bg-muted);padding:3px;border-radius:8px;border:1px solid var(--border);">
+              <button type="button" id="btnModePurchase" class="filter-pill active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
+              <button type="button" id="btnModeReturn" class="filter-pill" onclick="setInboundMode('project_return')">Retur Sisa Proyek</button>
             </div>
           </div>
 
-          <!-- Header Batch -->
-          <div class="grid-4 p-3 mb-2" style="background:#f8fafc;border:1px solid var(--border);border-radius:7px;">
-            <div id="wrapSourceChannel">
-              <label class="block text-xs font-semibold text-muted mb-1">Sumber Pembelian</label>
-              <select id="inSourceChannel">
+          <div class="grid-4 p-3 mb-3" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:10px;">
+            <div id="boxSourceChannel">
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Sumber Pembelian</label>
+              <select id="inSource">
                 <option value="offline">Toko Offline</option>
                 <option value="online">Pembelian Online</option>
               </select>
             </div>
-            <div id="wrapOriginProject" class="hidden">
-              <label class="block text-xs font-semibold text-muted mb-1">Asal Proyek (Manual)</label>
+            <div id="boxOriginProject" class="hidden">
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Asal Proyek (Manual)</label>
               <input id="inOriginProject" list="projectHistoryList" type="text" placeholder="Ketik nama proyek..." />
             </div>
             <div>
-              <label id="lblHandedOver" class="block text-xs font-semibold text-muted mb-1">Diserahkan Oleh (Toko / Kurir)</label>
-              <input id="inHandedOver" type="text" placeholder="Nama toko atau kurir..." />
+              <label id="lblHandedOver" class="block text-xs font-semibold mb-1" style="color:#475569;">Diserahkan Oleh (Toko / Kurir)</label>
+              <input id="inHandedOver" type="text" placeholder="Nama toko / kurir..." />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-muted mb-1">Tanggal Masuk</label>
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Tanggal Masuk</label>
               <input id="inDate" type="date" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-muted mb-1">Keterangan</label>
+              <label class="block text-xs font-semibold mb-1" style="color:#475569;">Keterangan</label>
               <input id="inNotes" type="text" placeholder="Opsional..." />
             </div>
           </div>
 
-          <!-- Field Tambah Barang -->
-          <div class="p-3 mb-2" style="border:1px solid var(--border);border-radius:7px;">
-            <div class="font-semibold text-xs mb-2">Input Item ke Antrean</div>
+          <div class="p-3 mb-3" style="border:1px solid var(--border);border-radius:10px;">
+            <div class="font-bold text-xs mb-2">Tambah Item ke Daftar</div>
             <div class="grid-6">
-              <div id="wrapItemNamePurchase" style="grid-column: span 2;">
-                <label class="block text-xs text-muted mb-1">Nama Barang (Autosuggestion Stok)</label>
-                <input id="itemNameInput" list="existingNamesList" type="text" oninput="onPurchaseNameChange()" placeholder="Ketik nama barang..." />
+              <div id="boxNamePurchase" style="grid-column: span 2;">
+                <label class="block text-xs mb-1" style="color:#475569;">Nama Barang (Autosuggestion Stok)</label>
+                <input id="itemNameInput" list="existingNamesList" type="text" oninput="onNameInputChange()" placeholder="Ketik nama barang..." />
                 <datalist id="existingNamesList"></datalist>
               </div>
 
-              <div id="wrapItemNameReturn" class="hidden" style="grid-column: span 2;">
-                <label class="block text-xs text-muted mb-1">Pilih Barang Keluar (Utama / Support)</label>
-                <select id="returnItemSelect" onchange="onReturnItemSelect()">
+              <div id="boxNameReturn" class="hidden" style="grid-column: span 2;">
+                <label class="block text-xs mb-1" style="color:#475569;">Pilih Barang Keluar (Utama / Support)</label>
+                <select id="returnItemSelect" onchange="onReturnSelectChange()">
                   <option value="">-- Pilih material yang pernah keluar --</option>
                 </select>
               </div>
 
-              <div id="wrapItemCategory">
-                <label class="block text-xs text-muted mb-1">Kategori</label>
-                <select id="itemCategorySelect">
+              <div id="boxCategory">
+                <label class="block text-xs mb-1" style="color:#475569;">Kategori</label>
+                <select id="itemCategory">
                   <option value="material_utama">Material Utama</option>
                   <option value="material_support">Material Support</option>
                   <option value="tools">Tools</option>
@@ -715,44 +912,43 @@
               </div>
 
               <div>
-                <label class="block text-xs text-muted mb-1">Ukuran</label>
-                <input id="itemSizeInput" type="text" placeholder="Pilih atau ketik ukuran" />
+                <label class="block text-xs mb-1" style="color:#475569;">Ukuran</label>
+                <input id="itemSize" type="text" placeholder="Ukuran..." />
               </div>
 
-              <div class="grid-2 gap-1">
+              <div class="grid-2 gap-1.5">
                 <div>
-                  <label class="block text-xs text-muted mb-1">Jumlah</label>
-                  <input id="itemQtyInput" type="number" step="0.01" min="0.01" placeholder="0" />
+                  <label class="block text-xs mb-1" style="color:#475569;">Jumlah</label>
+                  <input id="itemQty" type="number" step="0.01" min="0.01" placeholder="0" />
                 </div>
                 <div>
-                  <label class="block text-xs text-muted mb-1">Satuan</label>
-                  <input id="itemUnitInput" type="text" placeholder="pcs/m/ltr" />
+                  <label class="block text-xs mb-1" style="color:#475569;">Satuan</label>
+                  <input id="itemUnit" type="text" placeholder="btg/pcs" />
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs text-muted mb-1">Lokasi Rak</label>
-                <input id="itemLocationInput" type="text" placeholder="Rak / Box..." />
+                <label class="block text-xs mb-1" style="color:#475569;">Lokasi Rak</label>
+                <input id="itemLoc" type="text" placeholder="Rak A1..." />
               </div>
             </div>
 
-            <div id="sizeChipsContainer" class="hidden mt-2 flex items-center gap-1" style="flex-wrap:wrap;">
-              <span class="text-xs text-muted">Pilihan ukuran di stok:</span>
-              <div id="sizeChipsList" class="flex items-center gap-1" style="flex-wrap:wrap;"></div>
+            <div id="sizeOptionBar" class="hidden mt-2 flex items-center gap-1.5" style="flex-wrap:wrap;">
+              <span class="text-xs" style="color:#64748b;">Ukuran tersedia di stok:</span>
+              <div id="sizeOptionChips" class="flex items-center gap-1.5" style="flex-wrap:wrap;"></div>
             </div>
 
             <div class="flex justify-end mt-2">
-              <button type="button" class="btn-primary" onclick="addQueueItem()">+ Tambah ke Daftar</button>
+              <button type="button" class="btn-dark" onclick="addQueueItem()">+ Tambah ke Daftar</button>
             </div>
           </div>
 
-          <!-- Tabel Antrean -->
           <div class="card" style="overflow:hidden;">
-            <div class="col-header">
-              <span>Daftar Antrean (<span id="queueCount">0</span> item)</span>
-              <button type="button" class="item-link text-red text-xs" onclick="clearQueue()">Kosongkan</button>
+            <div class="col-top utama">
+              <span>DAFTAR BARANG MASUK (<span id="queueCount">0</span>)</span>
+              <button type="button" onclick="clearQueue()" style="background:none;color:#fbbf24;font-size:11px;font-weight:700;">Kosongkan</button>
             </div>
-            <div class="table-wrap" style="max-height:36vh;">
+            <div class="table-scroll" style="max-height:34vh;">
               <table>
                 <thead>
                   <tr>
@@ -766,26 +962,26 @@
                     <th class="text-center">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="queueTableBody">
-                  <tr><td colspan="8" class="text-center text-muted py-4">Belum ada barang di antrean.</td></tr>
+                <tbody id="queueTbody">
+                  <tr><td colspan="8" class="text-center py-4" style="color:#94a3b8;">Belum ada barang di daftar.</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="p-3 flex justify-end" style="background:#f8fafc;border-top:1px solid var(--border);">
-              <button id="btnSaveBatch" type="button" class="btn-success" onclick="submitInboundBatch()">Simpan Barang Masuk</button>
+            <div class="p-3 flex justify-end" style="background:var(--bg-muted);border-top:1px solid var(--border);">
+              <button id="btnSubmitBatch" type="button" class="btn-green" onclick="submitInboundBatch()">Simpan Barang Masuk</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: TOOLS AKTIF -->
+      <!-- ==================== TAB 3: TOOLS AKTIF ==================== -->
       <section id="view-tools" class="hidden">
         <div class="card" style="overflow:hidden;">
-          <div class="col-header tools-head">
-            <span>Tools Aktif (Sedang Dipinjam)</span>
-            <span id="activeToolsSummary">0 dipinjam</span>
+          <div class="col-top utama">
+            <span>TOOLS AKTIF (SEDANG DIPINJAM)</span>
+            <span id="toolsActiveLabel" class="col-badge">0 dipinjam</span>
           </div>
-          <div class="table-wrap">
+          <div class="table-scroll">
             <table>
               <thead>
                 <tr>
@@ -799,26 +995,26 @@
                   <th class="text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="activeToolsTableBody"></tbody>
+              <tbody id="toolsActiveTbody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: REKAP HARIAN -->
+      <!-- ==================== TAB 4: REKAP HARIAN ==================== -->
       <section id="view-rekap" class="hidden">
-        <div class="card p-3 mb-2 flex items-center justify-between gap-2" style="flex-wrap:wrap;">
+        <div class="card p-3 mb-3 flex items-center justify-between gap-2" style="flex-wrap:wrap;">
           <div class="flex items-center gap-2">
-            <label class="text-xs font-semibold">Tanggal:</label>
-            <input id="rekapDateInput" type="date" style="width:auto;" onchange="loadDailySummary()" />
+            <label class="text-xs font-bold">Tanggal Rekap:</label>
+            <input id="rekapDate" type="date" style="width:auto;" onchange="loadDailySummary()" />
           </div>
-          <button type="button" class="btn-success" onclick="copyWhatsAppRecap()">Salin Rekap WhatsApp</button>
+          <button type="button" class="btn-green" onclick="copyWhatsAppRecap()">Salin Rekap WhatsApp</button>
         </div>
 
         <div class="grid-2">
           <div class="card" style="overflow:hidden;">
-            <div class="col-header reuse-head"><span>Barang Masuk & Retur Sisa</span></div>
-            <div class="table-wrap">
+            <div class="col-top reuse"><span>BARANG MASUK & RETUR SISA</span></div>
+            <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -829,14 +1025,14 @@
                     <th>Lokasi</th>
                   </tr>
                 </thead>
-                <tbody id="rekapInboundBody"></tbody>
+                <tbody id="rekapInTbody"></tbody>
               </table>
             </div>
           </div>
 
           <div class="card" style="overflow:hidden;">
-            <div class="col-header"><span>Barang Keluar Proyek</span></div>
-            <div class="table-wrap">
+            <div class="col-top utama"><span>BARANG KELUAR PROYEK</span></div>
+            <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -847,53 +1043,53 @@
                     <th>Admin</th>
                   </tr>
                 </thead>
-                <tbody id="rekapOutboundBody"></tbody>
+                <tbody id="rekapOutTbody"></tbody>
               </table>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 5: DASHBOARD OWNER -->
+      <!-- ==================== TAB 5: DASHBOARD OWNER ==================== -->
       <section id="view-owner" class="hidden">
         <div class="font-bold text-sm mb-2">Rekap Stok Material (Utama, Support & Reuse)</div>
-        <div class="grid-3 mb-2">
+        <div class="grid-3 mb-3">
           <div class="card" style="overflow:hidden;border-color:#fecaca;">
-            <div class="col-header" style="background:var(--red-bg);color:var(--red);">
-              <span>Stok Tinggal 1</span>
-              <span id="ownerCountOne">0</span>
+            <div class="col-top" style="background:var(--red);">
+              <span>STOK TINGGAL 1</span>
+              <span id="ownerOneCount" class="col-badge">0</span>
             </div>
-            <div class="table-wrap" style="max-height:240px;">
-              <table><tbody id="ownerListOne"></tbody></table>
-            </div>
-          </div>
-
-          <div class="card" style="overflow:hidden;">
-            <div class="col-header tools-head"><span>5 Stok Paling Sedikit</span></div>
-            <div class="table-wrap" style="max-height:240px;">
-              <table><tbody id="ownerListLow"></tbody></table>
+            <div class="table-scroll" style="max-height:240px;">
+              <table><tbody id="ownerOneTbody"></tbody></table>
             </div>
           </div>
 
           <div class="card" style="overflow:hidden;">
-            <div class="col-header reuse-head"><span>5 Stok Terbanyak</span></div>
-            <div class="table-wrap" style="max-height:240px;">
-              <table><tbody id="ownerListHigh"></tbody></table>
+            <div class="col-top utama"><span>5 STOK PALING SEDIKIT</span></div>
+            <div class="table-scroll" style="max-height:240px;">
+              <table><tbody id="ownerLowTbody"></tbody></table>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden;">
+            <div class="col-top reuse"><span>5 STOK TERBANYAK</span></div>
+            <div class="table-scroll" style="max-height:240px;">
+              <table><tbody id="ownerHighTbody"></tbody></table>
             </div>
           </div>
         </div>
 
         <div class="card p-4">
-          <div class="flex items-center justify-between gap-2 mb-2" style="flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">
+          <div class="flex items-center justify-between gap-2 mb-3" style="flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">
             <div class="font-bold text-sm">Kondisi & Status Aset Tools (Terpisah)</div>
-            <div class="flex items-center gap-2 text-xs" style="flex-wrap:wrap;">
-              <span class="badge-cond cond-baik">Baik: <span id="toolStatBaik">0</span></span>
-              <span class="badge-cond cond-perlu_cek">Dipinjam: <span id="toolStatDipinjam">0</span></span>
-              <span class="badge-cond cond-rusak">Rusak: <span id="toolStatRusak">0</span></span>
-              <span class="badge-cond cond-hilang">Hilang: <span id="toolStatHilang">0</span></span>
+            <div class="flex items-center gap-2" style="flex-wrap:wrap;">
+              <span class="badge-cond cond-baik">Baik: <span id="ownToolBaik">0</span></span>
+              <span class="badge-cond cond-perlu_cek">Dipinjam: <span id="ownToolPinjam">0</span></span>
+              <span class="badge-cond cond-rusak">Rusak: <span id="ownToolRusak">0</span></span>
+              <span class="badge-cond cond-hilang">Hilang: <span id="ownToolHilang">0</span></span>
             </div>
           </div>
-          <div class="table-wrap" style="max-height:300px;">
+          <div class="table-scroll" style="max-height:300px;">
             <table>
               <thead>
                 <tr>
@@ -904,7 +1100,7 @@
                   <th>Kondisi</th>
                 </tr>
               </thead>
-              <tbody id="ownerToolsTableBody"></tbody>
+              <tbody id="ownerToolsTbody"></tbody>
             </table>
           </div>
         </div>
@@ -913,69 +1109,68 @@
   </div>
 
   <!-- MODAL KELUAR BARANG / PINJAM TOOL -->
-  <div id="actionModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
+  <div id="txModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-top">
         <div>
-          <div id="modalBadge" style="font-size:10px;text-transform:uppercase;color:#fbbf24;font-weight:700;">CATAT BARANG KELUAR</div>
-          <div id="modalItemName" class="font-bold text-sm mt-1">Nama Barang</div>
+          <div id="txModalTag" style="font-size:10px;text-transform:uppercase;color:#fbbf24;font-weight:800;">CATAT BARANG KELUAR</div>
+          <div id="txModalTitle" class="font-bold text-sm mt-1">Nama Barang</div>
         </div>
-        <button type="button" onclick="closeActionModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
+        <button type="button" onclick="closeTxModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
-
-      <form id="actionModalForm" onsubmit="submitActionModal(event)" class="p-4">
-        <div class="p-2 mb-2 flex items-center justify-between" style="background:#f8fafc;border:1px solid var(--border);border-radius:6px;">
+      <form onsubmit="submitTxModal(event)" class="p-4">
+        <div class="p-2 mb-2 flex items-center justify-between" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:8px;">
           <div>
-            <div class="text-xs text-muted">Ukuran & Lokasi</div>
-            <div id="modalItemMeta" class="font-semibold text-xs">-</div>
+            <div class="text-xs" style="color:#64748b;">Ukuran & Lokasi</div>
+            <div id="txModalMeta" class="font-semibold text-xs">-</div>
           </div>
           <div class="text-right">
-            <div class="text-xs text-muted">Stok Tersedia</div>
-            <div id="modalItemStock" class="font-bold text-emerald text-sm">0</div>
+            <div class="text-xs" style="color:#64748b;">Stok Tersedia</div>
+            <div id="txModalStock" class="font-bold text-sm" style="color:var(--emerald);">0</div>
           </div>
         </div>
 
         <div class="mb-2">
-          <label class="block text-xs font-semibold mb-1">Nama Proyek (Manual)</label>
-          <input id="modalProjectInput" list="projectHistoryList" type="text" required placeholder="Ketik nama proyek..." />
+          <label class="block text-xs font-semibold mb-1">Nama Proyek (Input Manual)</label>
+          <input id="txProject" list="projectHistoryList" type="text" required placeholder="Ketik nama proyek..." />
         </div>
 
         <div class="grid-2 gap-2 mb-2">
           <div>
-            <label id="modalWorkerLabel" class="block text-xs font-semibold mb-1">Pekerja Pengambil</label>
-            <input id="modalWorkerInput" type="text" required placeholder="Nama pekerja..." />
+            <label id="txWorkerLbl" class="block text-xs font-semibold mb-1">Pekerja Pengambil</label>
+            <input id="txWorker" type="text" required placeholder="Nama pekerja..." />
           </div>
           <div>
-            <label id="modalQtyLabel" class="block text-xs font-semibold mb-1">Jumlah Keluar</label>
-            <input id="modalQtyInput" type="number" step="0.01" min="0.01" required />
+            <label id="txQtyLbl" class="block text-xs font-semibold mb-1">Jumlah Keluar</label>
+            <input id="txQty" type="number" step="0.01" min="0.01" required />
           </div>
         </div>
 
-        <div id="modalNotesWrap" class="mb-2">
+        <div id="txNotesWrap" class="mb-2">
           <label class="block text-xs font-semibold mb-1">Keterangan</label>
-          <input id="modalNotesInput" type="text" placeholder="Opsional..." />
+          <input id="txNotes" type="text" placeholder="Opsional..." />
         </div>
 
-        <div class="flex justify-end gap-2 mt-2" style="padding-top:10px;border-top:1px solid var(--border);">
-          <button type="button" class="btn-ghost" onclick="closeActionModal()">Batal</button>
-          <button id="modalSubmitBtn" type="submit" class="btn-primary">Simpan</button>
+        <div class="flex justify-end gap-2 mt-3" style="padding-top:10px;border-top:1px solid var(--border);">
+          <button type="button" class="btn-light" onclick="closeTxModal()">Batal</button>
+          <button id="txSubmitBtn" type="submit" class="btn-dark">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL KEMBALIKAN TOOL -->
-  <div id="returnToolModal" class="modal-backdrop">
-    <div class="modal-card" style="max-width:380px;">
-      <div class="modal-head">
+  <!-- MODAL PENGEMBALIAN TOOL -->
+  <div id="retModal" class="modal-bg">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-top">
         <div class="font-bold text-sm">Pengembalian Tool</div>
-        <button type="button" onclick="closeReturnToolModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
+        <button type="button" onclick="closeRetModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
-      <form onsubmit="submitReturnTool(event)" class="p-4">
-        <div id="returnToolInfo" class="p-2 mb-2 text-xs font-medium" style="background:#f8fafc;border:1px solid var(--border);border-radius:6px;"></div>
+      <form onsubmit="submitRetModal(event)" class="p-4">
+        <div id="retInfo" class="p-2 mb-2 text-xs font-semibold" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:8px;"></div>
         <div class="mb-2">
-          <label class="block text-xs font-semibold mb-1">Kondisi Saat Kembali</label>
-          <select id="returnToolStatus">
+          <label class="block text-xs font-semibold mb-1">Kondisi Saat Dikembalikan</label>
+          <select id="retStatus">
             <option value="returned">Baik / Normal (Kembali ke Stok)</option>
             <option value="damaged">Rusak (Kembali ke Gudang, Tandai Rusak)</option>
             <option value="lost">Hilang (Tidak Kembali ke Stok)</option>
@@ -983,11 +1178,11 @@
         </div>
         <div class="mb-2">
           <label class="block text-xs font-semibold mb-1">Catatan</label>
-          <input id="returnToolNotes" type="text" placeholder="Opsional..." />
+          <input id="retNotes" type="text" placeholder="Opsional..." />
         </div>
-        <div class="flex justify-end gap-2 mt-2">
-          <button type="button" class="btn-ghost" onclick="closeReturnToolModal()">Batal</button>
-          <button type="submit" class="btn-success">Konfirmasi</button>
+        <div class="flex justify-end gap-2 mt-3">
+          <button type="button" class="btn-light" onclick="closeRetModal()">Batal</button>
+          <button type="submit" class="btn-green">Konfirmasi</button>
         </div>
       </form>
     </div>
@@ -996,61 +1191,68 @@
   <datalist id="projectHistoryList"></datalist>
 
   <script>
-    const API_URL = '/api/fabmat';
-    let sessionToken = '';
-    let currentUser = null;
-    let isOfflineFallback = false;
+    const API_ENDPOINT = '/api/fabmat';
+    let token = '';
+    let user = null;
+    let offlineMode = false;
 
     let items = [];
-    let activeLoans = [];
-    let inboundQueue = [];
+    let loans = [];
+    let queueList = [];
     let inboundMode = 'purchase';
-    let selectedModalItem = null;
-    let selectedReturnLoan = null;
-    let dailyInboundLogs = [];
-    let dailyOutboundLogs = [];
+    let activeCategoryFilter = 'all';
+    let selectedTxItem = null;
+    let selectedLoan = null;
+    let rekapInRows = [];
+    let rekapOutRows = [];
 
-    const SEED_ITEMS = [
-      { id: '1', item_code: 'ITM-01', name: 'Besi Galvanis', size_spec: '40x40mm x 6m', category: 'material_utama', unit: 'batang', stock_qty: 24, location: 'Rak A1', tool_condition: 'baik' },
-      { id: '2', item_code: 'ITM-02', name: 'Besi Galvanis', size_spec: '50x50mm x 6m', category: 'material_utama', unit: 'batang', stock_qty: 12, location: 'Rak A1', tool_condition: 'baik' },
-      { id: '3', item_code: 'ITM-03', name: 'Plat Besi Hitam', size_spec: '2mm 120x240cm', category: 'material_utama', unit: 'lembar', stock_qty: 1, location: 'Rak A3', tool_condition: 'baik' },
-      { id: '4', item_code: 'ITM-04', name: 'Cat Epoxy Primer', size_spec: '5 Liter', category: 'material_utama', unit: 'kaleng', stock_qty: 8, location: 'Rak B1', tool_condition: 'baik' },
-      { id: '5', item_code: 'ITM-05', name: 'Baut Hex M10', size_spec: 'M10 x 40mm', category: 'material_support', unit: 'pcs', stock_qty: 450, location: 'Box B01', tool_condition: 'baik' },
-      { id: '6', item_code: 'ITM-06', name: 'Mata Gerinda Potong', size_spec: '4 Inch', category: 'material_support', unit: 'pcs', stock_qty: 35, location: 'Box B04', tool_condition: 'baik' },
-      { id: '7', item_code: 'ITM-07', name: 'Kawat Las RD-260', size_spec: '2.6mm (5kg)', category: 'material_support', unit: 'box', stock_qty: 1, location: 'Rak B2', tool_condition: 'baik' },
-      { id: '8', item_code: 'ITM-08', name: 'Mesin Las Inverter', size_spec: '160A', category: 'tools', unit: 'unit', stock_qty: 4, location: 'Toolroom T1', tool_condition: 'baik' },
-      { id: '9', item_code: 'ITM-09', name: 'Gerinda Tangan Makita', size_spec: '4 Inch', category: 'tools', unit: 'unit', stock_qty: 6, location: 'Toolroom T2', tool_condition: 'baik' },
-      { id: '10', item_code: 'ITM-10', name: 'Bor Tangan Impact', size_spec: '13mm', category: 'tools', unit: 'unit', stock_qty: 2, location: 'Toolroom T2', tool_condition: 'rusak' },
-      { id: '11', item_code: 'ITM-11', name: 'Plat Besi Hitam', size_spec: '2mm 85x110cm (Sisa)', category: 'material_reuse', unit: 'potong', stock_qty: 3, location: 'Area Reuse R1', tool_condition: 'baik' },
-      { id: '12', item_code: 'ITM-12', name: 'Cat Epoxy Primer', size_spec: 'Sisa 2.5 Liter', category: 'material_reuse', unit: 'kaleng', stock_qty: 1, location: 'Area Reuse R2', tool_condition: 'baik' }
+    const SAMPLE_ITEMS = [
+      { id: 's1', name: 'Besi Galvanis Hollow', size_spec: '40x40x1.2mm (6m)', category: 'material_utama', unit: 'btg', stock_qty: 20, location: 'Rak A1', tool_condition: 'baik' },
+      { id: 's2', name: 'Besi Galvanis Hollow', size_spec: '50x50x1.5mm (6m)', category: 'material_utama', unit: 'btg', stock_qty: 12, location: 'Rak A1', tool_condition: 'baik' },
+      { id: 's3', name: 'Besi Galvanis Hollow', size_spec: '20x40x1.2mm (6m)', category: 'material_utama', unit: 'btg', stock_qty: 32, location: 'Rak A1', tool_condition: 'baik' },
+      { id: 's4', name: 'Pipa Galvanis Medium', size_spec: '1.5 Inch (6m)', category: 'material_utama', unit: 'btg', stock_qty: 15, location: 'Rak A3', tool_condition: 'baik' },
+      { id: 's5', name: 'Baut Hex M10', size_spec: 'M10 x 40mm', category: 'material_support', unit: 'pcs', stock_qty: 420, location: 'Box B01', tool_condition: 'baik' },
+      { id: 's6', name: 'Mata Gerinda Potong', size_spec: '4 Inch', category: 'material_support', unit: 'pcs', stock_qty: 28, location: 'Box B04', tool_condition: 'baik' },
+      { id: 's7', name: 'Kawat Las RD-260', size_spec: '2.6mm (5kg)', category: 'material_support', unit: 'box', stock_qty: 1, location: 'Rak B2', tool_condition: 'baik' },
+      { id: 's8', name: 'Mesin Las Inverter', size_spec: '160A', category: 'tools', unit: 'unit', stock_qty: 4, location: 'Toolroom T1', tool_condition: 'baik' },
+      { id: 's9', name: 'Gerinda Tangan Makita', size_spec: '4 Inch', category: 'tools', unit: 'unit', stock_qty: 6, location: 'Toolroom T2', tool_condition: 'baik' },
+      { id: 's10', name: 'Bor Tangan Impact', size_spec: '13mm', category: 'tools', unit: 'unit', stock_qty: 2, location: 'Toolroom T2', tool_condition: 'rusak' },
+      { id: 's11', name: 'Besi Galvanis Hollow (Sisa)', size_spec: '40x40mm (Pjg 2.3m)', category: 'material_reuse', unit: 'btg', stock_qty: 3, location: 'Rak Sisa 1', tool_condition: 'baik' },
+      { id: 's12', name: 'Pipa Galvanis Medium (Sisa)', size_spec: '1.5 Inch (Pjg 1.8m)', category: 'material_reuse', unit: 'btg', stock_qty: 1, location: 'Rak Sisa 1', tool_condition: 'baik' }
     ];
 
-    const SEED_LOANS = [
-      { id: 'L1', item_id: '8', tool_name: 'Mesin Las Inverter', size_spec: '160A', qty: 1, project_name: 'Kanopi Ruko Lampineung', borrower_worker: 'Rahmat', issued_by_admin: 'Admin Gudang 1', borrowed_at: new Date().toISOString() }
+    const SAMPLE_LOANS = [
+      { id: 'l1', item_id: 's8', tool_name: 'Mesin Las Inverter', size_spec: '160A', qty: 1, project_name: 'Kanopi Ruko Lampineung', borrower_worker: 'Rahmat', issued_by_admin: 'Admin Gudang 1', borrowed_at: new Date().toISOString() },
+      { id: 'l2', item_id: 's9', tool_name: 'Gerinda Tangan Makita', size_spec: '4 Inch', qty: 1, project_name: 'Pagar Gudang Lambaro', borrower_worker: 'Fajar', issued_by_admin: 'Admin Gudang 1', borrowed_at: new Date().toISOString() },
+      { id: 'l3', item_id: 's10', tool_name: 'Bor Tangan Impact', size_spec: '13mm', qty: 1, project_name: 'Rangka Atap Ulee Kareng', borrower_worker: 'Rizal', issued_by_admin: 'Admin Gudang 2', borrowed_at: new Date().toISOString() }
     ];
 
-    function todayISO() {
+    function todayStr() {
       return new Date().toISOString().slice(0, 10);
     }
 
-    function formatIndoDate() {
-      return new Intl.DateTimeFormat('id-ID', {
+    function updateClockLabel() {
+      const now = new Date();
+      const tgl = new Intl.DateTimeFormat('id-ID', {
         weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
-      }).format(new Date());
+      }).format(now);
+      const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+      const el = document.getElementById('headerDateTime');
+      if (el) el.textContent = `${tgl} • ${jam}`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
+    function esc(v) {
+      return String(v ?? '')
         .replace(/&/g, '&')
         .replace(/</g, '<')
         .replace(/>/g, '>')
         .replace(/"/g, '"');
     }
 
-    function showToast(msg, isError = false) {
+    function toast(msg, isErr = false) {
       const box = document.getElementById('toastBox');
       box.textContent = msg;
-      box.className = isError ? 'toast error' : 'toast';
+      box.className = isErr ? 'toast-msg err' : 'toast-msg';
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
     }
@@ -1058,34 +1260,41 @@
     function selectAccount(username, pin) {
       document.getElementById('loginUsername').value = username;
       document.getElementById('loginPin').value = pin;
-      document.querySelectorAll('.acc-card').forEach((el) => {
-        el.classList.toggle('active', el.dataset.acc === username);
+      document.querySelectorAll('.acc-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.acc === username);
       });
     }
 
-    async function apiRequest(action, options = {}) {
-      const method = options.method || 'GET';
-      const query = options.query ? `&${options.query}` : '';
-      const url = `${API_URL}?action=${encodeURIComponent(action)}${query}`;
+    async function callApi(action, opts = {}) {
+      const method = opts.method || 'GET';
+      const qs = opts.query ? `&${opts.query}` : '';
+      const url = `${API_ENDPOINT}?action=${encodeURIComponent(action)}${qs}`;
       const headers = { 'Content-Type': 'application/json' };
-      if (sessionToken) headers['Authorization'] = `Bearer ${sessionToken}`;
+      if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const res = await fetch(url, {
+      const resp = await fetch(url, {
         method,
         headers,
-        body: options.body ? JSON.stringify(options.body) : undefined
+        body: opts.body ? JSON.stringify(opts.body) : undefined
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Permintaan gagal');
+
+      let json = null;
+      try {
+        json = await resp.json();
+      } catch {
+        throw new Error('Respon server tidak valid');
       }
-      return data;
+
+      if (!resp.ok || !json || json.ok === false) {
+        throw new Error((json && json.error) || 'Permintaan gagal');
+      }
+      return json;
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const username = document.getElementById('loginUsername').value.trim();
-      const pin = document.getElementById('loginPin').value.trim();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPin').value.trim();
       const errBox = document.getElementById('loginError');
       const btn = document.getElementById('loginBtn');
       errBox.classList.add('hidden');
@@ -1093,31 +1302,28 @@
       btn.textContent = 'Memproses...';
 
       try {
-        const res = await apiRequest('login', {
-          method: 'POST',
-          body: { username, pin }
-        });
-        sessionToken = res.token;
-        currentUser = res.user;
-        isOfflineFallback = false;
-        enterWorkspace();
+        const res = await callApi('login', { method: 'POST', body: { username: u, pin: p } });
+        token = res.token;
+        user = res.user;
+        offlineMode = false;
+        openApp();
       } catch (err) {
-        const fallbackMap = {
-          admin1: { username: 'admin1', full_name: 'Admin Gudang 1', role: 'admin_gudang', pin: '1234' },
-          admin2: { username: 'admin2', full_name: 'Admin Gudang 2', role: 'admin_gudang', pin: '1234' },
+        const demoUsers = {
+          admin1: { username: 'admin1', full_name: 'Budi — Admin Gudang 1', role: 'admin_gudang', pin: '1234' },
+          admin2: { username: 'admin2', full_name: 'Dedi — Admin Gudang 2', role: 'admin_gudang', pin: '1234' },
           owner: { username: 'owner', full_name: 'Owner Consist', role: 'owner', pin: '2026' },
           superadmin: { username: 'superadmin', full_name: 'Super Admin IDEA', role: 'super_admin', pin: '9999' }
         };
-        const localAcc = fallbackMap[username.toLowerCase()];
-        if (localAcc && localAcc.pin === pin && (err.message.includes('Failed to fetch') || err.message.includes('Unexpected token') || err.message.includes('JSON'))) {
-          isOfflineFallback = true;
-          currentUser = { username: localAcc.username, full_name: localAcc.full_name, role: localAcc.role };
-          items = JSON.parse(JSON.stringify(SEED_ITEMS));
-          activeLoans = JSON.parse(JSON.stringify(SEED_LOANS));
-          enterWorkspace();
-          showToast('Mode simulasi lokal aktif');
+        const found = demoUsers[u.toLowerCase()];
+        if (found && found.pin === p) {
+          offlineMode = true;
+          user = found;
+          items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
+          loans = JSON.parse(JSON.stringify(SAMPLE_LOANS));
+          openApp();
+          toast('Masuk mode lokal');
         } else {
-          errBox.textContent = err.message || 'Login gagal.';
+          errBox.textContent = err.message || 'Username atau PIN salah.';
           errBox.classList.remove('hidden');
         }
       } finally {
@@ -1126,214 +1332,243 @@
       }
     }
 
-    function enterWorkspace() {
+    function openApp() {
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-      document.getElementById('headerDate').textContent = formatIndoDate();
-      document.getElementById('headerUserName').textContent = currentUser.full_name;
-      document.getElementById('headerUserRole').textContent = currentUser.role.replace('_', ' ');
-      document.getElementById('connStatusText').textContent = isOfflineFallback ? 'Simulasi' : 'Live API';
+      updateClockLabel();
+      clearInterval(window.__clockTimer);
+      window.__clockTimer = setInterval(updateClockLabel, 30000);
 
-      document.getElementById('inDate').value = todayISO();
-      document.getElementById('rekapDateInput').value = todayISO();
+      document.getElementById('headerUserLabel').textContent = user.full_name;
+      document.getElementById('inDate').value = todayStr();
+      document.getElementById('rekapDate').value = todayStr();
 
-      const isOwner = currentUser.role === 'owner';
-      document.getElementById('tab-masuk').style.display = isOwner ? 'none' : '';
+      const isOwner = user.role === 'owner';
+      document.getElementById('nav-masuk').style.display = isOwner ? 'none' : '';
       switchTab(isOwner ? 'owner' : 'stok');
-      refreshAllData();
+      syncData();
     }
 
     function logout() {
-      sessionToken = '';
-      currentUser = null;
+      token = '';
+      user = null;
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
     }
 
-    function switchTab(tabName) {
+    function switchTab(tab) {
       ['stok', 'masuk', 'tools', 'rekap', 'owner'].forEach((t) => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
-        const btn = document.getElementById(`tab-${t}`);
-        if (btn) btn.classList.toggle('active', t === tabName);
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) navBtn.classList.toggle('active', t === tab);
       });
-      if (tabName === 'rekap') loadDailySummary();
-      if (tabName === 'owner') renderOwnerDashboard();
+      if (tab === 'rekap') loadDailySummary();
+      if (tab === 'owner') renderOwnerView();
     }
 
-    async function refreshAllData() {
-      if (!isOfflineFallback) {
+    async function syncData() {
+      if (!offlineMode) {
         try {
-          const data = await apiRequest('bootstrap');
-          items = data.items || [];
-          const toolMap = new Map(items.map((i) => [i.id, i]));
-          activeLoans = (data.loans || []).map((l) => {
-            const info = toolMap.get(l.item_id) || {};
+          const data = await callApi('bootstrap');
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            items = data.items;
+          } else if (items.length === 0) {
+            items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
+          }
+
+          const mapItem = new Map(items.map((i) => [i.id, i]));
+          loans = (data.loans || []).map((l) => {
+            const info = mapItem.get(l.item_id) || {};
             return {
               ...l,
-              tool_name: info.name || 'Tool',
-              size_spec: info.size_spec || ''
+              tool_name: info.name || l.tool_name || 'Tool',
+              size_spec: info.size_spec || l.size_spec || ''
             };
           });
-          updateProjectHistory((data.recent_outbound || []).map((r) => r.project_name));
-        } catch (err) {
-          showToast(err.message, true);
+
+          const projNames = (data.recent_outbound || []).map((r) => r.project_name).filter(Boolean);
+          setProjectSuggestions(projNames);
+        } catch {
+          if (items.length === 0) {
+            items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
+            loans = JSON.parse(JSON.stringify(SAMPLE_LOANS));
+          }
         }
       } else {
-        updateProjectHistory(['Kanopi Ruko Lampineung', 'Pagar Gudang Lambaro']);
+        setProjectSuggestions(['Kanopi Ruko Lampineung', 'Pagar Gudang Lambaro', 'Rangka Atap Ulee Kareng']);
       }
 
-      renderStockColumns();
+      renderStockBoard();
       renderActiveTools();
-      populateInboundSuggestions();
-      renderOwnerDashboard();
+      refreshInboundLists();
+      renderOwnerView();
       loadDailySummary();
     }
 
-    function updateProjectHistory(names) {
-      const unique = Array.from(new Set((names || []).filter(Boolean)));
-      document.getElementById('projectHistoryList').innerHTML = unique
-        .map((p) => `<option value="${escapeHtml(p)}"></option>`)
+    function setProjectSuggestions(list) {
+      const uniq = Array.from(new Set(list));
+      document.getElementById('projectHistoryList').innerHTML = uniq
+        .map((p) => `<option value="${esc(p)}"></option>`)
         .join('');
     }
 
-    function renderStockColumns() {
-      const q = document.getElementById('stockSearchInput').value.trim().toLowerCase();
-      const categories = ['material_utama', 'material_support', 'tools', 'material_reuse'];
+    function setCategoryFilter(cat) {
+      activeCategoryFilter = cat;
+      document.querySelectorAll('#categoryFilterPills .filter-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderStockBoard();
+    }
 
-      categories.forEach((cat) => {
-        const filtered = items.filter((it) => {
+    function renderStockBoard() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cats = ['material_utama', 'material_support', 'tools', 'material_reuse'];
+      let totalShown = 0;
+
+      cats.forEach((cat) => {
+        const card = document.getElementById(`col-card-${cat}`);
+        const visibleCol = activeCategoryFilter === 'all' || activeCategoryFilter === cat;
+        card.classList.toggle('hidden', !visibleCol);
+
+        const list = items.filter((it) => {
           if (it.category !== cat) return false;
           if (!q) return true;
           return (
-            it.name.toLowerCase().includes(q) ||
-            (it.size_spec || '').toLowerCase().includes(q) ||
-            (it.location || '').toLowerCase().includes(q)
+            String(it.name || '').toLowerCase().includes(q) ||
+            String(it.size_spec || '').toLowerCase().includes(q) ||
+            String(it.location || '').toLowerCase().includes(q)
           );
         });
 
-        document.getElementById(`count-${cat}`).textContent = `${filtered.length}`;
-        const tbody = document.getElementById(`tbody-${cat}`);
+        if (visibleCol) totalShown += list.length;
+        document.getElementById(`cnt-${cat}`).textContent = String(list.length);
 
-        if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Kosong</td></tr>`;
+        const tbody = document.getElementById(`tbody-${cat}`);
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4" style="color:#94a3b8;font-size:11.5px;">Tidak ada item cocok</td></tr>`;
           return;
         }
 
-        tbody.innerHTML = filtered.map((it) => {
-          const lowClass = Number(it.stock_qty) <= 1 ? 'text-red font-bold' : 'font-semibold';
+        tbody.innerHTML = list.map((it) => {
+          const isOne = Number(it.stock_qty) <= 1;
           return `
             <tr>
-              <td><button type="button" class="item-link" onclick="openActionModal('${it.id}')">${escapeHtml(it.name)}</button></td>
-              <td class="text-muted whitespace-nowrap">${escapeHtml(it.size_spec || '-')}</td>
-              <td class="text-right whitespace-nowrap ${lowClass}">${Number(it.stock_qty)} <span class="text-xs text-muted">${escapeHtml(it.unit)}</span></td>
-              <td class="text-muted whitespace-nowrap">${escapeHtml(it.location)}</td>
+              <td><button type="button" class="item-btn" onclick="openTxModal('${esc(it.id)}')">${esc(it.name)}</button></td>
+              <td class="whitespace-nowrap" style="color:#64748b;">${esc(it.size_spec || '-')}</td>
+              <td class="text-right whitespace-nowrap">
+                <span class="${isOne ? 'stock-one' : 'stock-num'}">${Number(it.stock_qty)}</span>
+                <span class="unit-lbl">${esc(it.unit)}</span>
+              </td>
+              <td class="whitespace-nowrap" style="color:#64748b;">${esc(it.location)}</td>
             </tr>
           `;
         }).join('');
       });
 
-      document.getElementById('statToolsOut').textContent = `${activeLoans.length} pinjaman`;
+      document.getElementById('activeSkuCounter').textContent = `Menampilkan ${totalShown} SKU aktif`;
+      document.getElementById('statPinjamNum').textContent = String(loans.length);
+      document.getElementById('badgeActiveTools').textContent = String(loans.length);
     }
 
-    function openActionModal(itemId) {
-      if (currentUser.role === 'owner') {
-        showToast('Akun Owner hanya untuk pemantauan.', true);
+    function openTxModal(itemId) {
+      if (user && user.role === 'owner') {
+        toast('Akun Owner bersifat pantauan saja.', true);
         return;
       }
-      const item = items.find((i) => i.id === itemId);
-      if (!item) return;
-      if (Number(item.stock_qty) <= 0) {
-        showToast(`Stok ${item.name} kosong.`, true);
+      const target = items.find((i) => i.id === itemId);
+      if (!target) return;
+      if (Number(target.stock_qty) <= 0) {
+        toast(`Stok ${target.name} kosong.`, true);
         return;
       }
 
-      selectedModalItem = item;
-      const isTool = item.category === 'tools';
+      selectedTxItem = target;
+      const isTool = target.category === 'tools';
+      document.getElementById('txModalTag').textContent = isTool ? 'PINJAM TOOL (TOOLROOM)' : 'CATAT BARANG KELUAR PROYEK';
+      document.getElementById('txModalTitle').textContent = target.name;
+      document.getElementById('txModalMeta').textContent = `${target.size_spec || '-'} • ${target.location}`;
+      document.getElementById('txModalStock').textContent = `${target.stock_qty} ${target.unit}`;
 
-      document.getElementById('modalBadge').textContent = isTool ? 'PINJAM TOOL' : 'CATAT BARANG KELUAR';
-      document.getElementById('modalItemName').textContent = item.name;
-      document.getElementById('modalItemMeta').textContent = `${item.size_spec || '-'} • ${item.location}`;
-      document.getElementById('modalItemStock').textContent = `${item.stock_qty} ${item.unit}`;
+      document.getElementById('txWorkerLbl').textContent = isTool ? 'Pekerja Peminjam' : 'Pekerja Pengambil';
+      document.getElementById('txQtyLbl').textContent = isTool ? 'Jumlah Pinjam' : 'Jumlah Keluar';
+      document.getElementById('txQty').value = isTool ? 1 : '';
+      document.getElementById('txQty').max = target.stock_qty;
+      document.getElementById('txWorker').value = '';
+      document.getElementById('txNotes').value = '';
+      document.getElementById('txNotesWrap').classList.toggle('hidden', isTool);
 
-      document.getElementById('modalWorkerLabel').textContent = isTool ? 'Pekerja Peminjam' : 'Pekerja Pengambil';
-      document.getElementById('modalQtyLabel').textContent = isTool ? 'Jumlah Pinjam' : 'Jumlah Keluar';
-      document.getElementById('modalQtyInput').value = isTool ? 1 : '';
-      document.getElementById('modalQtyInput').max = item.stock_qty;
-      document.getElementById('modalWorkerInput').value = '';
-      document.getElementById('modalNotesInput').value = '';
-      document.getElementById('modalNotesWrap').classList.toggle('hidden', isTool);
-
-      document.getElementById('actionModal').classList.add('open');
+      document.getElementById('txModal').classList.add('open');
     }
 
-    function closeActionModal() {
-      document.getElementById('actionModal').classList.remove('open');
-      selectedModalItem = null;
+    function closeTxModal() {
+      document.getElementById('txModal').classList.remove('open');
+      selectedTxItem = null;
     }
 
-    async function submitActionModal(e) {
+    async function submitTxModal(e) {
       e.preventDefault();
-      if (!selectedModalItem) return;
+      if (!selectedTxItem) return;
 
-      const projectName = document.getElementById('modalProjectInput').value.trim();
-      const worker = document.getElementById('modalWorkerInput').value.trim();
-      const qty = Number(document.getElementById('modalQtyInput').value);
-      const notes = document.getElementById('modalNotesInput').value.trim();
-      const isTool = selectedModalItem.category === 'tools';
+      const projectName = document.getElementById('txProject').value.trim();
+      const worker = document.getElementById('txWorker').value.trim();
+      const qty = Number(document.getElementById('txQty').value);
+      const notes = document.getElementById('txNotes').value.trim();
+      const isTool = selectedTxItem.category === 'tools';
 
-      if (qty <= 0 || qty > Number(selectedModalItem.stock_qty)) {
-        showToast('Jumlah melebihi stok tersedia.', true);
+      if (qty <= 0 || qty > Number(selectedTxItem.stock_qty)) {
+        toast('Jumlah melebihi stok tersedia.', true);
         return;
       }
 
-      const btn = document.getElementById('modalSubmitBtn');
+      const btn = document.getElementById('txSubmitBtn');
       btn.disabled = true;
 
       try {
-        if (!isOfflineFallback) {
-          await apiRequest(isTool ? 'borrow_tool' : 'outbound', {
+        if (!offlineMode) {
+          await callApi(isTool ? 'borrow_tool' : 'outbound', {
             method: 'POST',
             body: {
               payload: isTool
-                ? { item_id: selectedModalItem.id, project_name: projectName, borrower_worker: worker, qty }
-                : { item_id: selectedModalItem.id, project_name: projectName, taken_by_worker: worker, qty, notes }
+                ? { item_id: selectedTxItem.id, project_name: projectName, borrower_worker: worker, qty }
+                : { item_id: selectedTxItem.id, project_name: projectName, taken_by_worker: worker, qty, notes }
             }
           });
-          await refreshAllData();
+          await syncData();
         } else {
-          selectedModalItem.stock_qty = Number(selectedModalItem.stock_qty) - qty;
+          selectedTxItem.stock_qty = Number(selectedTxItem.stock_qty) - qty;
           if (isTool) {
-            activeLoans.unshift({
-              id: 'L-' + Date.now(),
-              item_id: selectedModalItem.id,
-              tool_name: selectedModalItem.name,
-              size_spec: selectedModalItem.size_spec,
+            loans.unshift({
+              id: 'l-' + Date.now(),
+              item_id: selectedTxItem.id,
+              tool_name: selectedTxItem.name,
+              size_spec: selectedTxItem.size_spec,
               qty,
               project_name: projectName,
               borrower_worker: worker,
-              issued_by_admin: currentUser.full_name,
+              issued_by_admin: user.full_name,
               borrowed_at: new Date().toISOString()
             });
           } else {
-            dailyOutboundLogs.unshift({
-              item_name: selectedModalItem.name,
-              size_spec: selectedModalItem.size_spec,
-              unit: selectedModalItem.unit,
+            rekapOutRows.unshift({
+              item_name: selectedTxItem.name,
+              size_spec: selectedTxItem.size_spec,
+              unit: selectedTxItem.unit,
               qty,
               project_name: projectName,
               taken_by_worker: worker,
-              issued_by_admin: currentUser.full_name
+              issued_by_admin: user.full_name
             });
+            document.getElementById('statKeluarNum').textContent = String(rekapOutRows.length);
           }
-          renderStockColumns();
+          renderStockBoard();
           renderActiveTools();
-          renderOwnerDashboard();
+          renderOwnerView();
         }
 
-        showToast(isTool ? `Tool dipinjam oleh ${worker}` : 'Barang keluar tercatat');
-        closeActionModal();
+        toast(isTool ? 'Peminjaman tool dicatat' : 'Barang keluar dicatat');
+        closeTxModal();
       } catch (err) {
-        showToast(err.message, true);
+        toast(err.message, true);
       } finally {
         btn.disabled = false;
       }
@@ -1342,85 +1577,85 @@
     function setInboundMode(mode) {
       inboundMode = mode;
       const isPurchase = mode === 'purchase';
-      document.getElementById('modePurchaseBtn').classList.toggle('active', isPurchase);
-      document.getElementById('modeReturnBtn').classList.toggle('active', !isPurchase);
+      document.getElementById('btnModePurchase').classList.toggle('active', isPurchase);
+      document.getElementById('btnModeReturn').classList.toggle('active', !isPurchase);
 
-      document.getElementById('wrapSourceChannel').classList.toggle('hidden', !isPurchase);
-      document.getElementById('wrapOriginProject').classList.toggle('hidden', isPurchase);
+      document.getElementById('boxSourceChannel').classList.toggle('hidden', !isPurchase);
+      document.getElementById('boxOriginProject').classList.toggle('hidden', isPurchase);
       document.getElementById('lblHandedOver').textContent = isPurchase
         ? 'Diserahkan Oleh (Toko / Kurir)'
         : 'Diserahkan Oleh (Nama Pekerja)';
-      document.getElementById('wrapItemNamePurchase').classList.toggle('hidden', !isPurchase);
-      document.getElementById('wrapItemNameReturn').classList.toggle('hidden', isPurchase);
-      document.getElementById('wrapItemCategory').classList.toggle('hidden', !isPurchase);
-      document.getElementById('sizeChipsContainer').classList.add('hidden');
+      document.getElementById('boxNamePurchase').classList.toggle('hidden', !isPurchase);
+      document.getElementById('boxNameReturn').classList.toggle('hidden', isPurchase);
+      document.getElementById('boxCategory').classList.toggle('hidden', !isPurchase);
+      document.getElementById('sizeOptionBar').classList.add('hidden');
     }
 
-    function populateInboundSuggestions() {
-      const uniqueNames = Array.from(new Set(items.map((i) => i.name)));
-      document.getElementById('existingNamesList').innerHTML = uniqueNames
-        .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+    function refreshInboundLists() {
+      const uniqNames = Array.from(new Set(items.map((i) => i.name)));
+      document.getElementById('existingNamesList').innerHTML = uniqNames
+        .map((n) => `<option value="${esc(n)}"></option>`)
         .join('');
 
-      const returnCandidates = items.filter((i) => ['material_utama', 'material_support'].includes(i.category));
-      const uniqueReturn = [];
+      const candidates = items.filter((i) => ['material_utama', 'material_support'].includes(i.category));
+      const uniqReturn = [];
       const seen = new Set();
-      returnCandidates.forEach((it) => {
-        if (!seen.has(it.name)) {
-          seen.add(it.name);
-          uniqueReturn.push(it);
+      candidates.forEach((c) => {
+        if (!seen.has(c.name)) {
+          seen.add(c.name);
+          uniqReturn.push(c);
         }
       });
 
       document.getElementById('returnItemSelect').innerHTML =
         `<option value="">-- Pilih material yang pernah keluar --</option>` +
-        uniqueReturn.map((it) => `<option value="${escapeHtml(it.name)}" data-unit="${escapeHtml(it.unit)}">${escapeHtml(it.name)}</option>`).join('');
+        uniqReturn.map((r) => `<option value="${esc(r.name)}" data-unit="${esc(r.unit)}">${esc(r.name)}</option>`).join('');
     }
 
-    function onPurchaseNameChange() {
-      const typed = document.getElementById('itemNameInput').value.trim().toLowerCase();
-      const wrap = document.getElementById('sizeChipsContainer');
-      const list = document.getElementById('sizeChipsList');
-      if (!typed) {
-        wrap.classList.add('hidden');
+    function onNameInputChange() {
+      const q = document.getElementById('itemNameInput').value.trim().toLowerCase();
+      const bar = document.getElementById('sizeOptionBar');
+      const chips = document.getElementById('sizeOptionChips');
+      if (!q) {
+        bar.classList.add('hidden');
         return;
       }
 
-      const matches = items.filter((i) => i.name.toLowerCase() === typed);
+      const matches = items.filter((i) => i.name.toLowerCase() === q);
       if (matches.length === 0) {
-        wrap.classList.add('hidden');
+        bar.classList.add('hidden');
         return;
       }
 
-      document.getElementById('itemCategorySelect').value = matches[0].category;
-      list.innerHTML = matches.map((m) => `
+      document.getElementById('itemCategory').value = matches[0].category;
+      chips.innerHTML = matches.map((m) => `
         <button type="button" class="chip"
-          onclick="applyExistingSize('${escapeHtml(m.size_spec)}', '${escapeHtml(m.unit)}', '${escapeHtml(m.location)}', '${escapeHtml(m.category)}')">
-          ${escapeHtml(m.size_spec || 'Standar')} (${m.stock_qty} ${escapeHtml(m.unit)})
+          onclick="pickExistingSpec('${esc(m.size_spec)}', '${esc(m.unit)}', '${esc(m.location)}', '${esc(m.category)}')">
+          ${esc(m.size_spec || 'Standar')} (${m.stock_qty} ${esc(m.unit)})
         </button>
-      `).join('') + `<button type="button" class="chip chip-new" onclick="focusNewSize()">+ Ukuran Baru</button>`;
-      wrap.classList.remove('hidden');
+      `).join('') + `<button type="button" class="chip chip-new" onclick="pickNewSpec()">+ Ukuran Baru</button>`;
+      bar.classList.remove('hidden');
     }
 
-    function applyExistingSize(sizeSpec, unit, location, category) {
-      document.getElementById('itemSizeInput').value = sizeSpec;
-      document.getElementById('itemUnitInput').value = unit;
-      document.getElementById('itemLocationInput').value = location;
-      if (category) document.getElementById('itemCategorySelect').value = category;
-      document.getElementById('itemQtyInput').focus();
+    function pickExistingSpec(sizeSpec, unit, loc, cat) {
+      document.getElementById('itemSize').value = sizeSpec;
+      document.getElementById('itemUnit').value = unit;
+      document.getElementById('itemLoc').value = loc;
+      if (cat) document.getElementById('itemCategory').value = cat;
+      document.getElementById('itemQty').focus();
     }
 
-    function focusNewSize() {
-      const el = document.getElementById('itemSizeInput');
-      el.value = '';
-      el.focus();
+    function pickNewSpec() {
+      const inp = document.getElementById('itemSize');
+      inp.value = '';
+      inp.focus();
     }
 
-    function onReturnItemSelect() {
+    function onReturnSelectChange() {
       const sel = document.getElementById('returnItemSelect');
       const opt = sel.options[sel.selectedIndex];
-      if (opt && opt.dataset.unit) document.getElementById('itemUnitInput').value = opt.dataset.unit;
-      document.getElementById('itemLocationInput').value = 'Area Reuse R1';
+      if (opt && opt.dataset.unit) document.getElementById('itemUnit').value = opt.dataset.unit;
+      document.getElementById('itemLoc').value = 'Rak Sisa 1';
     }
 
     function addQueueItem() {
@@ -1428,108 +1663,109 @@
       const name = isPurchase
         ? document.getElementById('itemNameInput').value.trim()
         : document.getElementById('returnItemSelect').value.trim();
-      const category = isPurchase ? document.getElementById('itemCategorySelect').value : 'material_reuse';
-      const size_spec = document.getElementById('itemSizeInput').value.trim();
-      const qty = Number(document.getElementById('itemQtyInput').value);
-      const unit = document.getElementById('itemUnitInput').value.trim() || 'pcs';
-      const location = document.getElementById('itemLocationInput').value.trim() || 'Rak Umum';
+      const category = isPurchase ? document.getElementById('itemCategory').value : 'material_reuse';
+      const size_spec = document.getElementById('itemSize').value.trim();
+      const qty = Number(document.getElementById('itemQty').value);
+      const unit = document.getElementById('itemUnit').value.trim() || 'btg';
+      const location = document.getElementById('itemLoc').value.trim() || 'Rak Umum';
 
       if (!name || !qty || qty <= 0) {
-        showToast('Nama barang dan jumlah wajib diisi.', true);
+        toast('Isi nama barang dan jumlah dengan benar.', true);
         return;
       }
 
-      inboundQueue.push({ name, category, size_spec, qty, unit, location });
-      renderQueueTable();
+      queueList.push({ name, category, size_spec, qty, unit, location });
+      renderQueue();
 
       document.getElementById('itemNameInput').value = '';
       document.getElementById('returnItemSelect').value = '';
-      document.getElementById('itemSizeInput').value = '';
-      document.getElementById('itemQtyInput').value = '';
-      document.getElementById('sizeChipsContainer').classList.add('hidden');
+      document.getElementById('itemSize').value = '';
+      document.getElementById('itemQty').value = '';
+      document.getElementById('sizeOptionBar').classList.add('hidden');
     }
 
     function removeQueueItem(idx) {
-      inboundQueue.splice(idx, 1);
-      renderQueueTable();
+      queueList.splice(idx, 1);
+      renderQueue();
     }
 
     function clearQueue() {
-      inboundQueue = [];
-      renderQueueTable();
+      queueList = [];
+      renderQueue();
     }
 
-    function renderQueueTable() {
-      document.getElementById('queueCount').textContent = inboundQueue.length;
-      const tbody = document.getElementById('queueTableBody');
-      if (inboundQueue.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Belum ada barang di antrean.</td></tr>`;
+    function renderQueue() {
+      document.getElementById('queueCount').textContent = String(queueList.length);
+      const tbody = document.getElementById('queueTbody');
+      if (queueList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4" style="color:#94a3b8;">Belum ada barang di daftar.</td></tr>`;
         return;
       }
 
-      const labels = {
+      const catMap = {
         material_utama: 'Material Utama',
         material_support: 'Material Support',
         tools: 'Tools',
         material_reuse: 'Material Reuse'
       };
 
-      tbody.innerHTML = inboundQueue.map((r, i) => `
+      tbody.innerHTML = queueList.map((r, i) => `
         <tr>
-          <td class="text-muted">${i + 1}</td>
-          <td class="font-semibold">${escapeHtml(r.name)}</td>
-          <td>${labels[r.category] || r.category}</td>
-          <td class="text-muted">${escapeHtml(r.size_spec || '-')}</td>
-          <td class="text-right font-bold text-emerald">${r.qty}</td>
-          <td class="text-muted">${escapeHtml(r.unit)}</td>
-          <td class="text-muted">${escapeHtml(r.location)}</td>
-          <td class="text-center"><button type="button" class="item-link text-red" onclick="removeQueueItem(${i})">Hapus</button></td>
+          <td style="color:#64748b;">${i + 1}</td>
+          <td class="font-bold">${esc(r.name)}</td>
+          <td>${catMap[r.category] || r.category}</td>
+          <td style="color:#64748b;">${esc(r.size_spec || '-')}</td>
+          <td class="text-right font-bold" style="color:var(--emerald);">${r.qty}</td>
+          <td style="color:#64748b;">${esc(r.unit)}</td>
+          <td style="color:#64748b;">${esc(r.location)}</td>
+          <td class="text-center">
+            <button type="button" onclick="removeQueueItem(${i})" style="background:none;color:var(--red);font-weight:700;font-size:11px;">Hapus</button>
+          </td>
         </tr>
       `).join('');
     }
 
     async function submitInboundBatch() {
-      if (inboundQueue.length === 0) {
-        showToast('Daftar barang masih kosong.', true);
+      if (queueList.length === 0) {
+        toast('Tambahkan barang ke daftar terlebih dahulu.', true);
         return;
       }
       const handedOver = document.getElementById('inHandedOver').value.trim();
       if (!handedOver) {
-        showToast('Nama penyerah wajib diisi.', true);
+        toast('Isi nama penyerah terlebih dahulu.', true);
         return;
       }
 
       const payload = {
         inbound_type: inboundMode,
-        source_channel: inboundMode === 'purchase' ? document.getElementById('inSourceChannel').value : null,
+        source_channel: inboundMode === 'purchase' ? document.getElementById('inSource').value : null,
         origin_project_name: inboundMode === 'project_return' ? document.getElementById('inOriginProject').value.trim() : null,
         handed_over_by: handedOver,
-        inbound_date: document.getElementById('inDate').value || todayISO(),
+        inbound_date: document.getElementById('inDate').value || todayStr(),
         notes: document.getElementById('inNotes').value.trim(),
-        items: inboundQueue
+        items: queueList
       };
 
-      const btn = document.getElementById('btnSaveBatch');
+      const btn = document.getElementById('btnSubmitBatch');
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
 
       try {
-        if (!isOfflineFallback) {
-          await apiRequest('inbound', { method: 'POST', body: { payload } });
-          await refreshAllData();
+        if (!offlineMode) {
+          await callApi('inbound', { method: 'POST', body: { payload } });
+          await syncData();
         } else {
-          inboundQueue.forEach((row) => {
-            const existing = items.find(
+          queueList.forEach((row) => {
+            const match = items.find(
               (i) => i.name.toLowerCase() === row.name.toLowerCase() &&
-                (i.size_spec || '').toLowerCase() === (row.size_spec || '').toLowerCase() &&
+                String(i.size_spec || '').toLowerCase() === row.size_spec.toLowerCase() &&
                 i.category === row.category
             );
-            if (existing) {
-              existing.stock_qty = Number(existing.stock_qty) + Number(row.qty);
+            if (match) {
+              match.stock_qty = Number(match.stock_qty) + Number(row.qty);
             } else {
               items.push({
-                id: 'ITM-' + Date.now() + Math.random(),
-                item_code: 'ITM-NEW',
+                id: 'loc-' + Date.now() + Math.random(),
                 name: row.name,
                 size_spec: row.size_spec,
                 category: row.category,
@@ -1539,7 +1775,7 @@
                 tool_condition: 'baik'
               });
             }
-            dailyInboundLogs.unshift({
+            rekapInRows.unshift({
               name: row.name,
               type: inboundMode === 'purchase' ? 'Pembelian' : 'Retur Sisa',
               qty: row.qty,
@@ -1548,18 +1784,18 @@
               location: row.location
             });
           });
-          renderStockColumns();
-          populateInboundSuggestions();
-          renderOwnerDashboard();
+          document.getElementById('statMasukNum').textContent = String(rekapInRows.length);
+          renderStockBoard();
+          refreshInboundLists();
+          renderOwnerView();
         }
 
-        showToast(`${inboundQueue.length} item berhasil disimpan.`);
-        inboundQueue = [];
-        renderQueueTable();
+        toast(`${queueList.length} barang masuk tersimpan`);
+        clearQueue();
         document.getElementById('inHandedOver').value = '';
         document.getElementById('inNotes').value = '';
       } catch (err) {
-        showToast(err.message, true);
+        toast(err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan Barang Masuk';
@@ -1567,93 +1803,91 @@
     }
 
     function renderActiveTools() {
-      document.getElementById('badgeActiveTools').textContent = activeLoans.length;
-      document.getElementById('activeToolsSummary').textContent = `${activeLoans.length} dipinjam`;
-      const tbody = document.getElementById('activeToolsTableBody');
-
-      if (activeLoans.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Semua tools ada di toolroom.</td></tr>`;
+      document.getElementById('toolsActiveLabel').textContent = `${loans.length} dipinjam`;
+      const tbody = document.getElementById('toolsActiveTbody');
+      if (loans.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4" style="color:#94a3b8;">Semua tool berada di toolroom.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = activeLoans.map((l) => {
+      tbody.innerHTML = loans.map((l) => {
         const jam = l.borrowed_at
           ? new Date(l.borrowed_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
           : '-';
         return `
           <tr>
-            <td class="font-semibold">${escapeHtml(l.tool_name)}</td>
-            <td class="text-muted">${escapeHtml(l.size_spec || '-')}</td>
-            <td class="text-right font-bold text-amber">${l.qty}</td>
-            <td>${escapeHtml(l.project_name)}</td>
-            <td class="font-medium">${escapeHtml(l.borrower_worker)}</td>
-            <td class="text-muted">${jam}</td>
-            <td class="text-muted">${escapeHtml(l.issued_by_admin || '-')}</td>
-            <td class="text-right"><button type="button" class="btn-success py-1 px-2" onclick="openReturnToolModal('${l.id}')">Kembalikan</button></td>
+            <td class="font-bold">${esc(l.tool_name)}</td>
+            <td style="color:#64748b;">${esc(l.size_spec || '-')}</td>
+            <td class="text-right font-bold" style="color:var(--amber-dark);">${l.qty}</td>
+            <td>${esc(l.project_name)}</td>
+            <td class="font-semibold">${esc(l.borrower_worker)}</td>
+            <td style="color:#64748b;">${jam}</td>
+            <td style="color:#64748b;">${esc(l.issued_by_admin || '-')}</td>
+            <td class="text-right"><button type="button" class="btn-green py-2 px-3" onclick="openRetModal('${esc(l.id)}')">Kembalikan</button></td>
           </tr>
         `;
       }).join('');
     }
 
-    function openReturnToolModal(loanId) {
-      if (currentUser.role === 'owner') {
-        showToast('Akun Owner hanya untuk pemantauan.', true);
+    function openRetModal(loanId) {
+      if (user && user.role === 'owner') {
+        toast('Akun Owner bersifat pantauan saja.', true);
         return;
       }
-      const loan = activeLoans.find((l) => l.id === loanId);
-      if (!loan) return;
-      selectedReturnLoan = loan;
-      document.getElementById('returnToolInfo').textContent = `${loan.tool_name} (${loan.qty}) • ${loan.borrower_worker} (${loan.project_name})`;
-      document.getElementById('returnToolStatus').value = 'returned';
-      document.getElementById('returnToolNotes').value = '';
-      document.getElementById('returnToolModal').classList.add('open');
+      const found = loans.find((l) => l.id === loanId);
+      if (!found) return;
+      selectedLoan = found;
+      document.getElementById('retInfo').textContent = `${found.tool_name} (${found.qty}) • ${found.borrower_worker} (${found.project_name})`;
+      document.getElementById('retStatus').value = 'returned';
+      document.getElementById('retNotes').value = '';
+      document.getElementById('retModal').classList.add('open');
     }
 
-    function closeReturnToolModal() {
-      document.getElementById('returnToolModal').classList.remove('open');
-      selectedReturnLoan = null;
+    function closeRetModal() {
+      document.getElementById('retModal').classList.remove('open');
+      selectedLoan = null;
     }
 
-    async function submitReturnTool(e) {
+    async function submitRetModal(e) {
       e.preventDefault();
-      if (!selectedReturnLoan) return;
-      const returnStatus = document.getElementById('returnToolStatus').value;
-      const returnNotes = document.getElementById('returnToolNotes').value.trim();
+      if (!selectedLoan) return;
+      const retStatus = document.getElementById('retStatus').value;
+      const retNotes = document.getElementById('retNotes').value.trim();
 
       try {
-        if (!isOfflineFallback) {
-          await apiRequest('return_tool', {
+        if (!offlineMode) {
+          await callApi('return_tool', {
             method: 'POST',
-            body: { payload: { loan_id: selectedReturnLoan.id, return_status: returnStatus, return_notes: returnNotes } }
+            body: { payload: { loan_id: selectedLoan.id, return_status: retStatus, return_notes: retNotes } }
           });
-          await refreshAllData();
+          await syncData();
         } else {
-          const toolItem = items.find((i) => i.id === selectedReturnLoan.item_id);
-          if (toolItem) {
-            if (returnStatus !== 'lost') toolItem.stock_qty = Number(toolItem.stock_qty) + Number(selectedReturnLoan.qty);
-            toolItem.tool_condition = returnStatus === 'returned' ? 'baik' : returnStatus === 'damaged' ? 'rusak' : 'hilang';
+          const tool = items.find((i) => i.id === selectedLoan.item_id);
+          if (tool) {
+            if (retStatus !== 'lost') tool.stock_qty = Number(tool.stock_qty) + Number(selectedLoan.qty);
+            tool.tool_condition = retStatus === 'returned' ? 'baik' : retStatus === 'damaged' ? 'rusak' : 'hilang';
           }
-          activeLoans = activeLoans.filter((l) => l.id !== selectedReturnLoan.id);
-          renderStockColumns();
+          loans = loans.filter((l) => l.id !== selectedLoan.id);
+          renderStockBoard();
           renderActiveTools();
-          renderOwnerDashboard();
+          renderOwnerView();
         }
-        showToast('Pengembalian tool tercatat.');
-        closeReturnToolModal();
+        toast('Pengembalian tool tersimpan');
+        closeRetModal();
       } catch (err) {
-        showToast(err.message, true);
+        toast(err.message, true);
       }
     }
 
     async function loadDailySummary() {
-      const date = document.getElementById('rekapDateInput').value || todayISO();
-      if (!isOfflineFallback) {
+      const date = document.getElementById('rekapDate').value || todayStr();
+      if (!offlineMode) {
         try {
-          const res = await apiRequest('daily_summary', { query: `date=${encodeURIComponent(date)}` });
-          dailyInboundLogs = [];
+          const res = await callApi('daily_summary', { query: `date=${encodeURIComponent(date)}` });
+          rekapInRows = [];
           (res.inbound || []).forEach((b) => {
             (b.fabmat_inbound_lines || []).forEach((line) => {
-              dailyInboundLogs.push({
+              rekapInRows.push({
                 name: line.name_snapshot,
                 type: b.inbound_type === 'purchase' ? 'Pembelian' : 'Retur Sisa',
                 qty: line.qty,
@@ -1663,7 +1897,7 @@
               });
             });
           });
-          dailyOutboundLogs = (res.outbound || []).map((o) => ({
+          rekapOutRows = (res.outbound || []).map((o) => ({
             item_name: o.fabmat_items?.name || 'Item',
             size_spec: o.fabmat_items?.size_spec || '',
             unit: o.fabmat_items?.unit || '',
@@ -1672,100 +1906,104 @@
             taken_by_worker: o.taken_by_worker,
             issued_by_admin: o.issued_by_admin
           }));
-        } catch (err) {
-          showToast(err.message, true);
+        } catch {
+          // pertahankan data baris yang ada bila gagal
         }
       }
 
-      document.getElementById('statInToday').textContent = `${dailyInboundLogs.length} item`;
-      document.getElementById('statOutToday').textContent = `${dailyOutboundLogs.length} tx`;
+      document.getElementById('statMasukNum').textContent = String(rekapInRows.length);
+      document.getElementById('statKeluarNum').textContent = String(rekapOutRows.length);
 
-      document.getElementById('rekapInboundBody').innerHTML = dailyInboundLogs.length === 0
-        ? `<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada data</td></tr>`
-        : dailyInboundLogs.map((r) => `
+      document.getElementById('rekapInTbody').innerHTML = rekapInRows.length === 0
+        ? `<tr><td colspan="5" class="text-center py-4" style="color:#94a3b8;">Belum ada barang masuk</td></tr>`
+        : rekapInRows.map((r) => `
           <tr>
-            <td class="font-medium">${escapeHtml(r.name)}</td>
-            <td class="text-muted">${escapeHtml(r.type)}</td>
-            <td class="text-right font-bold text-emerald">${r.qty} ${escapeHtml(r.unit)}</td>
-            <td class="text-muted">${escapeHtml(r.handed_over_by)}</td>
-            <td class="text-muted">${escapeHtml(r.location)}</td>
+            <td class="font-bold">${esc(r.name)}</td>
+            <td style="color:#64748b;">${esc(r.type)}</td>
+            <td class="text-right font-bold" style="color:var(--emerald);">+${r.qty} ${esc(r.unit)}</td>
+            <td style="color:#64748b;">${esc(r.handed_over_by)}</td>
+            <td style="color:#64748b;">${esc(r.location)}</td>
           </tr>
         `).join('');
 
-      document.getElementById('rekapOutboundBody').innerHTML = dailyOutboundLogs.length === 0
-        ? `<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada data</td></tr>`
-        : dailyOutboundLogs.map((r) => `
+      document.getElementById('rekapOutTbody').innerHTML = rekapOutRows.length === 0
+        ? `<tr><td colspan="5" class="text-center py-4" style="color:#94a3b8;">Belum ada barang keluar</td></tr>`
+        : rekapOutRows.map((r) => `
           <tr>
-            <td class="font-medium">${escapeHtml(r.item_name)} <span class="text-muted">${escapeHtml(r.size_spec)}</span></td>
-            <td class="text-right font-bold text-blue">${r.qty} ${escapeHtml(r.unit)}</td>
-            <td>${escapeHtml(r.project_name)}</td>
-            <td class="text-muted">${escapeHtml(r.taken_by_worker)}</td>
-            <td class="text-muted">${escapeHtml(r.issued_by_admin)}</td>
+            <td class="font-bold">${esc(r.item_name)} <span style="color:#94a3b8;font-weight:400;">${esc(r.size_spec)}</span></td>
+            <td class="text-right font-bold" style="color:var(--blue);">-${r.qty} ${esc(r.unit)}</td>
+            <td>${esc(r.project_name)}</td>
+            <td style="color:#64748b;">${esc(r.taken_by_worker)}</td>
+            <td style="color:#64748b;">${esc(r.issued_by_admin)}</td>
           </tr>
         `).join('');
     }
 
     function copyWhatsAppRecap() {
-      const date = document.getElementById('rekapDateInput').value || todayISO();
-      const stockOne = items.filter((i) => i.category !== 'tools' && Number(i.stock_qty) === 1);
-      const text = [
+      const date = document.getElementById('rekapDate').value || todayStr();
+      const ones = items.filter((i) => i.category !== 'tools' && Number(i.stock_qty) === 1);
+      const lines = [
         `*REKAP HARIAN FABMATERIAL CONSIST* (${date})`,
         ``,
-        `*Barang Masuk (${dailyInboundLogs.length}):*`,
-        ...(dailyInboundLogs.length ? dailyInboundLogs.map((i) => `- ${i.name}: +${i.qty} ${i.unit} (${i.location})`) : ['- Kosong']),
+        `*Barang Masuk (${rekapInRows.length}):*`,
+        ...(rekapInRows.length ? rekapInRows.map((r) => `- ${r.name}: +${r.qty} ${r.unit} (${r.location})`) : ['- Kosong']),
         ``,
-        `*Barang Keluar (${dailyOutboundLogs.length}):*`,
-        ...(dailyOutboundLogs.length ? dailyOutboundLogs.map((o) => `- ${o.item_name}: -${o.qty} ${o.unit} [${o.project_name}] (${o.taken_by_worker})`) : ['- Kosong']),
+        `*Barang Keluar (${rekapOutRows.length}):*`,
+        ...(rekapOutRows.length ? rekapOutRows.map((r) => `- ${r.item_name}: -${r.qty} ${r.unit} [${r.project_name}] (${r.taken_by_worker})`) : ['- Kosong']),
         ``,
-        `*Tools Dipinjam (${activeLoans.length}):*`,
-        ...(activeLoans.length ? activeLoans.map((l) => `- ${l.tool_name} (${l.qty}) -> ${l.borrower_worker} [${l.project_name}]`) : ['- Kosong']),
+        `*Tools Dipinjam (${loans.length}):*`,
+        ...(loans.length ? loans.map((l) => `- ${l.tool_name} (${l.qty}) -> ${l.borrower_worker} [${l.project_name}]`) : ['- Kosong']),
         ``,
-        `*Stok Tinggal 1 (${stockOne.length}):*`,
-        ...(stockOne.length ? stockOne.map((s) => `- ${s.name} (${s.size_spec || '-'}) @ ${s.location}`) : ['- Aman'])
+        `*Stok Tinggal 1 (${ones.length}):*`,
+        ...(ones.length ? ones.map((s) => `- ${s.name} (${s.size_spec || '-'}) @ ${s.location}`) : ['- Aman'])
       ].join('\n');
 
-      navigator.clipboard.writeText(text).then(() => showToast('Rekap WA disalin'));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => toast('Rekap WA disalin')).catch(() => toast('Gagal menyalin', true));
+      } else {
+        toast('Clipboard tidak didukung browser ini', true);
+      }
     }
 
-    function renderOwnerDashboard() {
-      const materials = items.filter((i) => i.category !== 'tools');
-      const tools = items.filter((i) => i.category === 'tools');
+    function renderOwnerView() {
+      const mats = items.filter((i) => i.category !== 'tools');
+      const tls = items.filter((i) => i.category === 'tools');
 
-      const stockOne = materials.filter((m) => Number(m.stock_qty) === 1);
-      const lowest = [...materials].sort((a, b) => Number(a.stock_qty) - Number(b.stock_qty)).slice(0, 5);
-      const highest = [...materials].sort((a, b) => Number(b.stock_qty) - Number(a.stock_qty)).slice(0, 5);
+      const ones = mats.filter((m) => Number(m.stock_qty) === 1);
+      const low = [...mats].sort((a, b) => Number(a.stock_qty) - Number(b.stock_qty)).slice(0, 5);
+      const high = [...mats].sort((a, b) => Number(b.stock_qty) - Number(a.stock_qty)).slice(0, 5);
 
-      document.getElementById('ownerCountOne').textContent = stockOne.length;
+      document.getElementById('ownerOneCount').textContent = String(ones.length);
 
-      const miniRows = (arr) => arr.length === 0
-        ? `<tr><td class="text-center text-muted py-3">Tidak ada data</td></tr>`
+      const renderMini = (arr) => arr.length === 0
+        ? `<tr><td class="text-center py-3" style="color:#94a3b8;">Tidak ada data</td></tr>`
         : arr.map((m) => `
           <tr>
-            <td class="font-medium">${escapeHtml(m.name)} <span class="text-muted">${escapeHtml(m.size_spec || '')}</span></td>
-            <td class="text-right font-bold">${m.stock_qty} ${escapeHtml(m.unit)}</td>
+            <td class="font-semibold">${esc(m.name)} <span style="color:#94a3b8;font-weight:400;">${esc(m.size_spec || '')}</span></td>
+            <td class="text-right font-bold">${Number(m.stock_qty)} <span class="unit-lbl">${esc(m.unit)}</span></td>
           </tr>
         `).join('');
 
-      document.getElementById('ownerListOne').innerHTML = miniRows(stockOne);
-      document.getElementById('ownerListLow').innerHTML = miniRows(lowest);
-      document.getElementById('ownerListHigh').innerHTML = miniRows(highest);
+      document.getElementById('ownerOneTbody').innerHTML = renderMini(ones);
+      document.getElementById('ownerLowTbody').innerHTML = renderMini(low);
+      document.getElementById('ownerHighTbody').innerHTML = renderMini(high);
 
-      document.getElementById('toolStatBaik').textContent = tools.filter((t) => t.tool_condition === 'baik').length;
-      document.getElementById('toolStatDipinjam').textContent = activeLoans.length;
-      document.getElementById('toolStatRusak').textContent = tools.filter((t) => t.tool_condition === 'rusak').length;
-      document.getElementById('toolStatHilang').textContent = tools.filter((t) => t.tool_condition === 'hilang').length;
+      document.getElementById('ownToolBaik').textContent = String(tls.filter((t) => t.tool_condition === 'baik').length);
+      document.getElementById('ownToolPinjam').textContent = String(loans.length);
+      document.getElementById('ownToolRusak').textContent = String(tls.filter((t) => t.tool_condition === 'rusak').length);
+      document.getElementById('ownToolHilang').textContent = String(tls.filter((t) => t.tool_condition === 'hilang').length);
 
-      document.getElementById('ownerToolsTableBody').innerHTML = tools.length === 0
-        ? `<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada tools</td></tr>`
-        : tools.map((t) => {
+      document.getElementById('ownerToolsTbody').innerHTML = tls.length === 0
+        ? `<tr><td colspan="5" class="text-center py-3" style="color:#94a3b8;">Tidak ada data tools</td></tr>`
+        : tls.map((t) => {
           const cond = t.tool_condition || 'baik';
           return `
             <tr>
-              <td class="font-semibold">${escapeHtml(t.name)}</td>
-              <td class="text-muted">${escapeHtml(t.size_spec || '-')}</td>
-              <td class="text-right font-bold">${t.stock_qty} ${escapeHtml(t.unit)}</td>
-              <td class="text-muted">${escapeHtml(t.location)}</td>
-              <td><span class="badge-cond cond-${escapeHtml(cond)}">${escapeHtml(cond)}</span></td>
+              <td class="font-bold">${esc(t.name)}</td>
+              <td style="color:#64748b;">${esc(t.size_spec || '-')}</td>
+              <td class="text-right font-bold">${Number(t.stock_qty)} <span class="unit-lbl">${esc(t.unit)}</span></td>
+              <td style="color:#64748b;">${esc(t.location)}</td>
+              <td><span class="badge-cond cond-${esc(cond)}">${esc(cond)}</span></td>
             </tr>
           `;
         }).join('');
