@@ -47,6 +47,7 @@ function checkToken(req) {
 export default async function handler(req, res) {
   const action = String(req.query.action || req.body?.action || '').trim();
 
+  // 1. LOGIN 4 TOMBOL ROLE SEDERHANA
   if (action === 'login') {
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
     const roleKey = String(req.body?.role_key || req.body?.username || '').trim().toLowerCase();
@@ -68,6 +69,7 @@ export default async function handler(req, res) {
   const supabase = getSupabase();
 
   try {
+    // 2. BOOTSTRAP RINGKAS (STOK, LOANS, PROYEK & MASTER DATA)
     if (action === 'bootstrap') {
       const [
         { data: items, error: e1 },
@@ -114,7 +116,9 @@ export default async function handler(req, res) {
       });
     }
 
+    // 3. TAMBAH MASTER (LOKASI, SATUAN, PEKERJA, PENERIMA BARANG)
     if (action === 'add_master') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!isSuperAdmin) return res.status(403).json({ ok: false, error: 'Khusus SuperAdmin.' });
       const kind = String(req.body?.kind || '').trim();
       const name = String(req.body?.name || '').trim();
@@ -134,7 +138,32 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    // 4. RESET DATA MATERIAL & DATA PEKERJA (KHUSUS SUPERADMIN)
+    if (action === 'reset_data') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
+      if (!isSuperAdmin) return res.status(403).json({ ok: false, error: 'Khusus SuperAdmin.' });
+
+      const { error: rpcErr } = await supabase.rpc('reset_fabmat_operational_data');
+      if (!rpcErr) {
+        return res.status(200).json({ ok: true });
+      }
+
+      await supabase.from('fabmat_inbound_lines').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      await supabase.from('fabmat_inbound_batches').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      await supabase.from('fabmat_outbound_logs').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      await supabase.from('fabmat_tool_loans').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      const { error: eItems } = await supabase.from('fabmat_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (eItems) return res.status(400).json({ ok: false, error: eItems.message });
+
+      const { error: eWorkers } = await supabase.from('fabmat_workers').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (eWorkers) return res.status(400).json({ ok: false, error: eWorkers.message });
+
+      return res.status(200).json({ ok: true });
+    }
+
+    // 5. BARANG MASUK / RETUR SISA (BATCH)
     if (action === 'inbound') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, received_by_admin: user.full_name };
       const { data, error } = await supabase.rpc('process_inbound_batch', { p_payload: payload });
@@ -142,7 +171,9 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
+    // 6. BARANG KELUAR PROYEK
     if (action === 'outbound') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, issued_by_admin: user.full_name };
       const { data, error } = await supabase.rpc('process_outbound_item', { p_payload: payload });
@@ -150,7 +181,9 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
+    // 7. PINJAM TOOL
     if (action === 'borrow_tool') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, issued_by_admin: user.full_name };
       const { data, error } = await supabase.rpc('borrow_tool_item', { p_payload: payload });
@@ -158,7 +191,9 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
+    // 8. KEMBALIKAN TOOL
     if (action === 'return_tool') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, returned_by_admin: user.full_name };
       const { data, error } = await supabase.rpc('return_tool_loan', { p_payload: payload });
@@ -166,6 +201,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
+    // 9. REKAP HARIAN (MASUK, KELUAR, PEMINJAMAN TOOLS)
     if (action === 'daily_summary') {
       const date = String(req.query.date || new Date().toISOString().slice(0, 10));
       const [{ data: inbound }, { data: outbound }, { data: loans }] = await Promise.all([
