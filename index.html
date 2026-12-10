@@ -14,7 +14,6 @@
       --nav-surface: #131c2e;
       --text-main: #0f172a;
       --text-muted: #64748b;
-      --text-soft: #94a3b8;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --amber: #f59e0b;
@@ -24,7 +23,6 @@
       --emerald-soft: #ecfdf5;
       --blue: #2563eb;
       --blue-soft: #eff6ff;
-      --purple: #7c3aed;
       --red: #dc2626;
       --red-soft: #fef2f2;
       --orange: #ea580c;
@@ -32,7 +30,6 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
@@ -51,7 +48,6 @@
     .gap-1\.5 { gap: 6px; }
     .gap-2 { gap: 8px; }
     .gap-3 { gap: 12px; }
-    .gap-4 { gap: 16px; }
     .p-3 { padding: 12px; }
     .p-4 { padding: 16px; }
     .px-3 { padding-left: 12px; padding-right: 12px; }
@@ -72,9 +68,7 @@
     .text-xs { font-size: 11.5px; }
     .text-sm { font-size: 13.5px; }
     .text-lg { font-size: 18px; }
-    .text-xl { font-size: 22px; }
     .whitespace-nowrap { white-space: nowrap; }
-    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .card {
       background: var(--bg-card);
@@ -106,13 +100,11 @@
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      transition: background 0.15s ease, transform 0.08s ease;
+      transition: background 0.15s ease;
     }
-
-    button:active { transform: scale(0.99); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Login */
+    /* Login 4 Tombol Role */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -123,7 +115,7 @@
     }
     .login-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 400px;
       background: var(--bg-card);
       border-radius: 14px;
       overflow: hidden;
@@ -136,32 +128,37 @@
       padding: 18px 20px;
       border-bottom: 1px solid #1e293b;
     }
-    .acc-grid {
+    .role-4-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
-    .acc-btn {
-      text-align: left;
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+    .role-btn {
+      padding: 14px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
     }
-    .acc-btn.active {
-      border: 2px solid var(--amber);
-      background: #fffbeb;
-    }
-    .btn-login {
-      width: 100%;
-      padding: 9px 14px;
+    .role-btn:hover {
       background: var(--amber);
-      color: #090d16;
-      font-weight: 700;
+      color: #070b14;
+      border-color: var(--amber);
     }
-    .btn-login:hover { background: var(--amber-dark); color: #fff; }
+    .role-btn.super {
+      background: var(--nav-surface);
+      color: #fbbf24;
+      border-color: var(--nav-surface);
+    }
+    .role-btn.super:hover {
+      background: var(--amber);
+      color: #070b14;
+    }
 
-    /* Navbar Atas Menyatu Seperti Screenshot */
+    /* Topbar: Menu di samping title, Hari/Jam & User di kanan */
     .topbar {
       background: var(--nav-bg);
       color: #fff;
@@ -174,6 +171,12 @@
       top: 0;
       z-index: 30;
       border-bottom: 1px solid #1e293b;
+      flex-wrap: wrap;
+    }
+    .left-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand-group {
@@ -202,6 +205,47 @@
       background: #1e293b;
       color: #fbbf24;
       border: 1px solid #334155;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-item {
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-item:hover {
+      background: #172238;
+      color: #fff;
+    }
+    .nav-item.active {
+      background: var(--amber);
+      color: #070b14;
+      font-weight: 700;
+    }
+    .badge-count {
+      background: #e11d48;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .right-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .meta-pill {
       background: var(--nav-surface);
@@ -233,40 +277,6 @@
       background: #22c55e;
       display: inline-block;
     }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .nav-item {
-      background: transparent;
-      color: #cbd5e1;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-item:hover {
-      background: #172238;
-      color: #fff;
-    }
-    .nav-item.active {
-      background: var(--amber);
-      color: #070b14;
-      font-weight: 700;
-    }
-    .badge-count {
-      background: #e11d48;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
     .btn-logout {
       background: #1e293b;
       color: #cbd5e1;
@@ -282,7 +292,6 @@
       padding: 14px 16px 24px;
     }
 
-    /* Baris Stat + Search + Filter Pill */
     .top-controls {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -312,7 +321,7 @@
     }
     .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
     .stat-val { font-size: 21px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
-    .stat-sub { font-size: 10.5px; color: var(--text-soft); }
+    .stat-sub { font-size: 10.5px; color: #94a3b8; }
 
     .search-filter-card {
       background: var(--bg-card);
@@ -353,8 +362,6 @@
       font-size: 14px;
       line-height: 1;
     }
-    .clear-search-btn:hover { color: var(--text-main); }
-
     .filter-pills {
       display: flex;
       align-items: center;
@@ -370,7 +377,6 @@
       color: #475569;
       border: 1px solid var(--border);
     }
-    .filter-pill:hover { background: #e2e8f0; }
     .filter-pill.active {
       background: var(--nav-bg);
       color: #fff;
@@ -393,7 +399,6 @@
       flex-wrap: wrap;
     }
 
-    /* 4 Kolom Seperti Screenshot */
     .cols-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -424,9 +429,7 @@
       font-weight: 800;
       letter-spacing: 0.04em;
     }
-    .col-top.utama { background: var(--nav-surface); }
-    .col-top.support { background: var(--nav-surface); }
-    .col-top.tools { background: var(--nav-surface); }
+    .col-top.utama, .col-top.support, .col-top.tools { background: var(--nav-surface); }
     .col-top.reuse { background: var(--amber-dark); color: #fff; }
 
     .col-dot {
@@ -479,7 +482,6 @@
       font-weight: 700;
       text-align: left;
       font-size: 12px;
-      line-height: 1.25;
     }
     .item-btn:hover { color: var(--blue); text-decoration: underline; }
 
@@ -499,29 +501,11 @@
       .grid-4, .grid-6, .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .btn-dark {
-      background: var(--nav-surface);
-      color: #fff;
-      font-weight: 600;
-      padding: 7px 13px;
-    }
+    .btn-dark { background: var(--nav-surface); color: #fff; font-weight: 600; padding: 7px 13px; }
     .btn-dark:hover { background: var(--nav-bg); }
-
-    .btn-green {
-      background: var(--emerald);
-      color: #fff;
-      font-weight: 700;
-      padding: 8px 14px;
-    }
+    .btn-green { background: var(--emerald); color: #fff; font-weight: 700; padding: 8px 14px; }
     .btn-green:hover { background: #047857; }
-
-    .btn-light {
-      background: var(--bg-muted);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      padding: 6px 10px;
-    }
+    .btn-light { background: var(--bg-muted); color: var(--text-main); border: 1px solid var(--border); font-weight: 600; padding: 6px 10px; }
     .btn-light:hover { background: #e2e8f0; }
 
     .chip {
@@ -597,20 +581,11 @@
       z-index: 60;
     }
     .toast-msg.err { background: var(--red); }
-
-    .err-alert {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid #fecaca;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-    }
   </style>
 </head>
 <body>
 
-  <!-- ================= LOGIN SCREEN ================= -->
+  <!-- ================= LOGIN 4 TOMBOL ROLE ================= -->
   <div id="loginScreen">
     <div class="login-card">
       <div class="login-banner">
@@ -620,50 +595,20 @@
               <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:800;">FabMaterial</span>
               <span class="consist-pill">CONSIST</span>
             </div>
-            <div class="text-lg font-bold mt-1">Masuk Sistem Gudang & Toolroom</div>
+            <div class="text-lg font-bold mt-1">Pilih Role Masuk</div>
           </div>
           <div class="fm-box" style="width:36px;height:36px;font-size:14px;">FM</div>
         </div>
-        <div class="text-xs mt-1" style="color:#94a3b8;">Pencatatan Material, Material Reuse & Peminjaman Tools</div>
+        <div class="text-xs mt-1" style="color:#94a3b8;">Akses cepat internal gudang, toolroom & monitoring</div>
       </div>
 
       <div class="p-4">
-        <div class="text-xs font-semibold mb-2" style="color:#334155;">Pilih Akun Internal</div>
-        <div class="acc-grid mb-3">
-          <button type="button" class="acc-btn active" data-acc="admin1" onclick="selectAccount('admin1', '1234')">
-            <div class="font-bold text-xs">Admin Gudang 1</div>
-            <div class="text-xs" style="color:#64748b;">Gudang & Material</div>
-          </button>
-          <button type="button" class="acc-btn" data-acc="admin2" onclick="selectAccount('admin2', '1234')">
-            <div class="font-bold text-xs">Admin Gudang 2</div>
-            <div class="text-xs" style="color:#64748b;">Toolroom & Sisa</div>
-          </button>
-          <button type="button" class="acc-btn" data-acc="owner" onclick="selectAccount('owner', '2026')">
-            <div class="font-bold text-xs">Owner Consist</div>
-            <div class="text-xs" style="color:#64748b;">Rekap & Analitik</div>
-          </button>
-          <button type="button" class="acc-btn" data-acc="superadmin" onclick="selectAccount('superadmin', '9999')">
-            <div class="font-bold text-xs">Super Admin IDEA</div>
-            <div class="text-xs" style="color:#64748b;">Akses Penuh</div>
-          </button>
+        <div class="role-4-grid">
+          <button type="button" class="role-btn super" onclick="loginWithRole('superadmin')">SuperAdmin</button>
+          <button type="button" class="role-btn" onclick="loginWithRole('admin1')">Admin 1</button>
+          <button type="button" class="role-btn" onclick="loginWithRole('admin2')">Admin 2</button>
+          <button type="button" class="role-btn" onclick="loginWithRole('owner')">Owner</button>
         </div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)">
-          <div class="grid-2 gap-2 mb-2">
-            <div>
-              <label class="block text-xs font-medium mb-1" style="color:#475569;">Username</label>
-              <input id="loginUsername" type="text" value="admin1" required />
-            </div>
-            <div>
-              <label class="block text-xs font-medium mb-1" style="color:#475569;">PIN Internal</label>
-              <input id="loginPin" type="password" value="1234" required />
-            </div>
-          </div>
-
-          <div id="loginError" class="err-alert hidden mb-2"></div>
-
-          <button id="loginBtn" type="submit" class="btn-login mt-1">Masuk ke FabMaterial</button>
-        </form>
       </div>
     </div>
   </div>
@@ -671,31 +616,35 @@
   <!-- ================= MAIN APP ================= -->
   <div id="appShell" class="hidden">
     <header class="topbar">
-      <div class="brand-group">
-        <div class="fm-box">FM</div>
-        <span class="font-extrabold text-sm" style="letter-spacing:-0.01em;">FabMaterial</span>
-        <span class="consist-pill">CONSIST</span>
-
-        <div class="meta-pill" style="margin-left:4px;">
-          <span>📅</span>
-          <span id="headerDateTime">Kamis, 10 Des 2026 • 13:09</span>
+      <div class="left-bar">
+        <div class="brand-group">
+          <div class="fm-box">FM</div>
+          <span class="font-extrabold text-sm">FabMaterial</span>
+          <span class="consist-pill">CONSIST</span>
         </div>
 
-        <div class="user-pill">
-          <span class="dot-online"></span>
-          <span id="headerUserLabel">Admin Gudang 1</span>
+        <div class="nav-menu">
+          <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools & Stok</button>
+          <button type="button" id="nav-masuk" class="nav-item" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
+          <button type="button" id="nav-tools" class="nav-item" onclick="switchTab('tools')">
+            <span>Tools Aktif</span>
+            <span id="badgeActiveTools" class="badge-count">0</span>
+          </button>
+          <button type="button" id="nav-rekap" class="nav-item" onclick="switchTab('rekap')">Rekap Harian</button>
+          <button type="button" id="nav-owner" class="nav-item" onclick="switchTab('owner')">Dashboard Owner</button>
+          <button type="button" id="nav-superadmin" class="nav-item hidden" onclick="switchTab('superadmin')">Super Admin</button>
         </div>
       </div>
 
-      <div class="nav-menu">
-        <button type="button" id="nav-stok" class="nav-item active" onclick="switchTab('stok')">Tools & Stok</button>
-        <button type="button" id="nav-masuk" class="nav-item" onclick="switchTab('masuk')">Barang Masuk / Retur Sisa</button>
-        <button type="button" id="nav-tools" class="nav-item" onclick="switchTab('tools')">
-          <span>Tools Aktif</span>
-          <span id="badgeActiveTools" class="badge-count">0</span>
-        </button>
-        <button type="button" id="nav-rekap" class="nav-item" onclick="switchTab('rekap')">Rekap Harian</button>
-        <button type="button" id="nav-owner" class="nav-item" onclick="switchTab('owner')">Dashboard Owner</button>
+      <div class="right-bar">
+        <div class="meta-pill">
+          <span>📅</span>
+          <span id="headerDateTime">-</span>
+        </div>
+        <div class="user-pill">
+          <span class="dot-online"></span>
+          <span id="headerUserLabel">-</span>
+        </div>
         <button type="button" class="btn-logout" onclick="logout()">Keluar</button>
       </div>
     </header>
@@ -760,7 +709,6 @@
         </div>
 
         <div class="cols-4" id="stockColumnsGrid">
-          <!-- Kolom 1: Material Utama -->
           <div class="col-card" id="col-card-material_utama">
             <div class="col-top utama">
               <span><span class="col-dot" style="background:#38bdf8;"></span>MATERIAL UTAMA</span>
@@ -768,20 +716,12 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead>
-                  <tr>
-                    <th>Nama Barang</th>
-                    <th>Ukuran</th>
-                    <th class="text-right">Stok</th>
-                    <th>Lokasi</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Nama Barang</th><th>Ukuran</th><th class="text-right">Stok</th><th>Lokasi</th></tr></thead>
                 <tbody id="tbody-material_utama"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Kolom 2: Material Support -->
           <div class="col-card" id="col-card-material_support">
             <div class="col-top support">
               <span><span class="col-dot" style="background:#34d399;"></span>MATERIAL SUPPORT</span>
@@ -789,20 +729,12 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead>
-                  <tr>
-                    <th>Nama Barang</th>
-                    <th>Ukuran</th>
-                    <th class="text-right">Stok</th>
-                    <th>Lokasi</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Nama Barang</th><th>Ukuran</th><th class="text-right">Stok</th><th>Lokasi</th></tr></thead>
                 <tbody id="tbody-material_support"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Kolom 3: Tools -->
           <div class="col-card" id="col-card-tools">
             <div class="col-top tools">
               <span><span class="col-dot" style="background:#c084fc;"></span>TOOLS</span>
@@ -810,20 +742,12 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead>
-                  <tr>
-                    <th>Nama Barang</th>
-                    <th>Ukuran</th>
-                    <th class="text-right">Stok</th>
-                    <th>Lokasi</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Nama Barang</th><th>Ukuran</th><th class="text-right">Stok</th><th>Lokasi</th></tr></thead>
                 <tbody id="tbody-tools"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Kolom 4: Material Reuse -->
           <div class="col-card" id="col-card-material_reuse">
             <div class="col-top reuse">
               <span>♻ MATERIAL REUSE</span>
@@ -831,14 +755,7 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead>
-                  <tr>
-                    <th>Nama Barang</th>
-                    <th>Ukuran</th>
-                    <th class="text-right">Stok</th>
-                    <th>Lokasi</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Nama Barang</th><th>Ukuran</th><th class="text-right">Stok</th><th>Lokasi</th></tr></thead>
                 <tbody id="tbody-material_reuse"></tbody>
               </table>
             </div>
@@ -849,12 +766,11 @@
       <!-- ==================== TAB 2: BARANG MASUK / RETUR SISA ==================== -->
       <section id="view-masuk" class="hidden">
         <div class="card p-4">
-          <div class="flex items-center justify-between gap-2 mb-3" style="flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <div>
-              <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
-              <div class="text-xs" style="color:var(--text-muted);">Masukkan beberapa barang ke daftar di bawah, lalu klik Simpan Barang Masuk sekaligus.</div>
-            </div>
-            <div class="flex items-center gap-1.5" style="background:var(--bg-muted);padding:3px;border-radius:8px;border:1px solid var(--border);">
+          <div class="mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <div class="font-bold text-sm">Barang Masuk & Retur Sisa Proyek (Batch)</div>
+            <div class="text-xs mb-2" style="color:var(--text-muted);">Masukkan beberapa barang ke daftar di bawah, lalu klik Simpan Barang Masuk sekaligus.</div>
+            <!-- Pilihan Pembelian Baru & Retur Sisa di kiri atas bawah judul -->
+            <div class="flex items-center gap-1.5" style="width:fit-content;background:var(--bg-muted);padding:3px;border-radius:8px;border:1px solid var(--border);">
               <button type="button" id="btnModePurchase" class="filter-pill active" onclick="setInboundMode('purchase')">Pembelian Baru</button>
               <button type="button" id="btnModeReturn" class="filter-pill" onclick="setInboundMode('project_return')">Retur Sisa Proyek</button>
             </div>
@@ -898,13 +814,14 @@
               <div id="boxNameReturn" class="hidden" style="grid-column: span 2;">
                 <label class="block text-xs mb-1" style="color:#475569;">Pilih Barang Keluar (Utama / Support)</label>
                 <select id="returnItemSelect" onchange="onReturnSelectChange()">
-                  <option value="">-- Pilih material yang pernah keluar --</option>
+                  <option value="">-- Pilih barang --</option>
                 </select>
               </div>
 
               <div id="boxCategory">
                 <label class="block text-xs mb-1" style="color:#475569;">Kategori</label>
                 <select id="itemCategory">
+                  <option value="">-- Pilih kategori --</option>
                   <option value="material_utama">Material Utama</option>
                   <option value="material_support">Material Support</option>
                   <option value="tools">Tools</option>
@@ -923,18 +840,18 @@
                 </div>
                 <div>
                   <label class="block text-xs mb-1" style="color:#475569;">Satuan</label>
-                  <input id="itemUnit" type="text" placeholder="btg/pcs" />
+                  <select id="itemUnit"></select>
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs mb-1" style="color:#475569;">Lokasi Rak</label>
-                <input id="itemLoc" type="text" placeholder="Rak A1..." />
+                <select id="itemLoc"></select>
               </div>
             </div>
 
             <div id="sizeOptionBar" class="hidden mt-2 flex items-center gap-1.5" style="flex-wrap:wrap;">
-              <span class="text-xs" style="color:#64748b;">Ukuran tersedia di stok:</span>
+              <span class="text-xs" style="color:#64748b;">Ukuran tersedia:</span>
               <div id="sizeOptionChips" class="flex items-center gap-1.5" style="flex-wrap:wrap;"></div>
             </div>
 
@@ -990,6 +907,7 @@
                   <th class="text-right">Qty</th>
                   <th>Proyek</th>
                   <th>Peminjam</th>
+                  <th>Hari Pinjam</th>
                   <th>Jam Pinjam</th>
                   <th>Admin</th>
                   <th class="text-right">Aksi</th>
@@ -1011,7 +929,7 @@
           <button type="button" class="btn-green" onclick="copyWhatsAppRecap()">Salin Rekap WhatsApp</button>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="card" style="overflow:hidden;">
             <div class="col-top reuse"><span>BARANG MASUK & RETUR SISA</span></div>
             <div class="table-scroll">
@@ -1019,7 +937,6 @@
                 <thead>
                   <tr>
                     <th>Barang</th>
-                    <th>Jenis</th>
                     <th class="text-right">Qty</th>
                     <th>Penyerah</th>
                     <th>Lokasi</th>
@@ -1040,10 +957,26 @@
                     <th class="text-right">Qty</th>
                     <th>Proyek</th>
                     <th>Pengambil</th>
-                    <th>Admin</th>
                   </tr>
                 </thead>
                 <tbody id="rekapOutTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden;">
+            <div class="col-top tools"><span>PEMINJAMAN TOOLS</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tool</th>
+                    <th class="text-right">Qty</th>
+                    <th>Peminjam</th>
+                    <th>Hari / Jam</th>
+                  </tr>
+                </thead>
+                <tbody id="rekapLoanTbody"></tbody>
               </table>
             </div>
           </div>
@@ -1105,6 +1038,41 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== TAB 6: SUPER ADMIN (MASTER RAK & SATUAN) ==================== -->
+      <section id="view-superadmin" class="hidden">
+        <div class="grid-2">
+          <div class="card p-4">
+            <div class="font-bold text-sm mb-1">Master Lokasi Rak</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Lokasi yang ditambah di sini langsung tampil sebagai dropdown di form barang masuk.</div>
+            <form onsubmit="handleAddMaster(event, 'location')" class="flex gap-2 mb-3">
+              <input id="newLocationInput" type="text" required placeholder="Contoh: Rak C1 / Box Mur 02..." />
+              <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Rak</button>
+            </form>
+            <div class="table-scroll" style="max-height:260px;">
+              <table>
+                <thead><tr><th>#</th><th>Nama Lokasi Rak</th></tr></thead>
+                <tbody id="masterLocTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card p-4">
+            <div class="font-bold text-sm mb-1">Master Satuan Barang</div>
+            <div class="text-xs mb-3" style="color:var(--text-muted);">Satuan yang ditambah di sini langsung tampil sebagai dropdown satuan.</div>
+            <form onsubmit="handleAddMaster(event, 'unit')" class="flex gap-2 mb-3">
+              <input id="newUnitInput" type="text" required placeholder="Contoh: Batang, Pcs, Kotak, Lembar..." />
+              <button type="submit" class="btn-dark whitespace-nowrap">+ Tambah Satuan</button>
+            </form>
+            <div class="table-scroll" style="max-height:260px;">
+              <table>
+                <thead><tr><th>#</th><th>Nama Satuan</th></tr></thead>
+                <tbody id="masterUnitTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1159,30 +1127,78 @@
     </div>
   </div>
 
-  <!-- MODAL PENGEMBALIAN TOOL -->
+  <!-- MODAL PENGEMBALIAN TOOL (RINGKAS: NAMA BARANG, PEMINJAM, KONDISI, CATATAN) -->
   <div id="retModal" class="modal-bg">
-    <div class="modal-box" style="max-width:380px;">
+    <div class="modal-box" style="max-width:390px;">
       <div class="modal-top">
-        <div class="font-bold text-sm">Pengembalian Tool</div>
+        <div class="font-bold text-sm">Kembalikan Tool</div>
         <button type="button" onclick="closeRetModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
       </div>
       <form onsubmit="submitRetModal(event)" class="p-4">
-        <div id="retInfo" class="p-2 mb-2 text-xs font-semibold" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:8px;"></div>
+        <div class="p-3 mb-3" style="background:var(--bg-muted);border:1px solid var(--border);border-radius:10px;">
+          <div class="text-xs" style="color:#64748b;">Nama Barang</div>
+          <div id="retToolName" class="font-bold text-sm mt-1">-</div>
+          <div class="text-xs mt-2" style="color:#64748b;">Peminjam</div>
+          <div id="retBorrowerName" class="font-semibold text-xs mt-1">-</div>
+        </div>
+
         <div class="mb-2">
-          <label class="block text-xs font-semibold mb-1">Kondisi Saat Dikembalikan</label>
+          <label class="block text-xs font-semibold mb-1">Kondisi</label>
           <select id="retStatus">
-            <option value="returned">Baik / Normal (Kembali ke Stok)</option>
-            <option value="damaged">Rusak (Kembali ke Gudang, Tandai Rusak)</option>
-            <option value="lost">Hilang (Tidak Kembali ke Stok)</option>
+            <option value="returned">Baik</option>
+            <option value="damaged">Rusak</option>
+            <option value="lost">Hilang</option>
           </select>
         </div>
-        <div class="mb-2">
+
+        <div class="mb-3">
           <label class="block text-xs font-semibold mb-1">Catatan</label>
-          <input id="retNotes" type="text" placeholder="Opsional..." />
+          <input id="retNotes" type="text" placeholder="Catatan pengembalian..." />
         </div>
-        <div class="flex justify-end gap-2 mt-3">
+
+        <div class="flex justify-end gap-2">
           <button type="button" class="btn-light" onclick="closeRetModal()">Batal</button>
-          <button type="submit" class="btn-green">Konfirmasi</button>
+          <button type="submit" class="btn-green">Simpan Pengembalian</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT ITEM ANTREAN BARANG MASUK -->
+  <div id="editQueueModal" class="modal-bg">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-top">
+        <div class="font-bold text-sm">Edit Item Antrean</div>
+        <button type="button" onclick="closeEditQueueModal()" style="background:none;color:#cbd5e1;font-size:18px;">×</button>
+      </div>
+      <form onsubmit="submitEditQueue(event)" class="p-4">
+        <div class="mb-2">
+          <label class="block text-xs font-semibold mb-1">Nama Barang</label>
+          <input id="editQName" type="text" required />
+        </div>
+        <div class="grid-2 gap-2 mb-2">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Ukuran</label>
+            <input id="editQSize" type="text" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Jumlah</label>
+            <input id="editQQty" type="number" step="0.01" min="0.01" required />
+          </div>
+        </div>
+        <div class="grid-2 gap-2 mb-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Satuan</label>
+            <select id="editQUnit"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Lokasi Rak</label>
+            <select id="editQLoc"></select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" class="btn-light" onclick="closeEditQueueModal()">Batal</button>
+          <button type="submit" class="btn-dark">Simpan Perubahan</button>
         </div>
       </form>
     </div>
@@ -1198,37 +1214,37 @@
 
     let items = [];
     let loans = [];
+    let locationsList = ['Rak A1', 'Rak A2', 'Rak A3', 'Rak Sisa 1', 'Toolroom T1'];
+    let unitsList = ['Batang', 'Pcs', 'Kotak', 'Lembar', 'Unit'];
     let queueList = [];
+    let editingQueueIdx = null;
     let inboundMode = 'purchase';
     let activeCategoryFilter = 'all';
     let selectedTxItem = null;
     let selectedLoan = null;
     let rekapInRows = [];
     let rekapOutRows = [];
+    let rekapLoanRows = [];
 
     const SAMPLE_ITEMS = [
-      { id: 's1', name: 'Besi Galvanis Hollow', size_spec: '40x40x1.2mm (6m)', category: 'material_utama', unit: 'btg', stock_qty: 20, location: 'Rak A1', tool_condition: 'baik' },
-      { id: 's2', name: 'Besi Galvanis Hollow', size_spec: '50x50x1.5mm (6m)', category: 'material_utama', unit: 'btg', stock_qty: 12, location: 'Rak A1', tool_condition: 'baik' },
-      { id: 's3', name: 'Besi Galvanis Hollow', size_spec: '20x40x1.2mm (6m)', category: 'material_utama', unit: 'btg', stock_qty: 32, location: 'Rak A1', tool_condition: 'baik' },
-      { id: 's4', name: 'Pipa Galvanis Medium', size_spec: '1.5 Inch (6m)', category: 'material_utama', unit: 'btg', stock_qty: 15, location: 'Rak A3', tool_condition: 'baik' },
-      { id: 's5', name: 'Baut Hex M10', size_spec: 'M10 x 40mm', category: 'material_support', unit: 'pcs', stock_qty: 420, location: 'Box B01', tool_condition: 'baik' },
-      { id: 's6', name: 'Mata Gerinda Potong', size_spec: '4 Inch', category: 'material_support', unit: 'pcs', stock_qty: 28, location: 'Box B04', tool_condition: 'baik' },
-      { id: 's7', name: 'Kawat Las RD-260', size_spec: '2.6mm (5kg)', category: 'material_support', unit: 'box', stock_qty: 1, location: 'Rak B2', tool_condition: 'baik' },
-      { id: 's8', name: 'Mesin Las Inverter', size_spec: '160A', category: 'tools', unit: 'unit', stock_qty: 4, location: 'Toolroom T1', tool_condition: 'baik' },
-      { id: 's9', name: 'Gerinda Tangan Makita', size_spec: '4 Inch', category: 'tools', unit: 'unit', stock_qty: 6, location: 'Toolroom T2', tool_condition: 'baik' },
-      { id: 's10', name: 'Bor Tangan Impact', size_spec: '13mm', category: 'tools', unit: 'unit', stock_qty: 2, location: 'Toolroom T2', tool_condition: 'rusak' },
-      { id: 's11', name: 'Besi Galvanis Hollow (Sisa)', size_spec: '40x40mm (Pjg 2.3m)', category: 'material_reuse', unit: 'btg', stock_qty: 3, location: 'Rak Sisa 1', tool_condition: 'baik' },
-      { id: 's12', name: 'Pipa Galvanis Medium (Sisa)', size_spec: '1.5 Inch (Pjg 1.8m)', category: 'material_reuse', unit: 'btg', stock_qty: 1, location: 'Rak Sisa 1', tool_condition: 'baik' }
-    ];
-
-    const SAMPLE_LOANS = [
-      { id: 'l1', item_id: 's8', tool_name: 'Mesin Las Inverter', size_spec: '160A', qty: 1, project_name: 'Kanopi Ruko Lampineung', borrower_worker: 'Rahmat', issued_by_admin: 'Admin Gudang 1', borrowed_at: new Date().toISOString() },
-      { id: 'l2', item_id: 's9', tool_name: 'Gerinda Tangan Makita', size_spec: '4 Inch', qty: 1, project_name: 'Pagar Gudang Lambaro', borrower_worker: 'Fajar', issued_by_admin: 'Admin Gudang 1', borrowed_at: new Date().toISOString() },
-      { id: 'l3', item_id: 's10', tool_name: 'Bor Tangan Impact', size_spec: '13mm', qty: 1, project_name: 'Rangka Atap Ulee Kareng', borrower_worker: 'Rizal', issued_by_admin: 'Admin Gudang 2', borrowed_at: new Date().toISOString() }
+      { id: 's1', name: 'Besi Galvanis Hollow', size_spec: '40x40x1.2mm (6m)', category: 'material_utama', unit: 'Batang', stock_qty: 20, location: 'Rak A1', tool_condition: 'baik' },
+      { id: 's2', name: 'Pipa Galvanis Medium', size_spec: '1.5 Inch (6m)', category: 'material_utama', unit: 'Batang', stock_qty: 15, location: 'Rak A3', tool_condition: 'baik' },
+      { id: 's3', name: 'Baut Hex M10', size_spec: 'M10 x 40mm', category: 'material_support', unit: 'Kotak', stock_qty: 12, location: 'Rak A2', tool_condition: 'baik' },
+      { id: 's4', name: 'Kawat Las RD-260', size_spec: '2.6mm (5kg)', category: 'material_support', unit: 'Kotak', stock_qty: 1, location: 'Rak A2', tool_condition: 'baik' },
+      { id: 's5', name: 'Mesin Gerinda', size_spec: '4 Inch', category: 'tools', unit: 'Unit', stock_qty: 4, location: 'Toolroom T1', tool_condition: 'baik' },
+      { id: 's6', name: 'Besi Galvanis Hollow (Sisa)', size_spec: '40x40mm (2.3m)', category: 'material_reuse', unit: 'Batang', stock_qty: 3, location: 'Rak Sisa 1', tool_condition: 'baik' }
     ];
 
     function todayStr() {
       return new Date().toISOString().slice(0, 10);
+    }
+
+    function formatHariJam(isoStr) {
+      const d = isoStr ? new Date(isoStr) : new Date();
+      if (Number.isNaN(d.getTime())) return { hari: '-', jam: '-' };
+      const hari = new Intl.DateTimeFormat('id-ID', { weekday: 'short', day: '2-digit', month: 'short' }).format(d);
+      const jam = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+      return { hari, jam };
     }
 
     function updateClockLabel() {
@@ -1257,14 +1273,6 @@
       window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
     }
 
-    function selectAccount(username, pin) {
-      document.getElementById('loginUsername').value = username;
-      document.getElementById('loginPin').value = pin;
-      document.querySelectorAll('.acc-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.acc === username);
-      });
-    }
-
     async function callApi(action, opts = {}) {
       const method = opts.method || 'GET';
       const qs = opts.query ? `&${opts.query}` : '';
@@ -1277,59 +1285,33 @@
         headers,
         body: opts.body ? JSON.stringify(opts.body) : undefined
       });
-
-      let json = null;
-      try {
-        json = await resp.json();
-      } catch {
-        throw new Error('Respon server tidak valid');
-      }
-
+      const json = await resp.json();
       if (!resp.ok || !json || json.ok === false) {
         throw new Error((json && json.error) || 'Permintaan gagal');
       }
       return json;
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('loginUsername').value.trim();
-      const p = document.getElementById('loginPin').value.trim();
-      const errBox = document.getElementById('loginError');
-      const btn = document.getElementById('loginBtn');
-      errBox.classList.add('hidden');
-      btn.disabled = true;
-      btn.textContent = 'Memproses...';
+    async function loginWithRole(roleKey) {
+      const roleMap = {
+        superadmin: { username: 'superadmin', full_name: 'Super Admin', role: 'super_admin' },
+        admin1: { username: 'admin1', full_name: 'Admin 1', role: 'admin_gudang' },
+        admin2: { username: 'admin2', full_name: 'Admin 2', role: 'admin_gudang' },
+        owner: { username: 'owner', full_name: 'Owner', role: 'owner' }
+      };
 
       try {
-        const res = await callApi('login', { method: 'POST', body: { username: u, pin: p } });
+        const res = await callApi('login', { method: 'POST', body: { role_key: roleKey } });
         token = res.token;
         user = res.user;
         offlineMode = false;
-        openApp();
-      } catch (err) {
-        const demoUsers = {
-          admin1: { username: 'admin1', full_name: 'Budi — Admin Gudang 1', role: 'admin_gudang', pin: '1234' },
-          admin2: { username: 'admin2', full_name: 'Dedi — Admin Gudang 2', role: 'admin_gudang', pin: '1234' },
-          owner: { username: 'owner', full_name: 'Owner Consist', role: 'owner', pin: '2026' },
-          superadmin: { username: 'superadmin', full_name: 'Super Admin IDEA', role: 'super_admin', pin: '9999' }
-        };
-        const found = demoUsers[u.toLowerCase()];
-        if (found && found.pin === p) {
-          offlineMode = true;
-          user = found;
-          items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
-          loans = JSON.parse(JSON.stringify(SAMPLE_LOANS));
-          openApp();
-          toast('Masuk mode lokal');
-        } else {
-          errBox.textContent = err.message || 'Username atau PIN salah.';
-          errBox.classList.remove('hidden');
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Masuk ke FabMaterial';
+      } catch {
+        offlineMode = true;
+        user = roleMap[roleKey] || roleMap.admin1;
+        if (items.length === 0) items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
       }
+
+      openApp();
     }
 
     function openApp() {
@@ -1344,8 +1326,12 @@
       document.getElementById('rekapDate').value = todayStr();
 
       const isOwner = user.role === 'owner';
+      const isSuper = user.role === 'super_admin';
       document.getElementById('nav-masuk').style.display = isOwner ? 'none' : '';
+      document.getElementById('nav-superadmin').classList.toggle('hidden', !isSuper);
+
       switchTab(isOwner ? 'owner' : 'stok');
+      resetInboundInputs();
       syncData();
     }
 
@@ -1357,25 +1343,21 @@
     }
 
     function switchTab(tab) {
-      ['stok', 'masuk', 'tools', 'rekap', 'owner'].forEach((t) => {
+      ['stok', 'masuk', 'tools', 'rekap', 'owner', 'superadmin'].forEach((t) => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const navBtn = document.getElementById(`nav-${t}`);
         if (navBtn) navBtn.classList.toggle('active', t === tab);
       });
       if (tab === 'rekap') loadDailySummary();
       if (tab === 'owner') renderOwnerView();
+      if (tab === 'superadmin') renderSuperAdminMasters();
     }
 
     async function syncData() {
       if (!offlineMode) {
         try {
           const data = await callApi('bootstrap');
-          if (Array.isArray(data.items) && data.items.length > 0) {
-            items = data.items;
-          } else if (items.length === 0) {
-            items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
-          }
-
+          items = Array.isArray(data.items) ? data.items : [];
           const mapItem = new Map(items.map((i) => [i.id, i]));
           loans = (data.loans || []).map((l) => {
             const info = mapItem.get(l.item_id) || {};
@@ -1386,23 +1368,39 @@
             };
           });
 
+          if (Array.isArray(data.locations) && data.locations.length > 0) {
+            locationsList = data.locations.map((x) => x.name);
+          }
+          if (Array.isArray(data.units) && data.units.length > 0) {
+            unitsList = data.units.map((x) => x.name);
+          }
+
           const projNames = (data.recent_outbound || []).map((r) => r.project_name).filter(Boolean);
           setProjectSuggestions(projNames);
         } catch {
-          if (items.length === 0) {
-            items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
-            loans = JSON.parse(JSON.stringify(SAMPLE_LOANS));
-          }
+          if (items.length === 0) items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
         }
-      } else {
-        setProjectSuggestions(['Kanopi Ruko Lampineung', 'Pagar Gudang Lambaro', 'Rangka Atap Ulee Kareng']);
       }
 
+      renderMasterDropdowns();
       renderStockBoard();
       renderActiveTools();
       refreshInboundLists();
       renderOwnerView();
+      renderSuperAdminMasters();
       loadDailySummary();
+    }
+
+    function renderMasterDropdowns() {
+      const locOpts = `<option value="">-- Pilih Lokasi Rak --</option>` +
+        locationsList.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      const unitOpts = `<option value="">-- Pilih Satuan --</option>` +
+        unitsList.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+
+      document.getElementById('itemLoc').innerHTML = locOpts;
+      document.getElementById('itemUnit').innerHTML = unitOpts;
+      document.getElementById('editQLoc').innerHTML = locOpts;
+      document.getElementById('editQUnit').innerHTML = unitOpts;
     }
 
     function setProjectSuggestions(list) {
@@ -1423,6 +1421,7 @@
     function renderStockBoard() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const cats = ['material_utama', 'material_support', 'tools', 'material_reuse'];
+      const borrowedOnly = loans.filter((l) => l.status === 'borrowed');
       let totalShown = 0;
 
       cats.forEach((cat) => {
@@ -1466,8 +1465,8 @@
       });
 
       document.getElementById('activeSkuCounter').textContent = `Menampilkan ${totalShown} SKU aktif`;
-      document.getElementById('statPinjamNum').textContent = String(loans.length);
-      document.getElementById('badgeActiveTools').textContent = String(loans.length);
+      document.getElementById('statPinjamNum').textContent = String(borrowedOnly.length);
+      document.getElementById('badgeActiveTools').textContent = String(borrowedOnly.length);
     }
 
     function openTxModal(itemId) {
@@ -1491,9 +1490,12 @@
 
       document.getElementById('txWorkerLbl').textContent = isTool ? 'Pekerja Peminjam' : 'Pekerja Pengambil';
       document.getElementById('txQtyLbl').textContent = isTool ? 'Jumlah Pinjam' : 'Jumlah Keluar';
-      document.getElementById('txQty').value = isTool ? 1 : '';
-      document.getElementById('txQty').max = target.stock_qty;
+
+      // Reset semua field isian terakhir agar tidak bersisa
+      document.getElementById('txProject').value = '';
       document.getElementById('txWorker').value = '';
+      document.getElementById('txQty').value = '';
+      document.getElementById('txQty').max = target.stock_qty;
       document.getElementById('txNotes').value = '';
       document.getElementById('txNotesWrap').classList.toggle('hidden', isTool);
 
@@ -1546,6 +1548,7 @@
               project_name: projectName,
               borrower_worker: worker,
               issued_by_admin: user.full_name,
+              status: 'borrowed',
               borrowed_at: new Date().toISOString()
             });
           } else {
@@ -1558,7 +1561,6 @@
               taken_by_worker: worker,
               issued_by_admin: user.full_name
             });
-            document.getElementById('statKeluarNum').textContent = String(rekapOutRows.length);
           }
           renderStockBoard();
           renderActiveTools();
@@ -1588,7 +1590,20 @@
       document.getElementById('boxNamePurchase').classList.toggle('hidden', !isPurchase);
       document.getElementById('boxNameReturn').classList.toggle('hidden', isPurchase);
       document.getElementById('boxCategory').classList.toggle('hidden', !isPurchase);
+
+      resetInboundInputs();
+    }
+
+    function resetInboundInputs() {
+      document.getElementById('itemNameInput').value = '';
+      document.getElementById('returnItemSelect').value = '';
+      document.getElementById('itemCategory').value = '';
+      document.getElementById('itemSize').value = '';
+      document.getElementById('itemQty').value = '';
+      document.getElementById('itemUnit').value = '';
+      document.getElementById('itemLoc').value = '';
       document.getElementById('sizeOptionBar').classList.add('hidden');
+      document.getElementById('sizeOptionChips').innerHTML = '';
     }
 
     function refreshInboundLists() {
@@ -1598,18 +1613,11 @@
         .join('');
 
       const candidates = items.filter((i) => ['material_utama', 'material_support'].includes(i.category));
-      const uniqReturn = [];
-      const seen = new Set();
-      candidates.forEach((c) => {
-        if (!seen.has(c.name)) {
-          seen.add(c.name);
-          uniqReturn.push(c);
-        }
-      });
+      const uniqReturnNames = Array.from(new Set(candidates.map((c) => c.name)));
 
       document.getElementById('returnItemSelect').innerHTML =
-        `<option value="">-- Pilih material yang pernah keluar --</option>` +
-        uniqReturn.map((r) => `<option value="${esc(r.name)}" data-unit="${esc(r.unit)}">${esc(r.name)}</option>`).join('');
+        `<option value="">-- Pilih nama barang --</option>` +
+        uniqReturnNames.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
     }
 
     function onNameInputChange() {
@@ -1637,10 +1645,43 @@
       bar.classList.remove('hidden');
     }
 
+    // Saat pilih nama barang di Retur Sisa Proyek -> tampilkan pilihan ukurannya
+    function onReturnSelectChange() {
+      const chosenName = document.getElementById('returnItemSelect').value.trim().toLowerCase();
+      const bar = document.getElementById('sizeOptionBar');
+      const chips = document.getElementById('sizeOptionChips');
+      document.getElementById('itemSize').value = '';
+
+      if (!chosenName) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      const matches = items.filter((i) => i.name.toLowerCase() === chosenName && i.category !== 'material_reuse');
+      if (matches.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      chips.innerHTML = matches.map((m) => `
+        <button type="button" class="chip"
+          onclick="pickReturnSize('${esc(m.size_spec)}', '${esc(m.unit)}')">
+          ${esc(m.size_spec || 'Standar')}
+        </button>
+      `).join('');
+      bar.classList.remove('hidden');
+    }
+
+    function pickReturnSize(sizeSpec, unit) {
+      document.getElementById('itemSize').value = sizeSpec;
+      if (unit && unitsList.includes(unit)) document.getElementById('itemUnit').value = unit;
+      document.getElementById('itemQty').focus();
+    }
+
     function pickExistingSpec(sizeSpec, unit, loc, cat) {
       document.getElementById('itemSize').value = sizeSpec;
-      document.getElementById('itemUnit').value = unit;
-      document.getElementById('itemLoc').value = loc;
+      if (unit && unitsList.includes(unit)) document.getElementById('itemUnit').value = unit;
+      if (loc && locationsList.includes(loc)) document.getElementById('itemLoc').value = loc;
       if (cat) document.getElementById('itemCategory').value = cat;
       document.getElementById('itemQty').focus();
     }
@@ -1651,13 +1692,6 @@
       inp.focus();
     }
 
-    function onReturnSelectChange() {
-      const sel = document.getElementById('returnItemSelect');
-      const opt = sel.options[sel.selectedIndex];
-      if (opt && opt.dataset.unit) document.getElementById('itemUnit').value = opt.dataset.unit;
-      document.getElementById('itemLoc').value = 'Rak Sisa 1';
-    }
-
     function addQueueItem() {
       const isPurchase = inboundMode === 'purchase';
       const name = isPurchase
@@ -1666,22 +1700,17 @@
       const category = isPurchase ? document.getElementById('itemCategory').value : 'material_reuse';
       const size_spec = document.getElementById('itemSize').value.trim();
       const qty = Number(document.getElementById('itemQty').value);
-      const unit = document.getElementById('itemUnit').value.trim() || 'btg';
-      const location = document.getElementById('itemLoc').value.trim() || 'Rak Umum';
+      const unit = document.getElementById('itemUnit').value.trim();
+      const location = document.getElementById('itemLoc').value.trim();
 
-      if (!name || !qty || qty <= 0) {
-        toast('Isi nama barang dan jumlah dengan benar.', true);
+      if (!name || !category || !qty || qty <= 0 || !unit || !location) {
+        toast('Lengkapi nama, kategori, jumlah, satuan, dan lokasi rak.', true);
         return;
       }
 
       queueList.push({ name, category, size_spec, qty, unit, location });
       renderQueue();
-
-      document.getElementById('itemNameInput').value = '';
-      document.getElementById('returnItemSelect').value = '';
-      document.getElementById('itemSize').value = '';
-      document.getElementById('itemQty').value = '';
-      document.getElementById('sizeOptionBar').classList.add('hidden');
+      resetInboundInputs();
     }
 
     function removeQueueItem(idx) {
@@ -1692,6 +1721,39 @@
     function clearQueue() {
       queueList = [];
       renderQueue();
+    }
+
+    function openEditQueueModal(idx) {
+      const row = queueList[idx];
+      if (!row) return;
+      editingQueueIdx = idx;
+      document.getElementById('editQName').value = row.name;
+      document.getElementById('editQSize').value = row.size_spec || '';
+      document.getElementById('editQQty').value = row.qty;
+      document.getElementById('editQUnit').value = row.unit;
+      document.getElementById('editQLoc').value = row.location;
+      document.getElementById('editQueueModal').classList.add('open');
+    }
+
+    function closeEditQueueModal() {
+      document.getElementById('editQueueModal').classList.remove('open');
+      editingQueueIdx = null;
+    }
+
+    function submitEditQueue(e) {
+      e.preventDefault();
+      if (editingQueueIdx === null || !queueList[editingQueueIdx]) return;
+      queueList[editingQueueIdx] = {
+        ...queueList[editingQueueIdx],
+        name: document.getElementById('editQName').value.trim(),
+        size_spec: document.getElementById('editQSize').value.trim(),
+        qty: Number(document.getElementById('editQQty').value),
+        unit: document.getElementById('editQUnit').value,
+        location: document.getElementById('editQLoc').value
+      };
+      renderQueue();
+      closeEditQueueModal();
+      toast('Item antrean diperbarui');
     }
 
     function renderQueue() {
@@ -1718,7 +1780,8 @@
           <td class="text-right font-bold" style="color:var(--emerald);">${r.qty}</td>
           <td style="color:#64748b;">${esc(r.unit)}</td>
           <td style="color:#64748b;">${esc(r.location)}</td>
-          <td class="text-center">
+          <td class="text-center whitespace-nowrap">
+            <button type="button" onclick="openEditQueueModal(${i})" style="background:none;color:var(--blue);font-weight:700;font-size:11px;margin-right:8px;">Edit</button>
             <button type="button" onclick="removeQueueItem(${i})" style="background:none;color:var(--red);font-weight:700;font-size:11px;">Hapus</button>
           </td>
         </tr>
@@ -1761,9 +1824,8 @@
                 String(i.size_spec || '').toLowerCase() === row.size_spec.toLowerCase() &&
                 i.category === row.category
             );
-            if (match) {
-              match.stock_qty = Number(match.stock_qty) + Number(row.qty);
-            } else {
+            if (match) match.stock_qty = Number(match.stock_qty) + Number(row.qty);
+            else {
               items.push({
                 id: 'loc-' + Date.now() + Math.random(),
                 name: row.name,
@@ -1775,16 +1837,7 @@
                 tool_condition: 'baik'
               });
             }
-            rekapInRows.unshift({
-              name: row.name,
-              type: inboundMode === 'purchase' ? 'Pembelian' : 'Retur Sisa',
-              qty: row.qty,
-              unit: row.unit,
-              handed_over_by: handedOver,
-              location: row.location
-            });
           });
-          document.getElementById('statMasukNum').textContent = String(rekapInRows.length);
           renderStockBoard();
           refreshInboundLists();
           renderOwnerView();
@@ -1803,17 +1856,17 @@
     }
 
     function renderActiveTools() {
-      document.getElementById('toolsActiveLabel').textContent = `${loans.length} dipinjam`;
+      const borrowed = loans.filter((l) => l.status === 'borrowed');
+      document.getElementById('toolsActiveLabel').textContent = `${borrowed.length} dipinjam`;
       const tbody = document.getElementById('toolsActiveTbody');
-      if (loans.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4" style="color:#94a3b8;">Semua tool berada di toolroom.</td></tr>`;
+
+      if (borrowed.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4" style="color:#94a3b8;">Semua tool berada di toolroom.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = loans.map((l) => {
-        const jam = l.borrowed_at
-          ? new Date(l.borrowed_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
-          : '-';
+      tbody.innerHTML = borrowed.map((l) => {
+        const dt = formatHariJam(l.borrowed_at);
         return `
           <tr>
             <td class="font-bold">${esc(l.tool_name)}</td>
@@ -1821,7 +1874,8 @@
             <td class="text-right font-bold" style="color:var(--amber-dark);">${l.qty}</td>
             <td>${esc(l.project_name)}</td>
             <td class="font-semibold">${esc(l.borrower_worker)}</td>
-            <td style="color:#64748b;">${jam}</td>
+            <td style="color:#64748b;">${esc(dt.hari)}</td>
+            <td style="color:#64748b;">${esc(dt.jam)}</td>
             <td style="color:#64748b;">${esc(l.issued_by_admin || '-')}</td>
             <td class="text-right"><button type="button" class="btn-green py-2 px-3" onclick="openRetModal('${esc(l.id)}')">Kembalikan</button></td>
           </tr>
@@ -1837,7 +1891,8 @@
       const found = loans.find((l) => l.id === loanId);
       if (!found) return;
       selectedLoan = found;
-      document.getElementById('retInfo').textContent = `${found.tool_name} (${found.qty}) • ${found.borrower_worker} (${found.project_name})`;
+      document.getElementById('retToolName').textContent = `${found.tool_name} (${found.qty})`;
+      document.getElementById('retBorrowerName').textContent = found.borrower_worker;
       document.getElementById('retStatus').value = 'returned';
       document.getElementById('retNotes').value = '';
       document.getElementById('retModal').classList.add('open');
@@ -1867,7 +1922,7 @@
             if (retStatus !== 'lost') tool.stock_qty = Number(tool.stock_qty) + Number(selectedLoan.qty);
             tool.tool_condition = retStatus === 'returned' ? 'baik' : retStatus === 'damaged' ? 'rusak' : 'hilang';
           }
-          loans = loans.filter((l) => l.id !== selectedLoan.id);
+          selectedLoan.status = retStatus;
           renderStockBoard();
           renderActiveTools();
           renderOwnerView();
@@ -1889,7 +1944,6 @@
             (b.fabmat_inbound_lines || []).forEach((line) => {
               rekapInRows.push({
                 name: line.name_snapshot,
-                type: b.inbound_type === 'purchase' ? 'Pembelian' : 'Retur Sisa',
                 qty: line.qty,
                 unit: line.unit_snapshot,
                 handed_over_by: b.handed_over_by,
@@ -1899,15 +1953,24 @@
           });
           rekapOutRows = (res.outbound || []).map((o) => ({
             item_name: o.fabmat_items?.name || 'Item',
-            size_spec: o.fabmat_items?.size_spec || '',
             unit: o.fabmat_items?.unit || '',
             qty: o.qty,
             project_name: o.project_name,
-            taken_by_worker: o.taken_by_worker,
-            issued_by_admin: o.issued_by_admin
+            taken_by_worker: o.taken_by_worker
           }));
+          const mapItem = new Map(items.map((i) => [i.id, i]));
+          rekapLoanRows = (res.loans || []).map((l) => {
+            const info = mapItem.get(l.item_id) || {};
+            const dt = formatHariJam(l.borrowed_at);
+            return {
+              tool_name: info.name || 'Tool',
+              qty: l.qty,
+              borrower_worker: l.borrower_worker,
+              waktu: `${dt.hari} ${dt.jam}`
+            };
+          });
         } catch {
-          // pertahankan data baris yang ada bila gagal
+          // biarkan baris tetap tampil bila gagal
         }
       }
 
@@ -1915,11 +1978,10 @@
       document.getElementById('statKeluarNum').textContent = String(rekapOutRows.length);
 
       document.getElementById('rekapInTbody').innerHTML = rekapInRows.length === 0
-        ? `<tr><td colspan="5" class="text-center py-4" style="color:#94a3b8;">Belum ada barang masuk</td></tr>`
+        ? `<tr><td colspan="4" class="text-center py-4" style="color:#94a3b8;">Belum ada data</td></tr>`
         : rekapInRows.map((r) => `
           <tr>
             <td class="font-bold">${esc(r.name)}</td>
-            <td style="color:#64748b;">${esc(r.type)}</td>
             <td class="text-right font-bold" style="color:var(--emerald);">+${r.qty} ${esc(r.unit)}</td>
             <td style="color:#64748b;">${esc(r.handed_over_by)}</td>
             <td style="color:#64748b;">${esc(r.location)}</td>
@@ -1927,14 +1989,24 @@
         `).join('');
 
       document.getElementById('rekapOutTbody').innerHTML = rekapOutRows.length === 0
-        ? `<tr><td colspan="5" class="text-center py-4" style="color:#94a3b8;">Belum ada barang keluar</td></tr>`
+        ? `<tr><td colspan="4" class="text-center py-4" style="color:#94a3b8;">Belum ada data</td></tr>`
         : rekapOutRows.map((r) => `
           <tr>
-            <td class="font-bold">${esc(r.item_name)} <span style="color:#94a3b8;font-weight:400;">${esc(r.size_spec)}</span></td>
+            <td class="font-bold">${esc(r.item_name)}</td>
             <td class="text-right font-bold" style="color:var(--blue);">-${r.qty} ${esc(r.unit)}</td>
             <td>${esc(r.project_name)}</td>
             <td style="color:#64748b;">${esc(r.taken_by_worker)}</td>
-            <td style="color:#64748b;">${esc(r.issued_by_admin)}</td>
+          </tr>
+        `).join('');
+
+      document.getElementById('rekapLoanTbody').innerHTML = rekapLoanRows.length === 0
+        ? `<tr><td colspan="4" class="text-center py-4" style="color:#94a3b8;">Belum ada peminjaman</td></tr>`
+        : rekapLoanRows.map((r) => `
+          <tr>
+            <td class="font-bold">${esc(r.tool_name)}</td>
+            <td class="text-right font-bold" style="color:var(--amber-dark);">${r.qty}</td>
+            <td>${esc(r.borrower_worker)}</td>
+            <td style="color:#64748b;">${esc(r.waktu)}</td>
           </tr>
         `).join('');
     }
@@ -1951,8 +2023,8 @@
         `*Barang Keluar (${rekapOutRows.length}):*`,
         ...(rekapOutRows.length ? rekapOutRows.map((r) => `- ${r.item_name}: -${r.qty} ${r.unit} [${r.project_name}] (${r.taken_by_worker})`) : ['- Kosong']),
         ``,
-        `*Tools Dipinjam (${loans.length}):*`,
-        ...(loans.length ? loans.map((l) => `- ${l.tool_name} (${l.qty}) -> ${l.borrower_worker} [${l.project_name}]`) : ['- Kosong']),
+        `*Peminjaman Tools (${rekapLoanRows.length}):*`,
+        ...(rekapLoanRows.length ? rekapLoanRows.map((l) => `- ${l.tool_name} (${l.qty}) -> ${l.borrower_worker} (${l.waktu})`) : ['- Kosong']),
         ``,
         `*Stok Tinggal 1 (${ones.length}):*`,
         ...(ones.length ? ones.map((s) => `- ${s.name} (${s.size_spec || '-'}) @ ${s.location}`) : ['- Aman'])
@@ -1960,14 +2032,13 @@
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lines).then(() => toast('Rekap WA disalin')).catch(() => toast('Gagal menyalin', true));
-      } else {
-        toast('Clipboard tidak didukung browser ini', true);
       }
     }
 
     function renderOwnerView() {
       const mats = items.filter((i) => i.category !== 'tools');
       const tls = items.filter((i) => i.category === 'tools');
+      const borrowedOnly = loans.filter((l) => l.status === 'borrowed');
 
       const ones = mats.filter((m) => Number(m.stock_qty) === 1);
       const low = [...mats].sort((a, b) => Number(a.stock_qty) - Number(b.stock_qty)).slice(0, 5);
@@ -1989,7 +2060,7 @@
       document.getElementById('ownerHighTbody').innerHTML = renderMini(high);
 
       document.getElementById('ownToolBaik').textContent = String(tls.filter((t) => t.tool_condition === 'baik').length);
-      document.getElementById('ownToolPinjam').textContent = String(loans.length);
+      document.getElementById('ownToolPinjam').textContent = String(borrowedOnly.length);
       document.getElementById('ownToolRusak').textContent = String(tls.filter((t) => t.tool_condition === 'rusak').length);
       document.getElementById('ownToolHilang').textContent = String(tls.filter((t) => t.tool_condition === 'hilang').length);
 
@@ -2007,6 +2078,39 @@
             </tr>
           `;
         }).join('');
+    }
+
+    function renderSuperAdminMasters() {
+      document.getElementById('masterLocTbody').innerHTML = locationsList.map((loc, idx) => `
+        <tr><td style="color:#64748b;">${idx + 1}</td><td class="font-semibold">${esc(loc)}</td></tr>
+      `).join('');
+
+      document.getElementById('masterUnitTbody').innerHTML = unitsList.map((u, idx) => `
+        <tr><td style="color:#64748b;">${idx + 1}</td><td class="font-semibold">${esc(u)}</td></tr>
+      `).join('');
+    }
+
+    async function handleAddMaster(e, kind) {
+      e.preventDefault();
+      const inputEl = kind === 'location' ? document.getElementById('newLocationInput') : document.getElementById('newUnitInput');
+      const val = inputEl.value.trim();
+      if (!val) return;
+
+      try {
+        if (!offlineMode) {
+          await callApi('add_master', { method: 'POST', body: { kind, name: val } });
+          await syncData();
+        } else {
+          if (kind === 'location' && !locationsList.includes(val)) locationsList.push(val);
+          if (kind === 'unit' && !unitsList.includes(val)) unitsList.push(val);
+          renderMasterDropdowns();
+          renderSuperAdminMasters();
+        }
+        inputEl.value = '';
+        toast(kind === 'location' ? 'Lokasi rak ditambahkan' : 'Satuan ditambahkan');
+      } catch (err) {
+        toast(err.message, true);
+      }
     }
   </script>
 </body>
