@@ -1,0 +1,13 @@
+{
+  "name": "fabmaterial",
+  "version": "1.0.0",
+  "description": "Sistem pencatatan stok material, material reuse, dan peminjaman tools untuk Consist (CV Inovasi Digital Edukasi Aceh / IDEA)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}
