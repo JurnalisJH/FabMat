@@ -47,7 +47,6 @@ function checkToken(req) {
 export default async function handler(req, res) {
   const action = String(req.query.action || req.body?.action || '').trim();
 
-  // 1. LOGIN 4 TOMBOL ROLE SEDERHANA
   if (action === 'login') {
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
     const roleKey = String(req.body?.role_key || req.body?.username || '').trim().toLowerCase();
@@ -69,7 +68,6 @@ export default async function handler(req, res) {
   const supabase = getSupabase();
 
   try {
-    // 2. BOOTSTRAP RINGKAS (STOK, LOANS, PROYEK & MASTER DATA)
     if (action === 'bootstrap') {
       const [
         { data: items, error: e1 },
@@ -104,9 +102,13 @@ export default async function handler(req, res) {
       if (e1) throw e1;
       if (e2) throw e2;
 
+      const filteredItems = (items || []).filter(
+        (it) => !(it.category === 'material_reuse' && Number(it.stock_qty) <= 0)
+      );
+
       return res.status(200).json({
         ok: true,
-        items: items || [],
+        items: filteredItems,
         loans: loans || [],
         recent_outbound: outLogs || [],
         locations: locations || [],
@@ -116,7 +118,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // 3. TAMBAH MASTER (LOKASI, SATUAN, PEKERJA, PENERIMA BARANG)
     if (action === 'add_master') {
       if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!isSuperAdmin) return res.status(403).json({ ok: false, error: 'Khusus SuperAdmin.' });
@@ -138,7 +139,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // 4. RESET DATA MATERIAL & DATA PEKERJA (KHUSUS SUPERADMIN)
     if (action === 'reset_data') {
       if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!isSuperAdmin) return res.status(403).json({ ok: false, error: 'Khusus SuperAdmin.' });
@@ -161,7 +161,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // 5. BARANG MASUK / RETUR SISA (BATCH)
     if (action === 'inbound') {
       if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
@@ -171,7 +170,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 6. BARANG KELUAR PROYEK
     if (action === 'outbound') {
       if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
@@ -181,7 +179,14 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 7. PINJAM TOOL
+    if (action === 'move_location') {
+      if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
+      if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
+      const { data, error } = await supabase.rpc('move_fabmat_item_location', { p_payload: req.body.payload });
+      if (error) return res.status(400).json({ ok: false, error: error.message });
+      return res.status(200).json({ ok: true, result: data });
+    }
+
     if (action === 'borrow_tool') {
       if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
@@ -191,7 +196,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 8. KEMBALIKAN TOOL
     if (action === 'return_tool') {
       if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
@@ -201,7 +205,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 9. REKAP HARIAN (MASUK, KELUAR, PEMINJAMAN TOOLS)
     if (action === 'daily_summary') {
       const date = String(req.query.date || new Date().toISOString().slice(0, 10));
       const [{ data: inbound }, { data: outbound }, { data: loans }] = await Promise.all([
