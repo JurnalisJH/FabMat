@@ -47,7 +47,6 @@ function checkToken(req) {
 export default async function handler(req, res) {
   const action = String(req.query.action || req.body?.action || '').trim();
 
-  // 1. LOGIN 4 TOMBOL ROLE SEDERHANA
   if (action === 'login') {
     if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
     const roleKey = String(req.body?.role_key || req.body?.username || '').trim().toLowerCase();
@@ -69,14 +68,15 @@ export default async function handler(req, res) {
   const supabase = getSupabase();
 
   try {
-    // 2. BOOTSTRAP RINGKAS (STOK, LOANS, PROYEK, LOKASI RAK & SATUAN)
     if (action === 'bootstrap') {
       const [
         { data: items, error: e1 },
         { data: loans, error: e2 },
         { data: outLogs },
         { data: locations },
-        { data: units }
+        { data: units },
+        { data: workers },
+        { data: receivers }
       ] = await Promise.all([
         supabase
           .from('fabmat_items')
@@ -94,7 +94,9 @@ export default async function handler(req, res) {
           .order('created_at', { ascending: false })
           .limit(100),
         supabase.from('fabmat_locations').select('id, name').order('name'),
-        supabase.from('fabmat_units').select('id, name').order('name')
+        supabase.from('fabmat_units').select('id, name').order('name'),
+        supabase.from('fabmat_workers').select('id, name').order('name'),
+        supabase.from('fabmat_receivers').select('id, name').order('name')
       ]);
 
       if (e1) throw e1;
@@ -106,30 +108,32 @@ export default async function handler(req, res) {
         loans: loans || [],
         recent_outbound: outLogs || [],
         locations: locations || [],
-        units: units || []
+        units: units || [],
+        workers: workers || [],
+        receivers: receivers || []
       });
     }
 
-    // 3. TAMBAH LOKASI RAK / SATUAN (SUPERADMIN)
     if (action === 'add_master') {
       if (!isSuperAdmin) return res.status(403).json({ ok: false, error: 'Khusus SuperAdmin.' });
       const kind = String(req.body?.kind || '').trim();
       const name = String(req.body?.name || '').trim();
       if (!name) return res.status(400).json({ ok: false, error: 'Nama wajib diisi.' });
 
-      if (kind === 'location') {
-        const { error } = await supabase.from('fabmat_locations').insert({ name });
-        if (error) return res.status(400).json({ ok: false, error: error.message });
-      } else if (kind === 'unit') {
-        const { error } = await supabase.from('fabmat_units').insert({ name });
-        if (error) return res.status(400).json({ ok: false, error: error.message });
-      } else {
-        return res.status(400).json({ ok: false, error: 'Jenis master tidak dikenal.' });
-      }
+      const tableMap = {
+        location: 'fabmat_locations',
+        unit: 'fabmat_units',
+        worker: 'fabmat_workers',
+        receiver: 'fabmat_receivers'
+      };
+      const targetTable = tableMap[kind];
+      if (!targetTable) return res.status(400).json({ ok: false, error: 'Jenis master tidak dikenal.' });
+
+      const { error } = await supabase.from(targetTable).insert({ name });
+      if (error) return res.status(400).json({ ok: false, error: error.message });
       return res.status(200).json({ ok: true });
     }
 
-    // 4. EDIT ITEM ANTREAN / BARANG MASUK
     if (action === 'inbound') {
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, received_by_admin: user.full_name };
@@ -138,7 +142,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 5. BARANG KELUAR
     if (action === 'outbound') {
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, issued_by_admin: user.full_name };
@@ -147,7 +150,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 6. PINJAM TOOL
     if (action === 'borrow_tool') {
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, issued_by_admin: user.full_name };
@@ -156,7 +158,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 7. KEMBALIKAN TOOL
     if (action === 'return_tool') {
       if (!canWrite) return res.status(403).json({ ok: false, error: 'Akses ditolak.' });
       const payload = { ...req.body.payload, returned_by_admin: user.full_name };
@@ -165,7 +166,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, result: data });
     }
 
-    // 8. REKAP HARIAN (TERMASUK PEMINJAMAN TOOLS)
     if (action === 'daily_summary') {
       const date = String(req.query.date || new Date().toISOString().slice(0, 10));
       const [{ data: inbound }, { data: outbound }, { data: loans }] = await Promise.all([
